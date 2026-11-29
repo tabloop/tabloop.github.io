@@ -2,6 +2,25 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.106.0 — 2026-11-28
+
+### Added (📚 one click where the library needs its folder again, F-133; branch `ui/library-key`)
+- **`libraryAccess.ts`** (pure, `tools/test-library-access.mjs`): `accessNeeded()` → `"grant"` (a remembered directory handle whose read permission isn't `granted`, e.g. `prompt` after a reload), `"pick"` (no handle, no files this session, songs listed: the `<input webkitdirectory>` case, B-6), or `null`; `reconnectText()` / `reconnectWhy()` (the plain words), `findWanted()` (the song clicked, by path, in the refreshed list).
+- **`Library`**: `perm` (queried once in `init()`, no polling), `access()`, `grant()` — calls `requestPermission` synchronously, so callers invoke it first thing in the click handler, before any `await`; `permission()` reuses it. `setRootHandle` marks the pick as granted.
+- **`libraryView.reconnect(want?, say?)`**: grant → (then) open the wanted song / rescan; pick → `folderInput.click()` in the click, the wanted song remembered across the picker (`pending`, dropped on the input's `cancel`, on another pick or a new reconnect), `scan()` (unchanged packs reused as before), then `want.run(entry)` matched by path. Used by the Library's cards, Loops and Takes rows, the note itself (`#libReconnect` is now the whole `.lib-warn` button), Songs → Library / tag rows (`SongsHost.access` / `reconnect` replace `connected`), `openRecent` (🕘 Recent, Songs → Recent, Plans), `openLoop` / 🔁 Loops' `openSong`, Home's `#welcomeLibrary` (reconnects in the same click, then shows the window; its label says *reconnect* in the pick case).
+- With a handle in `prompt`, the cached list shows as usual (no note); the Library's automatic stale rescan waits until access is back. `RecentHost.note()` shows *Click to reconnect “X” — then it opens Y* (not a "can't reopen" hint). Songs → Library shows the same clickable note (`.so-reconnect`).
+- e2e (`e2e-library.mjs`): pick case through Playwright's file chooser — a card (index reused: same `added` stamps), the note, a Songs row, Songs → Recent, the 🕘 Recent note, Home; handle case with a faked `prompt` permission (`FileSystemHandle.prototype.query/requestPermission`, recording `navigator.userActivation.isActive` at the request) — no note, one request during the click, the song opens (card, Songs row, Recent). Screenshots `library-reconnect-1440.png` / `-390.png`.
+
+### Added (🎼 the song's key in the header and on library cards, F-134; branch `ui/library-key`)
+- **Header chip** `#songKey` (a `button.song-tag.key` after `#songTags`, so it moves with the meta row into Songs → Open on a phone): *Key: E minor*, from the F-60 key map's own `songKey()` (keys.json first, else `detectKey` on the parts shown) — no second detector. `keyMapView.songChanged()` fills it with the Play along card; hidden while a new song / parts / pitch is worked out (no stale key). Click: `keyMap.open({ song: true })`. Usage counted as `key-map`.
+- **Transpose:** `KeySong.shift` (= `pitch`); the key shown is already the sounding one (the notes are the transposed tracks, keys.json moved by `shift`), the tooltip adds the song's own key. Spelling is the key map's (`keyName`: E♭ minor, B♭ major, C♯ minor).
+- **`keyLabel()`** (keyMap.ts, pure; `tools/test-key-map.mjs`): text, short (*Em*) and the tooltip — from the song's file / worked out from the notes (% in the key), key changes, transposition.
+- **Library cards:** `PackMeta.key` (KeySpec | null) from the pack's `keys:` file (§7.7, its first key; `keyOfKeysJson()`), read at scan time (one small file); a `.lib-key` badge (*Em*) in the cover's corner. Packs without keys.json show none: working the key out needs the whole arrangement, so that stays on the open song. No index-format bump: entries listed before (no `key` field) get just their key at the next refresh (`zipPackKey` / `dirPackKey`: manifest + keys.json), everything else reused.
+
+### Changed (📚 Open Library in the Songs panel, F-135; branch `ui/library-key`)
+- The Songs panel's way to the full Library window was a small *📚 Library…* at the bottom, under the list (easy to miss, below the fold on a phone). `#libraryBtn` is now **📚 Open Library**, a normal-size button beside the search (`.songs-top`, a flex row; full width in Modes), same id and handler, so every `#libraryBtn` caller (Home, tests, the tour's usage) keeps working. The search's placeholder is *Search songs* (its label unchanged) so both fit at 1440 (Rail panel) and 390.
+- e2e (`e2e-library.mjs`): at 1440 and 390 the button sits on the search's row, is the element at its centre (not covered), and opens `#library` at Songs with its search, sort and cards. Screenshots `songs-open-library-1440.png` / `-390.png`.
+
 ## 0.105.0 — 2026-11-26
 
 ### Fixed (🥁 a MIDI drum kit not judged by 👂 Live / 👻 ghost notes on the song's drum part, B-28; branch `fix/drum-ghost`)
