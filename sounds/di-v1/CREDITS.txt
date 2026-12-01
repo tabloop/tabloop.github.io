@@ -1,0 +1,16 @@
+Tabloop clean guitar clips (DI), pack di-v1
+=======================================
+
+Five short phrases played with the samples of this set, published under CC0 1.0 Universal (public domain).
+Thank you!
+
+FSBS Electric Guitar Direct (unprocessed, bridge pickup)
+  by FreePats, version 2022-09-11
+  https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html
+  https://github.com/freepats/electric-guitar-FSBS-direct
+  Licence: CC0 1.0 Universal (public domain dedication); text in licences/freepats-direct.txt
+
+The samples are the guitar's raw signal (no amp, no effects). Tabloop sequenced them into phrases
+(tools/make-di-clips.mjs: re-pitched within a zone where needed, palm mutes made by cutting notes short
+and darkening them), levelled each clip to -20 LUFS and encoded it (Opus / AAC); nothing else was added.
+Samples used: 39 files of the set.
