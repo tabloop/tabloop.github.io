@@ -2,6 +2,33 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.108.2 — 2026-12-01
+
+### Fixed (📚 a library song that didn't open, with no message — B-34; branch `fix/lib-open`)
+- **What's new (for users):** *Library songs open on the first click again, also after Tabloop has sat in a background tab. If the browser needs your OK to read the library folder, the click asks. And if a song can't be opened, a note at the top now says which song and why, with the fix as one button — allow the folder again, choose it again, reconnect it, or refresh the library — which then opens the song.*
+- **Root cause:** F-133 (0.106.0) remembered the folder's read permission as seen once in `Library.init()` (`perm`), and `permission()` returned at once on a remembered `"granted"` (`if (!h.queryPermission || this.perm === "granted") return true`). 0.105's `permission()` called `queryPermission` on every open and `requestPermission` when it wasn't granted. Chrome takes File System Access grants back while a page stays open (e.g. a tab in the background for a while). After that, `access()` still said nothing was needed, so the click went straight to `library.open()`, which skipped the request, and the read was refused (`NotAllowedError`). The only sign was the Library window's status line, *The browser wasn't allowed to read “Rock/x.feedpak”. Open it again and allow access when asked*, even though nothing asked. A Refresh or a reload re-read the permission and got it back. The same quiet line was all you got when the browser's question was dismissed or missed (`reconnect`'s *Tabloop wasn't allowed…*). Opens that run without a click (a playlist moving on, Loops / Takes' `openSong` / `openTake`, `catch { return false; }`) failed silently. **Ruled out (e2e with a 0.105-style index, no `key` on any entry, and a remembered folder):** the old index (`needsKey` only runs at a refresh; opening never reads `key`), permission `"prompt"` at load (one request during the click, then the song opens: the F-133 path works), the `"granted"` seen at load, and a song file changed on disk since the index (it opens what the file holds now).
+- **Fix (`library.ts`):** `permission()` queries the permission again on every open and refresh, and requests it when it isn't granted. The request is still made during the click that led there: at most one `queryPermission` comes before it, well inside the click's user activation. Any change goes to `onChange`, so the notes and Home's label follow. A read refused with `NotAllowedError` / `SecurityError` (in `open()` or a scan's walk) resets `perm` (`refused()`), so the next click asks first. Not granted now throws an error tagged `fileError: "NotAllowedError"` that names the folder. `permState` exposes the last state seen.
+- **Visible failures (`libraryView.failed`, `libraryAccess.ts` `openFix` / `openFixLabel` / `openFailText`, pure):** a library song that didn't open shows `#libFail`, a `drive-toast`-style note at the top. It goes inside the Library window while that's open (a modal covers the page) and moves to the page when the window closes. It reads *“Alpha” didn't open: …* and shows the fix as one button, which then opens the song:
+  - **grant:** refused, dismissed, or asked without a click → *Allow “MyLibrary” and open it* (`lib.grant()` in that click).
+  - **choose:** denied → *📁 Choose “MyLibrary” again* (`choose()`, then the song by path).
+  - **pick:** standard-dialog folder, or its files changed since picked → *🔌 Reconnect “MyLibrary”*.
+  - **refresh:** `NotFoundError` / `TypeMismatchError` / not among the picked files → *↻ Refresh the library* (a scan, then the song; if it's gone, *“…” isn't in “MyLibrary” any more (moved, renamed or deleted)…*).
+  - **no fix** (e.g. a damaged pack): the reason, and ✕.
+- **Guard (`main.ts`):** `openLibraryEntry` reports any error from `library.open()` through `libView.failed` before rethrowing (so its callers' own handling is unchanged). `openPackNow`'s catch reports any error while a library song's pack is read (`from.entry`). A library song that opens clears its note (`libView.opened`). `reconnect`'s refusal also shows the note. The Library window's line now says *“…” can't be read: …* for a song the refresh found unreadable (it used to say *that folder has other songs*).
+- Help (*When a library song doesn't open*: the note and its four fixes; Chrome may take access back in a background tab, and the next click asks).
+- Tests: `tools/test-library-access.mjs` adds `openFix` (handle / standard dialog, prompt / denied, `fileError` or `name`, not found, changed since picked, a damaged pack, no error), the labels and the texts. `tools/e2e-lib-open.mjs` (new) fakes Chrome's permission on the OPFS folder: reads refused unless granted, `requestPermission` needing the click's activation, the answer set by the test. With a 0.105-style index it checks:
+  - allowed at load: the song opens;
+  - **the user's case:** allowed at load, then access taken back → the first click asks once during the click and opens, no note;
+  - prompt at load: asks once, then opens;
+  - Songs → Library and Songs → Recent rows after access was taken back;
+  - the question dismissed → the note in the Library window, and its button asks and opens;
+  - denied → *Choose … again*, ✕ dismisses it, and from Songs → Library the note is on the page;
+  - a song file changed since the index opens what it holds now;
+  - a song deleted → *↻ Refresh the library* → the list refreshed and *isn't in “MyLibrary” any more*;
+  - an open without a click (test hook `__feedpak.openLibrarySong`) → the *Allow* note, and its button opens the song.
+
+  Against `main`'s sources it fails the user's case and the Songs → Library / Recent rows (no request: `asks []`, the status *…allow access when asked*), then stops at the dismissed case (no note).
+
 ## 0.108.1 — 2026-12-01
 
 ### Fixed (🎸 "Get from TONE3000" on a capture not on this device — B-33; branch `fix/t3k-get`)
