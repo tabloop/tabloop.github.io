@@ -2,6 +2,11 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.109.2 — 2026-12-02
+
+### Changed (🎸 a private TONE3000 tone: the message confirms it and lists what to do — B-36 follow-up)
+- `t3kGet.ts` `unavailableText` (403 after TONE3000's check): *TONE3000 confirmed that “X” is private …* plus the three options — use it on the device where it was picked (the file is there), pick a similar tone with 🎚 Choose from TONE3000…, ask its creator to make it public — and the sign-in hint for its owner / favouriters. Help updated; `test-t3k-get.mjs`, `e2e-t3k-get.mjs` follow the text.
+
 ## 0.109.1 — 2026-12-01
 
 ### Fixed (🎸 "Get from TONE3000" answered "TONE3000 answered 403 (models A2)" — B-36; branch `fix/t3k-403`)
