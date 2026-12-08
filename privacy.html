@@ -38,7 +38,8 @@
     your device. Your settings and practice history are stored in your browser, and only go elsewhere if <i>you</i> choose to
     back them up to your own Google Drive or sync them through a folder you pick. If you open a YouTube video, it plays in
     YouTube's own player and Google's privacy policy applies to it. An optional premium license key is checked with the
-    store that sells it (Polar or Lemon Squeezy). If you choose amp captures from TONE3000, you sign in on TONE3000's site
+    store that sells it (Polar or Lemon Squeezy). If you list your songs from your own Dropbox (☁ Songs from Dropbox),
+    your browser reads them from Dropbox directly, read-only; Tabloop never sees them. If you choose amp captures from TONE3000, you sign in on TONE3000's site
     and Tabloop downloads the captures you pick from it. If you play 🕹 Arcade online with a friend, the free PeerJS service
     introduces your two browsers (it sees both IP addresses), then only game moves, names and a fingerprint of the song go
     directly between them — and the song file itself only if the host sends it and the friend accepts (straight to their
@@ -68,6 +69,10 @@
     <li><b>Amp captures and your TONE3000 sign-in:</b> the 🎸 Amp's captures and cabinet IRs (files you load, or captures you
     pick from TONE3000) and, if you use TONE3000, the sign-in token it gives Tabloop, stay on this device only: they are never
     included in exports, folder sync or Google Drive backups.</li>
+    <li><b>Your Dropbox sign-in and the songs kept from it:</b> if you use ☁ Songs from Dropbox, the sign-in token Dropbox gives
+    Tabloop, the list of your Dropbox songs and the songs you opened (kept for offline) stay on this device only: they are
+    never included in exports, folder sync or Google Drive backups. Only the name of the Dropbox folder you chose is a setting
+    (so your other devices can list it): it goes with your settings to your sync folder or Google Drive backup.</li>
     <li><b>A premium license key:</b> if you enter one, the key and this device's activation ID (see <a href="#premium">Premium</a>)
     stay on this device only: they are never included in exports, folder sync or Google Drive backups.</li>
   </ul>
@@ -145,6 +150,27 @@
   that window is open, then discarded. Only the notes recognised (string, fret, time, technique) are saved, with the song,
   like its loops (and included in exports, sync and backups the same way). Tabloop never takes pictures of your screen or
   of YouTube's player.</p>
+
+  <h2 id="dropbox">☁ Songs from Dropbox (optional)</h2>
+  <p>In <b>📚 Library → ☁ Dropbox folder…</b> you can connect your own <a href="https://www.dropbox.com/">Dropbox</a> so the library
+  lists the songs in a Dropbox folder on each of your devices. It only happens when you press <b>Connect Dropbox</b>, on
+  tabloop.github.io:</p>
+  <ul>
+    <li><b>Your sign-in happens on Dropbox's site</b>, in a window Dropbox shows, under its own
+    <a href="https://www.dropbox.com/privacy">privacy policy</a>. Tabloop never sees your Dropbox email or password.</li>
+    <li><b>Read-only.</b> Tabloop asks Dropbox for three permissions only: to see your files' and folders' names and details
+    (<code>files.metadata.read</code>), to read their content (<code>files.content.read</code>) and your account's name
+    (<code>account_info.read</code>, shown as “Connected as …”). It cannot change, add, move or delete anything in your Dropbox.</li>
+    <li><b>No Tabloop server:</b> your browser talks to Dropbox directly (api.dropboxapi.com and content.dropboxapi.com). Your
+    songs stay in your Dropbox; the ones you open are downloaded to this device and kept there (for next time and for
+    offline) until you remove them, lower the space they may take, or press <b>Disconnect</b>.</li>
+    <li>Dropbox gives Tabloop a <b>sign-in token</b> (and a code to renew it, so you stay connected). It stays in this browser only
+    and is used only to list the folder you chose and read its songs. <b>Disconnect</b> asks Dropbox to end it and deletes it
+    from this browser, with the songs kept from Dropbox. You can also remove Tabloop's access in
+    <a href="https://www.dropbox.com/account/connected_apps">Dropbox → Settings → Connected apps</a>.</li>
+    <li>Dropbox sees what any app you connect sees: your account, the files read, and your browser's address. Tabloop sends it
+    <b>nothing else</b> — no recordings, settings or practice data. Nothing about it goes into the anonymous usage counts.</li>
+  </ul>
 
   <h2 id="tone3000">TONE3000 amp captures (optional)</h2>
   <p>In <b>🎸 Tune &amp; Input → Amp</b>, <b>Choose from TONE3000…</b> lets you pick a capture from
