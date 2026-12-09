@@ -2,6 +2,42 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.112.0 — 2026-12-09
+
+### Fixed (📚 the Library lists every song type Tabloop opens — B-38; branch `fix/lib-all-types`)
+- **What's new (for users):** *The 📚 Library now lists every kind of song Tabloop opens — MIDI files, UltraStar karaoke songs, Rock Band and Clone Hero songs, zips of them and unpacked song folders — from a folder on your device and from Dropbox, each with a small badge saying what it is and a filter chip per kind. Tick **♫ Audio files** to list your recordings too. Songs from Dropbox are listed much faster the first time, show up as they're read, and a reload no longer reads them again. Each song's card also has a 🏷 to tag it without opening it.*
+- **One source of truth** (`songTypes.ts`, pure): `SONG_EXTS` (pack, gp, tg, midi, rb, karaoke, audio, zip), `songFileType`, `songItems(paths, { audio, ultraStar })` (song folders — `*.feedpak` or any folder with `manifest.yaml`, Rock Band / Clone Hero folders, UltraStar folders — own their files; the rest by extension), `ultraStarCandidates`, `isUltraStar` / `decodeText` (moved from `karaoke.ts`), `TYPE_INFO` (badge / label), `OPEN_TYPES` (the Open file picker's filter, "All files" kept), `TAB_ACCEPT` / `PACK_ACCEPT` (＋ Create's pickers; `tools/test-song-types.mjs` checks `web/index.html` against them), `folderRev`, `isVideoName`, `LIB_AUDIO_KEY` / `showAudio`. Open file's standard dialog keeps no `accept` on purpose (CON files have no extension; iOS greys out unknown ones); opening still goes by content (`songFromFile`).
+- **".tgs"**: no such TuxGuitar format — TuxGuitar 0.7–2.x save `.tg` only (TuxGuitar's `TGFileFormat` codes: "tg"); `.tg` (TuxGuitar 2; 1.x `.tg` listed with its "save it again with TuxGuitar 2" error) was and is listed.
+- **Metadata per type** (`songMeta.ts`: `fileSongMeta(src, name, kind)`, `dirSongMeta(files, name, type)`, over `ByteSource`s so the local and cloud libraries share them): packs (zip index / folder: `dirPackMeta` now takes ByteSources), Guitar Pro / TuxGuitar / MIDI (built as they open: `scoreFileMeta(bytes, name)`; a MIDI that is a Rock Band chart as that song), Rock Band / Clone Hero (`rbFileSongs(ByteSource)`, `rbFilesMeta(VFile[])` — audio never read), UltraStar (`karaokeFromFiles`, lazy reads: the .txt and cover), audio (`audioTags.ts` `audioTagsOf`: the head / ID3v1 tail / M4A moov / WAV LIST chunk by ranges, the same tags ＋ Create reads), zips (pack → GP7/TG → RB → UltraStar, the order opening tries). Entries keep `type` (`entryType()` works it out for older indexes; no INDEX_VERSION bump, so nothing is re-read).
+- **Library UI**: a type badge on each cover (GP, TG, MIDI, RB, 🎤, ♫; none on a feedpak), type chips beside the tuning / drums chips, the type in the search, **♫ Audio files** in the songs bar (`feedpak.libraryAudio`, off by default: a music folder may hold thousands of recordings that aren't practice songs and each opens as a song to create, with the free tier's one song in progress; ticking it rescans), new empty-library texts.
+- **☁ Dropbox** (`cloudLibrary.ts`): the index keeps the folder's files (`files`: path, size, modified, rev; `u` = an UltraStar .txt, `n` = read and not a song, both per rev) — `applyListing` + `cloudItems` replace `mergeListing`, so song folders (Clone Hero / Rock Band, UltraStar, unpacked packs) are listed and opened (`open` → `{ files }`, each file downloaded several at once and cached by its own rev, a video background skipped; `isKept`), `.sng` / CON / RB and UltraStar zips listed. An index from 0.111.0 is listed in full once, its songs kept by rev (nothing re-read).
+- **☁ First refresh faster and resumable**: metadata read 6 files at once (`pool`, `READ_AT_ONCE`); a 429 holds every request for its Retry-After (`cloudDropbox.ts` `holdUntil`), a long one stops the refresh with its note; the list published every 300 ms while reading and kept in IndexedDB every 2 s with `partial: true`, so a reload mid-way shows what's read and the next refresh reads only the rest; network errors (`retry`) are read again next time; a folder change mid-refresh cancels it and lists the new folder. Measured with the mocked Dropbox (100 packs, 80 ms a request): browser e2e 11.2 s → 3.6 s; Node fake 8.3 s → 1.4 s. A reload with nothing changed: the cached list at once (before the listing answers), then only `list_folder/continue` — no file read.
+
+| type | opened by the app | local library before → after | Dropbox before → after |
+|---|---|---|---|
+| .feedpak / .sloppak (zip) | yes | yes → yes | yes → yes |
+| unpacked pack named *.feedpak | yes | yes → yes | "zip it" error → yes |
+| unpacked pack, any folder with manifest.yaml | yes (Folder…) | no → yes | no → yes |
+| Guitar Pro .gp3 .gp4 .gp5 .gpx .gp | yes | yes → yes | yes → yes |
+| TuxGuitar .tg (2.x; 1.x says why) | yes | yes → yes | yes → yes |
+| ".tgs" | — no such format | — | — |
+| MIDI .mid .midi .rmi | yes | no → yes | no → yes |
+| Rock Band / Clone Hero song folder | yes | yes → yes | no → yes |
+| Clone Hero .sng | yes | yes → yes | no → yes |
+| Rock Band CON / LIVE (no extension, .con) | yes | yes (no ext.) → yes (+ .con) | no → yes |
+| lone notes.chart / chart .mid | yes | via its folder → yes | no → yes |
+| UltraStar folder (.txt + audio) | yes | no → yes | no → yes |
+| UltraStar lone .txt | yes | no → yes | no → yes |
+| zip of a pack | yes | yes → yes | yes → yes |
+| zip of RB / CH songs | yes | yes → yes | no → yes |
+| zip of an UltraStar song | yes | no → yes | no → yes |
+| plain audio (mp3 m4a wav ogg flac opus aiff webm aac) | yes (a song to create) | no → with ♫ Audio files | no → with ♫ Audio files |
+| a song folder's stems / previews / covers | — | (RB: no) → never | — → never |
+
+### Added (🏷 tag a song from its Library card — F-142)
+- Every Songs-tab card has 🏷 under ＋ Playlist (before: only in the Tags tab): the ＋ Tag list for that song without opening it (`libraryView.ts` `cardTags`, `more.tagMenu`), filled with a count when tagged, the tags named in its tooltip; Enter / Space work on 🏷 and ＋ Playlist; 40 px touch targets (`pointer: coarse`). Local and Dropbox songs alike.
+- Tests: `tools/test-song-types.mjs` (new), `tools/test-cloud-library.mjs` (applyListing / cloudItems / UltraStar sniffing once per rev / pool / folder songs / several at once / resumed / no reads when unchanged / timing), `tools/make_all_types.mjs` (a folder with one song of every type), `tools/e2e-library.mjs` and `tools/e2e-cloud-library.mjs` (that folder listed, badges, chips, ♫ Audio files, each opens; F-142 tagging from a card; Dropbox timing, growth, resume, reload request count).
+
 ## 0.111.0 — 2026-12-08
 
 ### Added (☁ Songs from Dropbox, the cloud library — F-141; branch `feature/cloud-library`)
