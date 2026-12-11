@@ -38,8 +38,8 @@
     your device. Your settings and practice history are stored in your browser, and only go elsewhere if <i>you</i> choose to
     back them up to your own Google Drive or sync them through a folder you pick. If you open a YouTube video, it plays in
     YouTube's own player and Google's privacy policy applies to it. An optional premium license key is checked with the
-    store that sells it (Polar or Lemon Squeezy). If you list your songs from your own Dropbox (☁ Songs from Dropbox),
-    your browser reads them from Dropbox directly, read-only; Tabloop never sees them. If you choose amp captures from TONE3000, you sign in on TONE3000's site
+    store that sells it (Polar or Lemon Squeezy). If you list your songs from your own Dropbox, OneDrive or Koofr (☁ Songs from your cloud),
+    your browser reads them from there directly, read-only; Tabloop never sees them. If you choose amp captures from TONE3000, you sign in on TONE3000's site
     and Tabloop downloads the captures you pick from it. If you play 🕹 Arcade online with a friend, the free PeerJS service
     introduces your two browsers (it sees both IP addresses), then only game moves, names and a fingerprint of the song go
     directly between them — and the song file itself only if the host sends it and the friend accepts (straight to their
@@ -72,7 +72,9 @@
     <li><b>Your Dropbox sign-in and the songs kept from it:</b> if you use ☁ Songs from Dropbox, the sign-in token Dropbox gives
     Tabloop, the list of your Dropbox songs and the songs you opened (kept for offline) stay on this device only: they are
     never included in exports, folder sync or Google Drive backups. Only the name of the Dropbox folder you chose is a setting
-    (so your other devices can list it): it goes with your settings to your sync folder or Google Drive backup.</li>
+    (so your other devices can list it): it goes with your settings to your sync folder or Google Drive backup. The same goes
+    for OneDrive (its sign-in tokens and your account's sign-in name) and Koofr (its sign-in token, or the Koofr app password and
+    email you typed): on this device only, never in exports, folder sync or backups.</li>
     <li><b>A premium license key:</b> if you enter one, the key and this device's activation ID (see <a href="#premium">Premium</a>)
     stay on this device only: they are never included in exports, folder sync or Google Drive backups.</li>
   </ul>
@@ -170,6 +172,43 @@
     <a href="https://www.dropbox.com/account/connected_apps">Dropbox → Settings → Connected apps</a>.</li>
     <li>Dropbox sees what any app you connect sees: your account, the files read, and your browser's address. Tabloop sends it
     <b>nothing else</b> — no recordings, settings or practice data. Nothing about it goes into the anonymous usage counts.</li>
+  </ul>
+
+  <h2 id="onedrive">☁ Songs from OneDrive (optional)</h2>
+  <p>In <b>📚 Library → ☁ … folder… → OneDrive</b> you can connect your own OneDrive so the library lists the songs in a
+  OneDrive folder on each of your devices. It only happens when you press <b>Connect OneDrive</b>, on tabloop.github.io:</p>
+  <ul>
+    <li><b>Your sign-in happens on Microsoft's site</b>, in a window Microsoft shows, under the
+    <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. Tabloop never sees your Microsoft
+    password. Microsoft may call Tabloop an “unverified publisher”: it's a small free app, not a company Microsoft has checked.</li>
+    <li><b>Read-only.</b> Tabloop asks for <code>Files.Read</code> (to list and read your files — it cannot change, add, move or
+    delete anything), <code>User.Read</code> (your name, shown as “Connected as …”, and your sign-in name, kept on this device to
+    fill in Microsoft's window when you reconnect) and <code>offline_access</code> (to stay signed in for the day).</li>
+    <li><b>No Tabloop server:</b> your browser talks to Microsoft directly (login.microsoftonline.com to sign in,
+    graph.microsoft.com to list, and OneDrive's own download addresses for the files). The songs you open are downloaded to
+    this device and kept there (for next time and offline) until you remove them, lower the space they may take, or press
+    <b>Disconnect</b>.</li>
+    <li>Microsoft's sign-in tokens stay in this browser only. Microsoft ends a browser app's sign-in after a day; Tabloop then
+    asks you to reconnect (it never opens Microsoft's window by itself). <b>Disconnect</b> deletes the tokens and the songs kept
+    from OneDrive on this device; to remove Tabloop's access at once, use
+    <a href="https://account.live.com/consent/Manage">Microsoft account → Apps and services</a>.</li>
+    <li>Tabloop sends Microsoft <b>nothing else</b> — no recordings, settings or practice data, nothing for the usage counts.</li>
+  </ul>
+
+  <h2 id="koofr">☁ Songs from Koofr (optional)</h2>
+  <p>In <b>📚 Library → ☁ … folder… → Koofr</b> you can connect your own <a href="https://koofr.eu/">Koofr</a> account:</p>
+  <ul>
+    <li><b>With a Koofr app password:</b> you make one for Tabloop in Koofr (Preferences → Password → App passwords) — a separate
+    password, not your Koofr password — and type your Koofr email and it in Tabloop. They are checked with Koofr, then kept in
+    this browser only (never in exports, folder sync or backups) and sent only to Koofr (app.koofr.net), with each request.
+    Delete the app password in Koofr to end Tabloop's access everywhere. (Where offered, <b>Sign in with Koofr</b> signs you in
+    on Koofr's site instead, under <a href="https://koofr.eu/privacy/">Koofr's privacy policy</a>; Tabloop then keeps
+    only the sign-in token Koofr gives it, on this device.)</li>
+    <li><b>Read-only:</b> Tabloop only lists the folder you chose and reads its songs; it never changes, adds or deletes
+    anything (with Koofr's sign-in it asks for read-only permissions only).</li>
+    <li><b>No Tabloop server:</b> your browser talks to Koofr directly. The songs you open are kept on this device for next time
+    and offline until you remove them or press <b>Disconnect</b>, which also deletes the app password or token from this
+    browser. Tabloop sends Koofr nothing else.</li>
   </ul>
 
   <h2 id="tone3000">TONE3000 amp captures (optional)</h2>

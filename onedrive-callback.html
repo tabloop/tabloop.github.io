@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Tabloop × OneDrive (F-143, ☁ cloud library): the OAuth redirect page (https://tabloop.github.io/onedrive-callback.html,
+     the redirect URI registered with Microsoft). Microsoft sends the sign-in pop-up here with ?code=…&state=…
+     (or error=…). This page hands them to the Tabloop window that opened the pop-up — postMessage to
+     https://tabloop.github.io only (when it has an opener) AND BroadcastChannel("tabloop_onedrive") (same origin by
+     design; always, as an opener can be a dead proxy) — and closes itself. Tabloop checks the state and exchanges
+     the code with its PKCE verifier; this page keeps nothing, sends nothing anywhere else, logs nothing, loads
+     nothing. A static page: no server. The CSP hashes are of the inline style and script below (change either,
+     then: node tools/t3k-callback-csp.mjs --write publish/onedrive-callback.html; tools/e2e-cloud-more.mjs checks them). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ux9cSA2z97Slk4BwZbWNHOY7Rwov/eNIseo4pCf2QWM='; style-src 'sha256-SgaOPBOmbYkqJwQhnMDGwO5xFZ9wPu8fcbH/zu7DX8w='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrive · Tabloop</title>
+<style>
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 32px 20px; color: #1d2128; background: #f6f7f9; text-align: center; }
+@media (prefers-color-scheme: dark) { body { color: #e6e8ec; background: #14171d; } }
+p { margin: 0 auto 10px; max-width: 30em; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<p id="done">Back to Tabloop… you can close this window.</p>
+<p id="none" hidden>This page finishes connecting OneDrive to Tabloop. Open Tabloop and use <b>📚 Library → ☁ … folder…</b> and choose OneDrive</p>
+<script>
+(function () {
+  "use strict";
+  var APP = "https://tabloop.github.io";
+  var q = new URLSearchParams(location.search);
+  // Take the code out of the address bar and the history right away.
+  try { history.replaceState(null, "", location.pathname); } catch (e) { /* */ }
+  if (!(q.has("state") && (q.has("code") || q.has("error")))) {
+    document.getElementById("done").hidden = true;
+    document.getElementById("none").hidden = false;
+    return;
+  }
+  var pick = function (k) { var v = q.get(k); return v === null ? null : String(v).slice(0, 2048); };
+  var hasOpener = false;
+  try { hasOpener = !!window.opener && window.opener !== window; } catch (e) { /* */ }
+  var msg = { type: "tabloop_onedrive_callback", code: pick("code"), state: pick("state"), error: pick("error"), error_description: pick("error_description") };
+  try { if (hasOpener) window.opener.postMessage(msg, APP); } catch (e) { /* */ }
+  try { var bc = new BroadcastChannel("tabloop_onedrive"); bc.postMessage(msg); bc.close(); } catch (e) { /* */ }
+  msg = null; q = null;
+  setTimeout(function () { window.close(); }, 50);
+})();
+</script>
+</body>
+</html>
