@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.114.0 — 2026-12-11
+
+### Added (📄 Page view: Spacing — F-145; branch `ui/page-spacing`)
+- **What's new (for users):** *Close notes in the Page view crowding each other? The new **Spacing** menu in the view toolbar (Page only; under ⋯ on a phone) gives each note more room: **Roomy** or **Extra roomy** pull fast runs and busy solos apart, **Compact** fits more bars on a line, **Normal** is the page as it was. Also in ⚙ Settings → Display → Tab → Page spacing.*
+- **How it works** (`pageSpacing.ts`, new; `views.ts` `PageView.layout`): a factor on the per-note room of a bar's width and on the drum staff's minimum (its shortest-note term), not on the fixed parts (the 110 px floor, the 36 px margins, the lyrics' room): Compact 0.8, Normal 1, Roomy 1.4, Extra roomy 2. Lines re-wrap as before (bars fill the line; never wider than it). The factor is in the layout key. The cursor goes through the bar lines as before (`playhead.ts`), so it stays smooth. Stored as `pageSpacing` in `feedpak.prefs` (synced; Normal = not stored; anything unknown = Normal). The view toolbar's **Spacing** and ⚙ Settings → Display → **Page spacing** follow each other.
+- **Measured** (a test song's dense bar: 16ths, 32nds and a grace note; 1440 × 900, Standard layout): bar width Compact 513 · Normal 610 · Roomy 833 · Extra roomy 952 px (the line's width); the closest two fret numbers' centres 7.5 · 8.9 · 12.3 · 14.0 px apart, overlapping pairs 16 · 16 · 1 · 1. A dense solo passage of a real song: its busiest bar 405 · 535 · 952 · 952 px at 1440. At 390 px (and 150 % text at 1440) a dense bar already fills the line in Normal, so Roomy can't widen it: there only the other bars re-wrap. Normal: every bar line exactly where it was (tab, notation, rhythm, fingers, 150 % text, drum notation; 1440 and 390, Standard and Portrait; the canvas pixel for pixel on a real song). The toolbar gets one more menu: at about 1280–1520 px, a song without a Lyrics toggle now wraps the view toolbar to a second row.
+- **To turn it off or take it out:** set `PAGE_SPACING_ENABLED` to `false` in `web/src/pageSpacing.ts` (the controls are hidden and Normal is used; a stored choice is kept for when it's turned on again), or revert the one commit: `git revert $(git log --format=%h -1 --grep='^Page view: a Spacing setting')`.
+- Tests: `tools/test-page-spacing.mjs` (new: the factors, unknown → Normal, the switch), `tools/e2e-page-spacing.mjs` (new: Normal against the bar lines recorded before the change, `tools/page-spacing-baseline.json`; Compact / Roomy / Extra roomy widths, re-wrapping and the fret numbers' distance; the cursor on the bar lines; toolbar ↔ Settings, stored, reload, unknown value; Page only, under ⋯ on a phone; a build with the switch off; screenshots `test-packs/page-spacing-*.png`).
+
 ## 0.113.0 — 2026-12-10
 
 ### Added (☁ Songs from OneDrive — F-143; ☁ Songs from Koofr — F-144; branch `feature/cloud-more`)
