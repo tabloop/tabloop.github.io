@@ -2,6 +2,11 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.114.1 — 2026-12-11
+
+### Changed (📄 Page view: fret numbers with a thin outline instead of a box — F-146)
+- `views.ts` `drawNoteBox` (print style): the digits are stroked in the page colour (`C.bg`, `lineWidth = max(2, box × 0.16)`, round joins) and then filled, instead of a filled `C.bg` rectangle behind them. The string line stops just at the number, so close notes no longer hide each other behind their boxes. One switch: `NOTE_HALO` in `views.ts` (false = the box, as before). Widths and layout unchanged (`e2e-page-spacing` baseline passes).
+
 ## 0.114.0 — 2026-12-11
 
 ### Added (📄 Page view: Spacing — F-145; branch `ui/page-spacing`)
