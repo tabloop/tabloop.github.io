@@ -47,7 +47,8 @@
       <a href="#demo">Demo video</a>
       <a href="#layout">Where things are</a>
       <a href="#calm-mode">🧘 Calm mode (preview)</a>
-      <a href="#calm-looks">🖋 Calm mode's looks: Ink</a>
+      <a href="#calm-switch">🔀 Switching modes: Standard, Calm, Ink, Rail, Orbit</a>
+      <a href="#calm-looks-ink">🖋 Calm mode's looks: Ink</a>
       <a href="#explore">🗺 Explore Tabloop</a>
       <a href="#open">Opening songs</a>
       <a href="#guitar-pro">Guitar Pro &amp; MIDI files</a>
@@ -149,7 +150,14 @@
     <p><b>Button labels</b> (⚙ Settings → Display): <i>Icons with words</i> (the default) or <i>Icons only</i>, the words then shown as tooltips (and still read out by screen readers). <b>Theme</b>: Dark (the default), Light, High contrast, Midnight blue, Warm, or Automatic (as your system); the tab and the highway follow, and on the light theme the palest string colours are drawn darker.</p>
 
     <h2 id="calm-mode">🧘 Calm mode (preview)</h2>
-    <p>A calmer song screen over the same songs, settings and features — try it, and turn it off any time. <b>On:</b> ⚙ Settings → 🎨 Display → <b>Calm mode (preview)</b> (kept with your display settings), or add <code>#calm</code> to the app's address for one visit. <b>Off:</b> untick it again (⚙ is under <b>Advanced settings</b> at the foot of More, or of any of its groups), or press <b>⌘K</b> and choose <b>Back to the classic layout</b>. Nothing is lost either way: it's the same app underneath.</p>
+    <p>A calmer song screen over the same songs, settings and features — try it, and turn it off any time. <b>On:</b> the mode switcher in the top bar (below), or ⚙ Settings → 🎨 Display → <b>Calm mode (preview)</b>, or add <code>#calm</code> to the app's address for one visit. <b>Off:</b> <b>Standard</b> in the same switcher (Calm mode has it in its own top bar), untick the setting again (⚙ is under <b>Advanced settings</b> at the foot of More, or of any of its groups), or press <b>⌘K</b> and choose <b>Mode: Standard</b>. Nothing is lost either way: it's the same app underneath.</p>
+    <p id="calm-switch"><b>Switching modes in one click.</b> There are five ways to see a song: <b>Standard</b> (the classic layout, every tool on screen), <b>Calm</b>, and Calm mode's looks <b>Ink</b>, <b>Rail</b> and <b>Orbit</b>. The <b>mode switcher</b> has an icon for each, the current one highlighted; hold the pointer over an icon for its name. Click one and the app switches at once, the song keeps playing where it was.</p>
+    <ul>
+      <li><b>In the classic layout</b> the switcher sits in the top bar, just left of ⚙. In a small window or on a phone it's one button showing the current mode's icon: click or tap it for the list, then pick a mode. (On a smaller computer screen the Mixer, Tune &amp; Input and layout buttons next to it show just their icons, to make room.)</li>
+      <li><b>In Calm mode</b> it's in the slim bar on top, left of Page · Scroll · Highway. On a phone it's one button too: tap it, then tap a mode.</li>
+      <li><b>Keyboard:</b> <kbd>U</kbd> goes to the next mode (Standard → Calm → Ink → Rail → Orbit → Standard), <kbd>Shift</kbd>+<kbd>U</kbd> back. In Calm mode <b>⌘K</b> lists them too: <i>Mode: Standard</i>, <i>Mode: Ink</i>…</li>
+      <li><b>Each device keeps its own mode.</b> Your phone can stay in Rail while your computer uses Standard: the mode isn't synced or backed up with your other settings. (Your earlier choice was carried over once when you updated.)</li>
+    </ul>
     <ul>
       <li><b>The tab fills the screen.</b> One slim bar on top: <b>‹</b> (Home; the song stays open), the song, its <b>part</b>, <b>Page · Scroll · Highway</b>, <b>🔍</b> and the <b>input chip</b> (green while your input is on; it opens Tune &amp; Input). Songs open in the view you used last. In Calm mode the Page view spaces the notes <a href="#page-rhythm">By rhythm</a> with <b>Compact</b> <a href="#page-spacing">spacing</a>, so close notes never overlap; change either in <b>More → What you see</b> (Calm mode remembers its own choice; the classic layout keeps yours).</li>
       <li><b>One transport</b> below the tab: <b>Restart</b> (the loop's start, or the song's) · <b>▶ Play</b> · <b>Rec</b> (red while it records, with the time; the take is in More → Practice tools → Takes) · <b>Loop</b> (on / off, with the loop's name) · <b>Speed − 100 % +</b> (double-click the number for 100 %) · <b>Live</b> · <b>More</b>. On a wide screen More's five groups are buttons of their own instead, to the right of the transport (see below).</li>
@@ -167,15 +175,15 @@
         <ul>
           <li id="calm-look-rail"><b>Rail</b>: one column per string (low E on the left; a bass: its 4 strings) and the notes fall from the top to an amber line near the bottom — play each one as it reaches the line. Up always means later: on the rail, on the timing strip beside it and on the song bar on the left (the song's start at the bottom). The notes coming up stay plain; a note turns amber at the line, then, with <a href="#live">👂 Live</a> on, keeps a small amber dot when you hit it, a hollow dot when you were early, late or off pitch, and a dashed ring when you missed it. The <b>timing</b> strip puts a dot per note to the left (early) or right (late); above the line it shows how you played the notes still to come the last time round. On a computer the right side shows the next chord change and the beats to it, the tempo, the pass, and <b>This bar</b> (a dot per note filling in as you play).
             <br><b>Paused</b>, the rail zooms out to the whole loop (no loop: the bars around where you stopped) with a score per bar; the right side shows your take's %, the weakest bar and <b>Loop bar N at N %</b> to work on it a little slower. Drag the loop's <b>start</b> and <b>end</b> lines on the rail, or the grips on the song bar at the left (the end above the start; they snap to bars, <b>Alt</b> / <b>Option</b> for beats); click the song bar to go there. Paused, the song bar also shows your % per section from the passes you played on this device (<i>not yet</i> where you haven't) — kept on this device only.
-            <br><b>Drums</b>: with only the drum part shown, a lane per drum (Kick, HH, SN, toms, cymbals). With a MIDI kit connected your hits are judged like notes; without one the lanes play un-judged and one quiet line under the rail offers to connect a kit (× hides it).
+            <br><b>Drums</b>: with only the drum part shown, a lane per drum (Kick, HH, SN, toms, cymbals). With a MIDI kit connected your hits are judged like notes; without one the lanes play un-judged and one quiet line under the rail offers to connect a kit (× hides it, in every look).
             <br><b>On a phone</b> the rail fills the screen and the round button under it does it all: <b>tap</b> to play or pause, <b>drag sideways</b> for the speed, <b>drag up or down</b> while paused to move through the song, <b>hold</b> to turn the loop on or off. Restart, Rec, Loop, Live and More stay in the bar below.</li>
         </ul>
       </li>
     </ul>
     <p>A preview: Home, the Library and the Train / Progress screens are still the classic ones (they come next). On a phone the same screen fits the width: More and Tune &amp; Input open as sheets from the bottom.</p>
 
-    <h3 id="calm-looks">Looks: Calm and Ink</h3>
-    <p>In Calm mode, the song itself can be shown in different <b>looks</b>. Choose one in <b>More → What you see → Look</b>, in ⚙ Settings → 🎨 Display (under Calm mode), or with <b>⌘K</b> (type <i>ink look</i>). Your choice is kept with your display settings. A look only changes the tab area: the bar on top, the transport, the sections strip, More, ⌘K, Tune &amp; Input and the loop's grips stay the same.</p>
+    <h3 id="calm-looks-ink">Looks: Calm and Ink</h3>
+    <p>In Calm mode, the song itself can be shown in different <b>looks</b>. Choose one with the <a href="#calm-switch">mode switcher</a> (one click, from the classic layout too), in <b>More → What you see → Look</b>, in ⚙ Settings → 🎨 Display (under Calm mode), with <kbd>U</kbd>, or with <b>⌘K</b> (type <i>ink look</i>). Each device keeps its own choice. A look only changes the tab area: the bar on top, the transport, the sections strip, More, ⌘K, Tune &amp; Input and the loop's grips stay the same.</p>
     <ul>
       <li><b>Calm</b> (the default): the tab as you set it up, in Page, Scroll or Highway.</li>
       <li id="calm-ink"><b>Ink</b>: your playing writes the page.
@@ -186,12 +194,12 @@
           <li><b>Paused, the page is your take</b>: “Take 3 — 87%” at the top, how many notes you inked and in which bars the slips were, and short notes in the margin at the slips, e.g. “late on the open A ~30 ms, then missed the 3rd fret on A”.</li>
           <li><b>The highlighter:</b> while paused, drag across bars to loop them; the loop is set just as with the loop's grips (the Loop page shows it as Custom, or as the section's name if it's exactly a section). A click on the page moves the song there.</li>
           <li><b>Your takes</b> (recorded with Rec) stack behind the page as tabs; click one to see its review on the page.</li>
-          <li>Ink shows guitar and bass tab. For a drum, keys or vocals part it says “Ink shows tab parts for now — switch look” and shows the Calm look meanwhile.</li>
-          <li>Chord names and margin notes use a handwriting font if your computer has one (macOS and iPhone have Bradley Hand, Windows has Segoe Print); if not, the normal font.</li>
+          <li>Ink shows guitar and bass tab. For a drum, keys or vocals part it says “Ink shows tab parts for now — switch look” and shows the Calm look meanwhile; a drum part with no MIDI kit connected also gets the same quiet line as in Rail and Orbit — <i>Connect a MIDI kit in Tune &amp; Input to have your hits judged</i> (× hides it in every look).</li>
+          <li>Chord names and margin notes are in the app's normal font, like everything else.</li>
         </ul>
       </li>
     </ul>
-    <p>More looks (Orbit and Rail) are on their way.</p>
+    <p>Rail and Orbit: see the looks in the <a href="#calm-mode">Calm mode</a> list above.</p>
 
     <h2 id="open">Opening songs</h2>
     <p>Tabloop plays <b>feedpak</b> song packages: <code>.feedpak</code> files, which hold the recording, the tab and the song's sections. A pack can be a single zipped file or an unpacked folder.</p>
@@ -1063,6 +1071,7 @@
       <tr><td><kbd>M</kbd></td><td>YouTube videos: mark a section starting here</td></tr>
       <tr><td><kbd>T</kbd></td><td><a href="#create-song">⇆ Sync</a> → 🥁 Tap the beats: a tap on the beat</td></tr>
       <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>Previous / next recorded take (with two or more)</td></tr>
+      <tr><td><kbd>U</kbd> <kbd>Shift</kbd>+<kbd>U</kbd></td><td>Next / previous <a href="#calm-switch">mode</a>: Standard → Calm → Ink → Rail → Orbit</td></tr>
     </table>
     <p>With a <a href="#note-card">note's card</a> kept open (click the note):</p>
     <table>
