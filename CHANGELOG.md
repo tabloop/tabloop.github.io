@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.123.1 — 2026-12-12
+
+### Fixed (📱 A phone's part tabs can be tapped again — B-42; branch `fix/arrtabs-covered`)
+- **What's new (for users):** *On a phone held upright, the song's parts (Lead, Rhythm, Bass, Drums…) were hidden behind the buttons at the top, so you couldn't switch parts. They now have their own row just under the song's name.*
+- Root cause: the phone layout's top bar (`body.ui-phone`, one row: `.song`, `#arrTabs`, `.top-actions` with `flex: none`) got a fifth icon button in 0.121.0 (F-154's `#modeBtn`, commit `34329f3`; bisected v0.115.0..v0.122.0). At 390 px the buttons went from 187 to 233 px and the part strip from 37 px to 0, so its tabs overflowed under `#mixerWrap` / `#layoutSwitch` (`elementFromPoint` at a tab's centre: `#mixerBtn`), unseen and untappable — the clicks of `tools/e2e-page-rhythm.mjs` and `tools/e2e-page-spacing.mjs` on `#arrTabs .tab` timed out. Computers (the strip 277–479 px at 1024–1440), a phone sideways, a tablet, Standard on a phone and Calm's part picker were not affected.
+- `web/src/layout.css`: `body.ui-phone:not(.ui-land):not(.calm)` with two or more children in `#arrTabs`: `header.top` wraps, `.song` takes the first row's free width, `.tabs` its own full-width row (`order: 3`) — the top bar 49 → 93 px; one part alone (Train → Scales) stays one row. Calm untouched.
+- Tests: `tools/e2e-portrait.mjs` — at 390 the top bar's check is now "title and ⚙ on one row, the part tabs (scrollable, tappable) on the next" (≤ 100 px, the first tab hit-tested) and the canvas ≥ 55 % of the height there (57 %; 60 % for tablets and monitors, unchanged).
+
 ## 0.123.0 — 2026-12-12
 
 ### Added (🎧 Hear: Song · Tab · Both in Calm mode and its looks — F-158; branch `ui/look-transports`)
