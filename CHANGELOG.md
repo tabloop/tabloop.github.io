@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.125.1 — 2026-12-12
+
+### Changed (🔀 the modes' order: Calm first, Standard last)
+- `calm/modeCore.ts` `modeChoices`: Calm · Ink · Rail · Orbit · Standard (both switchers, ⌘K, U / Shift+U); `nextMode` from a mode not offered starts from Standard's place. `test-look-switcher` / `e2e-look-switcher` follow the order.
+
+### Changed (🧘 the loop's shading a little stronger in Calm mode)
+- `theme.ts` `loopCalm` (dark rgba(124,196,255,0.18), light rgba(31,111,209,0.17); the classic `loop` stays 0.10) used by `views.ts` `loopFill()` while `body.calm` — Page and Scroll.
+
 ## 0.125.0 — 2026-12-12
 
 ### Changed (📱 Standard on a phone: slim controls while playing, the tab taller — F-165; branch `ui/standard-phone-compact`)
