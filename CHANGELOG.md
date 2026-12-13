@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.130.0 — 2026-12-13
+
+### Changed (🪐 Orbit: the loop's pill beside the ring is a clear on / off toggle — F-179; branch `ui/orbit-loop-pill`)
+- **What's new (for users):** *In Orbit on a computer, the loop's box beside the ring (under Play, "Loop on · Verse · 8 bars") is now plainly a button that turns the loop on and off: click it (or press Enter on it, or L) and the loop switches off with its bars kept; click again and the same loop is back. While the loop is on the box is filled with a soft amber and says "Loop on"; while it's off it's plain and grey and says "Loop off". You can still drag the loop's ends round the ring.*
+- `orbit/orbit.css`: the play column's loop button (`.or-tp-play-col .or-tb-loop`) — `aria-pressed="true"`: an amber tint (`--or-acc` 16 %) and edge (70 %), its words amber; `"false"`: no fill, the ring's edge, its name dim (before: no edge either way, only the name's colour changed); hover a stronger edge / tint. The playing corners' round ∞ unchanged.
+- `orbit/orbitTransport.ts` `sync`: its first line "Loop on" / "Loop off" ("Loop" with no loop yet); off, its hint "click to loop it again" (was "off: click to loop it"). The press is as before — `LookTransport.toggleLoop` (the Loop button's / L's: the loop's bars kept, off → on the same loop); `aria-pressed`, the title "Loop on: Verse · 8 bars — click to turn it off (L)" / "Loop off (…) — click to turn it on (L)" as before. Space still plays wherever the focus is (the app's shortcut), so a just-clicked pill doesn't take it.
+- Tests: `tools/e2e-calm-orbit.mjs` F-179 block (1440 × 900 dark, 1280 × 800 light: paused, Verse looped — the pill on, its words, aria-pressed, title; a click off with the same bars, the grips gone, the looks differ (fill, edge, name colour); again on with the same bars; Enter off / on; L off / on; the end grip still drags the loop; 390 × 844: no pill — the strip's Loop on, off, on with the same bars). Screenshots: `test-packs/orbit-loop-pill-<on|off>-<1440-dark|1280-light>.png`.
+
 ## 0.129.0 — 2026-12-13
 
 ### Changed (🪐 Orbit on a computer: wider bars, the top bar's room while playing — F-178; branch `ui/orbit-wider`)
