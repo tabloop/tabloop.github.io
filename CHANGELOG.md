@@ -2,6 +2,19 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.134.0 — 2026-12-14
+
+### Changed (🏠 Home: Continue beside "Also on the go", a smaller first card — F-187; branch `ui/home-row`)
+- **What's new (for users):** *On Calm's Home on a computer, the card for the song you were on is smaller and sits beside your other recent songs (or "Or start here" the first time), so more of Home fits on the screen. Today's practice and your streak are a slim bar under them (tap it for Progress, as before). On a phone or a narrow window they stay one under the other.*
+- `calm/calmHome.ts`: the Continue hero (`#calmHomeHero`) moves into `.ch-row` beside the recent card (`#calmHomeRecent`); Today (`#calmHomeToday`) follows the row on its own. Ids and behaviour unchanged.
+- `calm/calmHome.css`: `.ch-row` 7fr / 5fr (the two cards the same height); the hero compact (padding 20 × 24, title `clamp(24px, 2.6vw, 32px)`, 46 px pill buttons, a tighter section strip); Today a slim strip (52 px ring, the heading and line on the left, the week's dots on the right). `@media (max-width: 820px)`: one column (Continue, recent, today); the phone (≤ 700 px) also puts the week's dots under the text.
+- Tests: `tools/e2e-calm-home.mjs` checks the layout on a first visit and over a song (1440: the hero beside the recent card and the wider, the row ≤ 320 px, today a full-width strip ≤ 90 px under it; 390: stacked; Continue's buttons ≥ 44 px).
+
+### Changed (🪐 Orbit paused: the ring's middle no longer repeats the score — F-188; branch `ui/orbit-band`)
+- **What's new (for users):** *In the Orbit look, pausing after a pass no longer shows your score twice. The score stays in the top-right corner; the middle of the ring keeps showing where you are — the chord at the playhead and the next one (drums: a fill coming, or the kit) — just as while you play, so it doesn't change when you pause. "Loop bar N" (the weakest bar) is still offered.*
+- `calm/looks/orbit/orbit.ts`: `words()` no longer sets the band's `heading` / `sub` to the pass's "NN %" / "x of y notes · take N" when paused with notes judged; the band is the chord now + "next X" (drums: `fillWords` / the kit's name) paused or playing. `weakest = weakestBar(...)` is still worked out paused with notes judged (the "Loop bar N" suggestion). The band's drawing loses its score-only cases (the paused 50 px size, the "this pass" / "this take" side text, drums' "… this pass · x of y hits"). The score is F-185's top-right corner only (`scoreWords()`, unchanged). Comments updated.
+- Tests: `tools/e2e-calm-orbit.mjs` — paused after the judged pass: the band shows the chord (no %, no "notes"), the corner the %; the F-185 block's paused checks no longer compare the corner with the band, and check the band isn't the score.
+
 ## 0.133.0 — 2026-12-13
 
 ### Added (⌨️ M opens and closes More — F-186; branch `ui/m-more`)
