@@ -2,6 +2,13 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.153.0 — 2026-12-15
+
+### Added (👆 Every mode: drag the tab sideways to find the spot, as Calm — F-211; branch `feature/drag-scrub`)
+- **What's new (for users):** *In every look, press on the tab and slide left or right to move through the song, as in the Calm look's Scroll view: drag right to go back, left to go on. Paused, the song follows your finger; while you play, it goes there when you let go. A short tap works as before, and each look's own grips, knobs and dials still do what they did. In Still, the drag does this while you play; paused it is still the highlighter that sets a loop.*
+- New `calm/looks/dragScrub.ts` (the shared gesture: `dragScrub` with `scrubStart` / `scrubTime` / `barPps`, Calm's rules from `main.ts`'s canvas drag — 6 px, sideways, right = earlier at the tab's px per second, paused: a seek each move; playing: one on release). Wired in `ink.ts` (playing only: the page's bar scale), `rail/rail.ts` (the rail's lanes: the fall's px per second), `orbit/orbit.ts` (the tab panel, not the rings: its bar width), `rig/rig.ts` (the display's tab: `pxb`), `poster/poster.ts` (the line's `pps`; paused the programme's cells, not the clock) and `lap/lap.ts` (the track: 160 px/s; a few lines, no layout change).
+- Help: `#calm-looks-scrub`. Tests: `tools/test-drag-scrub.mjs`, `tools/e2e-drag-scrub.mjs` (each look at 1440 × 900 with a mouse and 390 × 844 by touch).
+
 ## 0.152.0 — 2026-12-15
 
 ### Changed (🎚 The mixer, everywhere: one order — F-212; branch `feature/mixer-order`)

@@ -2,7 +2,7 @@
 
 # Tabloop
 
-**Version 0.152.0** · [what's new](https://tabloop.github.io/help/whats-new.html) · [detailed change log](CHANGELOG.md)
+**Version 0.153.0** · [what's new](https://tabloop.github.io/help/whats-new.html) · [detailed change log](CHANGELOG.md)
 
 **Open the app: https://tabloop.github.io/**
 
