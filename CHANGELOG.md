@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.146.0 — 2026-12-15
+
+### Changed (📰 Poster: the controls stay on the right, paused too — F-206; branch `feature/poster-right`)
+- **What's new (for users):** *In Poster on a computer, the controls now stay in their column on the right all the time: they no longer move to the bottom when you pause and back when you play, so every button is always in the same place. Paused, the song clock, the section's headline, its bars and the summary table fit in the room to the left of them.*
+- `poster/posterCore.ts`: with the column (`tpColumn`, a box ≥ ~600 px high), `wideLayout` lays the paused programme out left of it (`xr` = the column's left − 32 × s): the clock (R shrinks to leave the programme ≥ 55 % of the room, ≥ 90), the headline / loop words / lyric, the grid down to the table, the table (`tend`) under the grid instead of beside the band (4 columns from 480 px, else 2 × 2); `GridLay.maxCols` — the grid's columns chosen for the widest bars (4 at 1440 / 1280, 3 at 1024, 2 at 901). `tpAt(L)` is the one place (the column, else the band / a phone's rows) for both states; `tpPaused` and the 0.35 s slide are gone; the column's speed has no "Speed" key in either state. The short-wide box (no column) keeps the band in both states; phones unchanged. `poster.ts`: `placeTransport` from `tpAt(L)`, the grid's `maxCols`, "PAUSED AT BAR …" fitted to the room; the bars toggle still only playing (its slot kept, nothing shifts); test state `tendAt`. Speed rule drag → speed untouched.
+- Help: Poster's entry (the controls on the right, paused and playing; the short-window band).
+- Tests: `tools/test-calm-poster.mjs` (`tpAt` the same for every box, the column's order; paused with the column at 1384 × 844 … 901 × 704 and 4 / 6 / 7 strings: the clock left of the programme, the programme / grid / table left of the column, headline → grid → table top to bottom, inside, 8 bars ≥ 120 × 60 each); `tools/e2e-calm-poster.mjs` (1440, 1280 × 760, 1024, 901: every control in the same place paused, playing, mid cross-fade and paused again, in order; paused in the Intro and the Verse (8 bars): the clock, the grid's cells and the table inside, left of the column, not overlapping; screenshots `test-packs/poster-column-paused-<w>-dark.png`).
+
 ## 0.145.0 — 2026-12-14
 
 ### Changed (🧘 Calm: Songs at the top left opens the Library — F-202)
