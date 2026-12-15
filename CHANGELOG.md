@@ -2,6 +2,11 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.156.1 — 2026-12-15
+
+### Fixed
+- **Tune & Input → Console:** your tones are now a tidy list, one per line, favourites first and then A to Z, that scrolls on its own. Before, with many tones the buttons piled up and pushed the mixer off the panel.
+
 ## 0.156.0 — 2026-12-15
 
 ### Changed (A roomier Control deck on a computer)
