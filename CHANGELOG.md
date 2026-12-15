@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.143.0 — 2026-12-14
+
+### Added (🎛 Which songs bring their own tones: a mark in the lists and on Home, a note when one opens — F-200; branch `feature/song-tones-mark`)
+- **What's new (for users):** *You can now tell which songs come with their own tones: a small 🎛 marks them in the Library, Recently played, playlists and on Home (beside the song's name on Continue, and on a recent song's cover). When one opens, a short note says "Song's tones" for a few seconds (✕ or pressing anything else closes it); if the song's tones couldn't be read, the note says so and the song plays with your own rig. In Calm and its other modes, More → Sound → Tone says "From this song" while one of the song's tones plays, its arrows go through the song's tones after yours, and "Use the song's tones" is there too.*
+- New `songTones.ts` (pure: `bringsTones` from the manifest's `rigs` alone — rigs.json isn't read, nothing fetched; `tonesKnown`; `tonesMark`; `tonesNote`) and `songTonesNote.ts` (`#songTonesNote`: top centre, z 42 — over Standard and the looks, under Calm's sheets; ✕, or any other press / key makes it go at once (it never sits over a panel just opened); 3.2 s, 6 s for a problem; held while playing via `quietPlay.ts`; once per open from `main.ts` `openSongRigs`, gone when a song without opens).
+- The flag kept with the song: `libraryScan.ts` PackMeta `tones` (scans; `zipPackLate` / `dirPackLate` fill it in at a refresh for songs listed before, with the key — no INDEX_VERSION bump, no full re-read), `library.ts` `note()` (set when the song opens, saved; ☁ `cloudLibrary.ts` `saveIndex`), `recent.ts` `RecentSong.tones` (`main.ts` `noteRecent`).
+- The mark: `libraryView.ts` cards (`.lib-tones`, beside 🥁), `songBadges.ts` `inlineBadges(e, also)` (🎛 after 🥁; a recent song not in the library by its own flag), `recentView.ts`, `calm/calmHome.ts` (`#calmHomeTones` beside Continue's title, `.ch-tones-s` on a recent song's cover; `home.recent()` `tones`).
+- Calm More → Sound → Tone (`calm/calmMore.ts`): "♪ From this song" (`#calmSndRigFrom`), ‹ › through yours then the song's (`pedalboardView.ts` `step(dir, withSong)`; Standard's ◀ ▶ unchanged), "Use the song's tones" (`#calmRowSongTones`; `CalmHost.songTones` → `toneMapView.ts` `useSongRigs`, the same per-song switch as Play → Sections'). Help: "Which songs have them" and More's Tone card under the song's own tones.
+- Tests: new `tools/test-song-tones.mjs` (the flag, what's known, the mark, the note's words, the badges, the pack metadata zipped / unpacked, the late read) and `tools/e2e-song-tones.mjs` (the Library's 🎛, a list from before learning it on open, Recently played, the note in Standard and in calm / ink / orbit — on top, once per open, ✕, another press, gone by itself, none for a plain song, a missing rigs file, switched off — Home's Continue and recent marks, More's Tone card: From this song, ‹ › through both, the switch; screenshots `test-packs/song-tones-*.png`).
+
 ## 0.142.0 — 2026-12-14
 
 ### Changed (🏁 Lap: lighter, smoother, with a frame-rate readout — F-198; branch `feature/lap-light`)
