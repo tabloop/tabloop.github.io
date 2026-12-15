@@ -2,6 +2,12 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.155.1 — 2026-12-15
+
+### Fixed
+- **Restart** (⏮, and the R key) now goes back to the start of the song when no loop is on, and to the start of the loop when one is. Before, a loop you had switched off still pulled you back to its start (and switched itself on again), and the Restart buttons in More and in the loop card did nothing without a loop.
+- In the Calm look, the mode switcher now sits next to the search and the input, as in the other looks, instead of before Page / Scroll / Highway.
+
 ## 0.155.0 — 2026-12-15
 
 ### Added (A bigger More on a computer, in three styles)
