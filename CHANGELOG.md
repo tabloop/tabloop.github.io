@@ -2,6 +2,27 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.156.0 — 2026-12-15
+
+### Changed (A roomier Control deck on a computer)
+- The **Control deck** style of More now uses most of the window: wider and taller, still clear of the transport's buttons.
+- It fits without a scroll bar. The tiles are as big as the window allows and get smaller (never scroll) on a smaller window; the quick row and the deck never change size when you press Play or pause.
+- Each row now has more of its group as tiles:
+  - **Practice tools**: This section (loop the section playing), Start here, End here, Saved loops.
+  - **Sound**: your last tone, the song's own tones, the Song, Tab synth and Master levels (click: on / off or 100 %, scroll: the level), the Mixer, Tune & Input.
+  - **What you see**: Chord names, Fingers, Text size (Page) or Zoom, Bigger while playing.
+  - **Play along**: what Live shows (ghost notes or markers), how forgiving, Live drums, Sing, the Play along page.
+  - **This song**: Key map, Tags, My notes, Sections, Edit the tab.
+- Any of them can go in your quick row with its ☆, like the others. "Everything else" is still there for the rest.
+
+### Added (A bigger Tune & Input on a computer, in three styles)
+- On a computer, **Tune & Input** (the input button at the top) opens bigger, and a small switcher at its top picks how it looks, as for More. Your choice is kept on this computer.
+- **Split** (the first time): on the left, what's happening now — the tuner's needle and note, your input's level, the latency and the tone in use with ‹ › — always in the same place. On the right, the five tabs as before; the Mixer shows in two columns, so it fits without scrolling.
+- **Side drawer**: a tall panel down the right side with the same "now" box on top and every tab below in one list, so you still see the song on the left.
+- **Console**: one big panel with everything at once — Input, Tune, Timing and Tone side by side as tiles, the Mixer's channels across the bottom.
+- Nothing moves when you press Play or pause. While a song plays, only the setup controls (the device, Calibrate, Check my input, Lowest latency, the links to the full pages) fade; point at one to bring it back. The tuner still listens only when you pick Tune.
+- With Tune & Input open, the keys 1–5 go to its tabs. Esc closes it as before. Every look opens the same Tune & Input; phones, tablets and small windows keep it as it was.
+
 ## 0.155.1 — 2026-12-15
 
 ### Fixed
@@ -179,7 +200,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - `looks.ts` (`lap: initLap`), `looksCore.ts` (`LOOK_IDS`, `LOOKS_ENABLED.lap`, "Lap", its hint), `modeSwitch.ts` (a racetrack icon; `modeSwitch.css`: the top bar's icons 1 px narrower each side under 1200 px, so six still fit at 901 px with the part pills' room). The help: the Lap entry and the mode lists.
 - Tests: new `tools/test-calm-lap.mjs` (lapCore) and `tools/e2e-calm-lap.mjs` (1440 / 390 / 844 × 390, dark and light: the map and the chase, the move animated and at once with reduced motion, chips nearing the line, the lanes, the fade, frame time, the section bar and the map's flags loop a section, the B grip dragged sets the real loop, a click on the track seeks, Live laps with LAP 2 and vs last lap, the details and Loop it, the bars kept on this device only, the pit board's 🎯 hits, the transport checks, the phone strip in the same places, drums, no page errors; screenshots `test-packs/lap-*.png`, beside the mock `test-packs/lap-vs-mock-*.png`). Lap added to `test-look-switcher`, `test-calm-ink`, `e2e-look-switcher`, `e2e-calm-m-more`, `e2e-looks-hint-target`, `e2e-looks-gaps`.
 
-
 ## 0.137.0 — 2026-12-14
 
 ### Added (📰 Poster: a new mode, Swiss / Bauhaus — F-192; branch `ui/look-poster`)
@@ -187,7 +207,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - `calm/looks/poster/` (new): `poster.ts` (the look: two canvases — static parts redrawn on a signature, the scrolling line and the small clock each frame; a 0.35 s cross-fade paused ↔ playing, reduced motion at once; DOM for the index of sections, the loop's grips (role slider, ← → `nudgeEdge`), the WEAKEST button, the tip, the kit hint and the transport — `data-tp` buttons with a word under each, the speed rule a `role="slider"`), `posterCore.ts` (pure: the three layouts — wide / phone / short — the clock's maths, `dragGrip`, `lineItems` / `lineBars` with the loop wrapping, `programmeBars`, `gridShape`, `posterStates` / `tally` / `tendRows` / `weakestOf`, the speed rule), `poster.css` (the palettes as `--po-*` vars: dark default, the mock's warm light, midnight / contrast; system fonts). Judging as Orbit (`lookHint.ts` `noteGhosts`, `feedback.ts` `verdict`, `orbitCore.ts` tendencies, `sectionScores.ts` session in `tabloop.barScores`); `hits()` for the F-190 card from the grid's judged discs. Lyrics: the line sung over the tab while playing (the lyrics bar folded while Poster shows them: `body.po-lyr-in`).
 - `looksCore.ts` / `looks.ts`: the look `poster` (name "Poster", its hint); `modeSwitch.ts`: its icon; `modeSwitch.css`: the classic top bar's mode icons 5 px padding under 1000 px (six fit at 901 with the part pills' room). Help: `#calm-look-poster`.
 - Tests: new `tools/test-calm-poster.mjs` (the layouts at 8 sizes × 3 string counts: inside the box, 44 px, apart; the clock, the grips, the line's loop wrap, the programme, the judging words, the speed rule) and `tools/e2e-calm-poster.mjs` (the look, both states, the line scrolling, the static page not redrawn per frame, controls in place, the index, the grips dragged / keys, wedges click / drag, programme click seeks, L, M, ⌘K, the speed keys, the shared transport checks, 👂 Live judged with slips — marks, score, tendencies, the card's hits, WEAKEST loops its bar — phones upright / sideways, light / dark, reduced motion, drums; screenshots `test-packs/poster-*.png`, beside the mock `test-packs/look-transport-poster-*.png`). Updated for the sixth mode: `test-look-switcher`, `test-calm-ink`, `e2e-look-switcher`, `e2e-calm-ink`, `e2e-calm-m-more`, `e2e-looks-gaps` (Poster's Live on a drum part, More's view rows), `e2e-looks-hint-target`.
-
 
 ## 0.136.0 — 2026-12-14
 
@@ -241,7 +260,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - `calm/calm.ts`: a capture-phase keydown (beside U's): M / Shift+M toggles `ctx.openSheet("more")` / `closeSheet()` when Calm mode is on and the song screen (`np`) or one of Calm's screens (`screens.active()`) shows; not while typing (a text input, textarea, select, contenteditable), with ⌘K open, `ownsKeys()` (a Calm screen's tool, `[data-own-keys]`, Ear training, a tool's main view, another dialog), any `dialog[open]`, the part list or a mode menu open, nor with a modifier or a repeat. Precedence: on the song screen with a YouTube video open (new optional `CalmHost.youtube()`, `main.ts`: `!!yt`) the key is left to main.ts's M (add a marker); on Calm's screens M is More's (stopImmediatePropagation, so no marker there). Rail's and Orbit's More call Calm's More, so M is the same in every look.
 - More's buttons (`calmTransport.ts` `#calmMoreBtn`, Rail's and Orbit's `[data-tp="more"]`): title "More for this song (M): …", `aria-keyshortcuts="M"`. Help: the key table's M row and Calm's More bullet. (⌘K has no single "More" entry; its "Open …" group entries are unchanged.)
 - Tests: new `tools/e2e-calm-m-more.mjs` (1440 × 900 and 390 × 844: M / Shift+M opens and closes More on the song in Calm, Still, Rail and Orbit, the buttons' title / aria-keyshortcuts, More opened by its button closes with M; ⌘K's field and a text field get the "m"; a modal dialog; Calm's Home and Jam page toggle; the Looper and Ear training don't; the Arcade's ⌨ Typing gets "m" / "M"; a YouTube video in Calm: M marks, More stays closed; Standard: M opens nothing).
-
 
 ### Added (🏠 Calm: Home is a hub for every mode — F-182; branch `ui/calm-home-hub`)
 - **What's new (for users):** *In Calm mode (and in Still, Rail and Orbit) Home is now a calm hub. At the top, a big card for the song you were on: its name, where you were (the section, the speed, your last score), with Continue (it opens just as you left it, in your look) and Start over. The first time, it offers the demo song and Open a song file… instead. Below: today's practice and your streak (tap it for Progress), your other recent songs with a ▶ each, and one card per mode — Songs, a song file, a YouTube video, Backing tracks, the Looper, the Pedalboard, Scales, Ear training, the Arcade, Independence, Voice and the Speed trainer — each saying what Continue picks up. One tap opens it, and ‹ brings you back to Home. Progress, Practice plans, Create, Explore, How to read tab and Help sit in a quiet row underneath, with the privacy policy and terms at the very bottom. The top bar has search (⌘K), the mode, your input and ⚙ Settings. On a phone it's the same, in one column, without the tab bar. Standard's Home hasn't changed.*
