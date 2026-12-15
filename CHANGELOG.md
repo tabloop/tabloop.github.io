@@ -2,6 +2,12 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.145.0 — 2026-12-14
+
+### Changed (🧘 Calm: Songs at the top left opens the Library — F-202)
+- **What's new (for users):** *In Calm and its other modes, the Songs button at the top left (beside ‹ Home) now opens your Library, with its search and filters, over the song. ✕ or Esc takes you back, and the song keeps playing.*
+- `calm/calm.ts`: `#calmSongs` presses `welcomeLibrary` (closing the Songs panel if Calm had it open); no pressed state. Tests: `tools/e2e-calm.mjs`.
+
 ## 0.144.1 — 2026-12-14
 
 ### Fixed (📚 Drive and other cloud libraries: a Refresh checks older songs for their own tones — B-50)
