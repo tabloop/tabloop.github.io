@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.152.0 — 2026-12-15
+
+### Changed (🎚 The mixer, everywhere: one order — F-212; branch `feature/mixer-order`)
+- **What's new (for users):** *Every mixer now shows the same things in the same order: Song · Tab · Both on top (what you hear), then the song, Master, My input, the tab synth, the metronome, MIDI, your take, and then each of the song's parts. The Mixer in the top bar has the Song · Tab · Both choice too, and Calm's Sound and Tune & Input → Mixer show every channel, your input and MIDI included.*
+- `mixerOrder.ts` (new): `MIX_CHANNELS` / `MIX_ORDER` (hear, song, master, myinput, synth, metro, drums, inst, take, parts) and `inMixOrder()`, used by every mixer. `mixer.ts` builds its rows in that order; `mixerInput.ts` puts 🎸 My input (and its line) right after Master (was: between My take and Master). `index.html` + `main.ts` `renderAudioCycle`: `#mixerHear` (Hear: Song · Tab · Both, `data-hear`, `aria-pressed`, `role=group` "What you hear") on top of the 🎚 Mixer — `setAudioMode`, the same choices as the transport's (a song with no recording: only Tab; YouTube: none); hidden while the Arcade's own levels show (`#mixerFinger`, now placed after it). `style.css`: `.mix-hear`; Master's separator line moved under My input's line.
+- Calm: `calmHear.ts` `hearRow()` (More → Sound keeps `#calmRowHear` / `#calmHearSeg`; Tune & Input → Mixer gets one); `calmMixer.ts` lists the channels in `inMixOrder` and then the parts (was: parts first), Metronome named Metronome (was Click); `calmMore.ts` Sound: Hear, the mixer with every channel (was Song, Tab synth, Click, Master), then Pitch and Tone, the song's tones, Advanced mixer (pans, reset); `calmTune.ts` Mixer: Hear on top. No change to what plays.
+- Before: the 🎚 Mixer was Song, Tab synth, Metronome, MIDI drums, MIDI instruments, My take, My input, Master, then the parts (no Song / Tab / Both); Calm's Sound was Hear, Pitch & Tone, then the parts, then Song, Tab synth, Click, Master; Tune & Input → Mixer the parts, then the channels in the 🎚 Mixer's order. Help: `#mixer-order` (🎚 Mixer, Calm's More → Sound, Tune & Input). Tests: `tools/test-mixer-order.mjs` (new), `tools/e2e-mixer-layout.mjs` (the order at 1280, 1440 and 390 Standard, Portrait 390 / 820; Hear → Tab / Both / Song), `tools/e2e-calm.mjs` (More → Sound at 1440 and 390, Tune & Input → Mixer), `tools/e2e-mixer-pan.mjs`, `tools/e2e-mixer-input.mjs` (the new order).
+
 ## 0.151.0 — 2026-12-15
 
 ### Changed (🏁 Lap: camera heights in Framing; the sections under the song card; the lyrics placed elsewhere — F-210; branch `feature/lap-camera`)
