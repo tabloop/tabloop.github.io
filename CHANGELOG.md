@@ -2,6 +2,17 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.155.0 — 2026-12-15
+
+### Added (A bigger More on a computer, in three styles)
+- On a computer, **More** opens bigger, and a small switcher at its top picks how it looks. Your choice is kept on this computer.
+- **Split panel** (the first time): on the left, what you change while you play — Speed, Loop (on / off, this section, start here, end here), Back to the loop's start, Count-in, Metronome, Hear Song · Tab · Both, My part (mute, solo, level), Tone and Pitch — always in the same place. On the right, the five groups as tabs, each shown whole. While you play, the right side empties so you see the tab through it; click a tab to see it anyway.
+- **Side drawer**: everything in one long list down the right side, the quick controls pinned on top and a search box that narrows the list as you type. While you play, the list fades; point at it to bring it back.
+- **Control deck**: big tiles that show how each thing is set. Click a tile to switch it, scroll on it or use its − + to change a value. The top row is your own quick row: ☆ adds a tile (up to 8), ★ takes it out, drag to put them in your order. While you play, only your quick row shows.
+- Nothing moves when you press Play or pause: things only appear, empty out or fade.
+- With More open, the keys 1–5 go to its groups (Split panel, Side drawer) and 1–8 press your quick row (Control deck). M and Esc open and close it as before.
+- The group buttons beside the transport open More at their group, and every look (Rail, Orbit, Rig, Poster, Lap, Still) opens the same More. Phones, tablets and small windows keep More as it was.
+
 ## 0.154.0 — 2026-12-15
 
 ### Changed (🎚 The mixer: tidier, and your recent tones one click away)
