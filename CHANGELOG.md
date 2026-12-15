@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.154.0 — 2026-12-15
+
+### Changed (🎚 The mixer: tidier, and your recent tones one click away)
+- **My take** now sits right after **My input** in every mixer, and still only shows once you have recorded a take.
+- **MIDI drums** and **MIDI instruments** only show when the song has drums or instruments played from MIDI (a drum part, an instrument you added, a keys part). The rest of the time they are out of the way.
+- In Calm's **More → Sound**, **Pitch** and **Tone** are now at the top, above what you hear and the mixer.
+- **Recent tones:** under Tone, a button for each of the last five tones you picked, the newest first. Click one to play with it again; the one playing looks pressed. They are kept on this device only, and a song's own tone shows only while that song is open.
+
 ## 0.153.0 — 2026-12-15
 
 ### Added (👆 Every mode: drag the tab sideways to find the spot, as Calm — F-211; branch `feature/drag-scrub`)
