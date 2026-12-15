@@ -2,6 +2,17 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.149.0 — 2026-12-15
+
+### Added (🎵 The song's key: click it to change the pitch — F-207; branch `feature/key-pitch`)
+- **What's new (for users):** *Click the song's key under its title (in Calm and its other modes, the key in the line under the song's name) to change the pitch: − and + move it a half-step at a time, it says the key the song sounds in now, and Back to original puts it back. The song keeps playing while you change it. With the pitch changed, the key shows the new key and the change, for example "F♯ minor (+2)". The key map is one click further, in the same little window.*
+- New `keyPitch.ts` (the popover `#keyPitch`, mounted with `attachKeyPitch` on `#songKey` from `main.ts` and on Calm's new `#calmKey` in `calm/calmTransport.ts`'s subtitle; Esc / outside / ✕ close, ← → ↑ ↓ − + step; `refreshKeyPitch` from `showPitch`, closed when a song opens). `keyMap.ts`: `transposeKey`, `shiftText`, `keyAfterShift`; `keyLabel`'s text has the shift ("Key: F♯ minor (+2)"). `keyMapView.ts`: the chip no longer opens the key map itself; `shownKey()`. `calm/calm.ts`: its Esc leaves the popover's to it. `calm/calmMore.ts` Key row and `calm/calmPalette.ts` "Key map": press `#paKeyMap`. CSS in `groups.css`, `calm/calm.css`.
+- Help: `#song-key`. Tests: `tools/test-key-pitch.mjs`, `tools/e2e-key-pitch.mjs` (Standard and every Calm look); `tools/test-key-map.mjs`, `tools/e2e-key-map.mjs` updated (the chip's text, Key map via the popover).
+
+### Changed (🎸 A song opens on its Lead part, else Rhythm, else Bass — F-208; branch `feature/default-part`)
+- **What's new (for users):** *A song you open for the first time now starts on its Lead part, or its Rhythm part when there's no Lead (or another guitar part), then Bass — no longer on Bass just because the song's file lists it first (as many songs that come with their own tones do). When two parts are alike, the one with the song's own tones is picked. Pick another part and the song remembers it, as before; if you play bass, pick Bass once and it stays. Works the same in Calm.*
+- New `defaultPart.ts` (pure: `partKind` by `type` then name, `isAltPart`, `partHasTones`, `defaultPartOrder` / `pickDefaultPart`, `openedOnOldDefault`). `main.ts`: `defaultTab()` on open and when no part is left shown; a part picked by hand (tab, +, Tracks panel) sets `partPicked` → `picked: true` in the song state; a state from before showing only the file's first part, never picked, isn't restored. `songState.ts`: `picked`. Help: `#default-part`. Why Bass came first: packs converted with their tones list parts alphabetically by id (bass, lead, rhythm, vocals). Tests: `tools/test-default-part.mjs`, `tools/e2e-default-part.mjs`.
+
 ## 0.148.0 — 2026-12-15
 
 ### Changed (🏁 Lap on a computer: the road fills the screen, less around it — F-203; branch `feature/lap-wide`)
