@@ -2,6 +2,13 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.150.0 — 2026-12-15
+
+### Added (🎵 Pitch from the tuning too — F-209; branch `feature/tuning-pitch`)
+- **What's new (for users):** *Click the song's tuning (E Standard, beside the key under the song's title, or in the line under the song's name in Calm on a computer) to change the pitch: the same little window as the key, with − and +, Back to original, and what the song sounds like now — for example "Sounds like F# Standard, played in E Standard". It works for songs whose key isn't known too.*
+- `keyPitch.ts`: `attachKeyPitch(el, "tuning")`; opened from a tuning, the line is the tuning (`KeyPitchHost.tuningAt` / `pitchMode`: "Tune to …" when Pitch retunes the strings, "Sounds like … played in …, the frets move" when the frets move; just the half-steps with no tuning), then the key if known; focus back on the opener. `main.ts` `renderSongTags`: the tuning chips are buttons (kept from one render to the next so the popover stays anchored while the pitch retunes them), `ownTuningAt` (the part's own tuning from `trackCache`). `calm/calmTransport.ts`: `#calmTuning` in the subtitle (computer only; text on a phone, like `#calmKey`). CSS `style.css`.
+- Before: the tuning chip was a plain label (a tooltip with the strings, no click). Help: `#song-key`. Tests: `tools/e2e-key-pitch.mjs` (the tuning in Standard, Calm and Still; Pitch retuning the chip; a song with no known key, Standard and Calm).
+
 ## 0.149.0 — 2026-12-15
 
 ### Added (🎵 The song's key: click it to change the pitch — F-207; branch `feature/key-pitch`)
