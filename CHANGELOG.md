@@ -2,6 +2,12 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.144.1 — 2026-12-14
+
+### Fixed (📚 Drive and other cloud libraries: a Refresh checks older songs for their own tones — B-50)
+- **What's new (for users):** *In a Google Drive (or other cloud) library, ↻ Refresh now checks every song for its own tones, including the ones added before the 🎛 mark, so the 🎛 Own tones and No own tones filters find them all. The first Refresh after this update reads a little of each older song once; after that it's as quick as before.*
+- `cloudLibrary.ts` `tonesUnread`: a pack listed without `tones` isn't kept by its rev on a scan; read again once (by ranges). `libraryView.ts`: the cloud hint says ↻ Refresh. Test: `tools/test-cloud-library.mjs`.
+
 ## 0.144.0 — 2026-12-14
 
 ### Added (📚 The Library's filter by the song's own tones — F-201; branch `feature/lib-tones-filter`)
