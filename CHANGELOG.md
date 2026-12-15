@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.144.0 — 2026-12-14
+
+### Added (📚 The Library's filter by the song's own tones — F-201; branch `feature/lib-tones-filter`)
+- **What's new (for users):** *In the Library you can now show only the songs that come with their own tones, or only the ones that don't: two new filters, 🎛 Own tones and No own tones, sit beside the tuning and drums filters, each with how many songs it finds. Songs added before the 🎛 mark existed are checked quietly in the background ("Checking 3 songs…") and join the list as they're found; songs that can't be checked right now are left out, and the Library says why. It works the same from Calm's All songs.*
+- `songTones.ts`: `TonesFilter`, `entryTones(e, isPack)` (a pack's flag, undefined for a pack listed before 0.143.0; any other kind of song: no), `tonesFilterKeeps` (known ones only while filtering). `libraryView.ts`: chips `data-tones="with" | "without"` in the Songs tab's `.lib-chips` (session-only like the tuning / drums / type chips; mutually exclusive; counts of the known; shown when any song has or may have tones), `.lib-tones-hint` ("🎛 Checking N songs…", and "N songs left out, …" with the reason: the cloud copy not on this device, the folder to allow / pick again, or couldn't be read), a background fill one song at a time (redraw throttled to 250 ms, each song tried once a session, stops when the filter goes off or the window closes, `saveIndex` at the end).
+- `library.ts`: `canCheckTones` (packs only, not inside a container; local: folder readable without asking; ☁: `isKept`), `checkTones` (the manifest only via `zipPackLate` / `dirPackLate`, fills `key` too if missing; never prompts), `saveIndex`. `cloudLibrary.ts`: `keptSource` (the song's files from the device's cache only, the listed rev — nothing downloaded). `main.ts`: test hook `__feedpak.library`. `style.css`: `.lib-tones-hint`.
+- Help: the Library's "Songs with their own tones" (`#library-tones-filter`), linked from "Which songs have them".
+- Tests: `tools/test-song-tones.mjs` (the predicate; `keptSource` from a memory cache, another rev / not kept → null, no reads); `tools/e2e-song-tones.mjs` (the chips and counts, With / Without / off; flags dropped in memory → "Checking 2 songs…", "Checking 1 song…", resolved, kept in the index, not read again; a list from before with the folder to pick again → left out and said so; Calm's All songs → the same filter; screenshots `test-packs/lib-tones-filter*.png`).
+
 ## 0.143.0 — 2026-12-14
 
 ### Added (🎛 Which songs bring their own tones: a mark in the lists and on Home, a note when one opens — F-200; branch `feature/song-tones-mark`)
