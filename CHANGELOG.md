@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.147.0 — 2026-12-15
+
+### Added (🎛 Rig: practice buttons beside Play and Restart — F-204; branch `feature/rig-buttons`)
+- **What's new (for users):** *Rig mode has four new practice buttons: Count-in (a bar of clicks before playing, time to get your hands on the guitar), Click (the metronome, its light blinking on the beat), and [ Start and End ], which start or end the loop right where you are. On a computer they sit in the row of small buttons under the screen; on a phone held sideways along the top; on a phone held upright Count-in and Click sit beside Live and Rec. They stay in the same place whether you're playing or paused.*
+- `rigCore.ts`: `RigLayout.extras` (`Extra`: countin · click · loopa · loopb, `EXTRAS`): a computer — the small buttons' row (y 152, 32 tall) under the LCD (now 96 tall), the brand beside them only where 270 units are left; a phone on its side — the top row between the LCD (narrower) and the nixies, 68 × 68 (≥ 43 px at k 0.636); a phone upright — Count-in over Click beside Live over Rec (all 66 wide, a 2 × 2 grid right of the ring: no room taken from the display). `slimAx(L, "extra", i)`: those above the display don't shrink, a phone's each about its own centre (as Live / Rec).
+- `lookTypes.ts` / `looks.ts`: `LookTransportState.countIn` / `.click` ({ on, can }: not with a YouTube song), `LookTransport.toggleCountIn` / `toggleClick` (the app's `#countIn` / `#metronome`, as More → Practice tools' switches) and `loopHere("a" | "b")` (the loop panel's ⌖ buttons: the `[` / `]` keys' `loopEndHere`). No playback logic in Rig.
+- `rig.ts`: the four buttons (`data-tp` countin · click · loopa · loopb; aria-label / title, aria-pressed for the two switches, aria-keyshortcuts `[` / `]`), drawn as Rig's small pushbuttons with a jewel (Count-in amber, Click green on the first fifth of each beat while playing, [ ] flash amber 260 ms); touch zones ≥ 44 px (unclash as the others). The strings' names on the display never taller than the strings are apart (a small phone's paused tab).
+- Help: Rig's entry (`#calm-look-rig`). Tests: `tools/test-calm-rig.mjs` (each layout: the buttons, their order, size, place — under the LCD / between the LCD and the nixies / beside Live and Rec; slim: not shrinking above the display, a phone's about their centres; touch zones), `tools/e2e-calm-rig.mjs` (each button there and inside Rig's box at 1440, 1280, 1024, 901 × 760, 390 × 844, 844 × 390; none overlapping; exactly where they were playing, a phone's slimmer; Count-in / Click turn the app's count-in / metronome on and off, Enter on a focused one, a tap on a phone; [ Start / End ] set the loop's ends at the playhead).
+
 ## 0.146.0 — 2026-12-15
 
 ### Changed (📰 Poster: the controls stay on the right, paused too — F-206; branch `feature/poster-right`)
