@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.157.0 — 2026-12-15
+
+### Added (Song's tones or My tones, one switch)
+- For a song that comes with its own tones, a clear two-way switch, **Song's tones | My tones**, is now everywhere you pick a tone: at the top of Tune & Input → Tone (in Split, Side drawer and Console alike), the full Tune & Input → Amp, Play → Tones, the Pedalboard, Play → Sections and More → Sound. It replaces the old "Use the song's tones" switch and checkbox. The Control deck's Tones tile shows "Song's" or "Mine"; click it to switch.
+- It's the same switch everywhere: change it in one place and the others follow. Tabloop remembers your choice for each song.
+- **Song's tones** plays the song's tone for the spot you're at straight away, not only at its next change. **My tones** plays your own rig, the one you last chose for that song (or the one you were using). It works while the song plays, and you can switch back and forth as often as you like: your rigs and tone choices stay as they were.
+- When such a song opens, its "Song's tones" note now has a **Use my tones** button. After you press it, the note says how to switch back, and its button switches back too.
+- With the keyboard: Tab to the switch, then the arrow keys (or Home / End) pick one, and Enter picks the one in focus. Songs without their own tones don't show the switch.
+
 ## 0.156.1 — 2026-12-15
 
 ### Fixed
