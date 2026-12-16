@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.159.0 — 2026-12-15
+
+### Added (Pop-ups for the Control deck's tiles)
+- In More's **Control deck**, tiles that need more than a click now open a small pop-up right beside them as soon as you click them: Speed (− +, an exact %, or 50 · 75 · 90 · 100 %), Loop (on / off, this section, start here / end here, move the loop a bar earlier or later, save it), Metronome (on / off and its level), My part (which part, mute, solo, level), Tone and your last tone (your rigs as a list, ‹ ›, recent tones and Song's tones | My tones), Pitch (− +, back to 0), the speed trainer (from, to, step, every how many loops), Takes (play, pick or delete one), Saved loops (pick one), the Song, Tab synth and Master levels, View, Chord names, Fingers, what Live shows, how forgiving it is, Text size, Zoom, Tags (tick, untick or add a tag) and Key (the same pitch picker as the song's key).
+- One pop-up at a time. Esc, a click elsewhere or the tile again closes it (Esc closes the pop-up first, then More), and you're back on the tile. Tab and the arrow keys move inside it. It always stays inside the window and never moves the deck.
+- Keys 1–8 open a quick row tile's pop-up too (press again to close it); simple on / off tiles still switch at once.
+- While you play, your quick row's pop-ups work as well, in a smaller size so the tab stays in sight.
+- Simple tiles (Count-in, Back to the loop's start, Hear, Lyrics, Live…) and the ones that open a page still work with one click. Scrolling on a tile and its small − + still change the value without opening anything; ☆ and dragging work as before.
+
 ## 0.158.0 — 2026-12-15
 
 ### Changed (Control deck tiles fill their rows)
