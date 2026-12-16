@@ -2,6 +2,17 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.160.0 — 2026-12-16
+
+### Added (Bar length in every mode that scrolls)
+- Calm's **Scroll** view, **Rail**, **Rig**, **Poster** and **Lap** now all have the same small control for how long a bar is: **− Bars ×1 +**, with a row of ten dots showing the step.
+- Ten steps instead of two or three: from **×0.5** (short bars, many more in view — handy for a rhythm part that repeats a lot) to **×3** (long, wide bars with the notes far apart). **×1** is the length each mode always had.
+- Rail and Lap get it for the first time. In Rig it replaces the More / Longer / Longest button at the top right of the display; in Poster it replaces More · Longer under the speed (it still shows while you play).
+- In Calm's Scroll view it sits at the top right of the tab and moves the same **Zoom** as More → What you see → Zoom and the Control deck's Zoom tile, in steps. Zoom now goes up to 480 for the ×3 step.
+- Change it while you play: the song keeps its place and nothing else on the screen moves. Each mode remembers its own choice on this device; your old Rig and Poster choices carry over.
+- It never gets so long that you see less than about two and a half beats ahead, or so short that the numbers run into each other.
+- With the keyboard, Tab to − or + and press Enter; Space still plays and pauses.
+
 ## 0.159.0 — 2026-12-15
 
 ### Added (Pop-ups for the Control deck's tiles)
