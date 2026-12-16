@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.158.0 — 2026-12-15
+
+### Changed (Control deck tiles fill their rows)
+- In More's **Control deck**, each row of tiles now stretches across the whole width: no more empty space at the right.
+- Tiles that show longer things get more room: your tone's name (e.g. "Clean Rhythm"), the loop, My part, Speed, Hear, the levels, the recent tone, saved loops, the key, tags, Bigger while playing, what Live shows and how forgiving it is. Their names and values are no longer cut short with "…" when there's room for them.
+- A row with only a few tiles keeps them a sensible size instead of making them huge. Your quick row works the same way.
+- As before: no scroll bar, nothing moves when you play or pause, and pinning (☆), dragging and keys 1–8 work as they did.
+
 ## 0.157.0 — 2026-12-15
 
 ### Added (Song's tones or My tones, one switch)
