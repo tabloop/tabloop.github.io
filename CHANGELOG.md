@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.161.0 — 2026-12-16
+
+### Changed (Even shorter bars)
+- The bar-length control in Calm's **Scroll** view, **Rail**, **Rig**, **Poster** and **Lap** now has sixteen steps instead of ten: it goes down to **×0.1** (a tenth of the usual length, many bars at once) with finer steps on the way (×0.1 · 0.15 · 0.2 · 0.25 · 0.33 · 0.4 · 0.5 · 0.6 · 0.75 · 0.85 · **1** · 1.25 · 1.5 · 2 · 2.5 · 3). The long end is the same.
+- The short steps now really show more bars. As notes come closer together the fret numbers get smaller (never too small to read), and when the same chord or note is played again quickly, the repeats are drawn as short strokes, with the full chord shown again every so often.
+- Two different notes on a string never run into each other: if a part has fast notes, the bars stop getting shorter where the numbers would touch.
+- The dots under the value are now a thin bar (with a notch at ×1), so sixteen steps still fit, on a phone too.
+- In Calm's Scroll view the Zoom now goes down to 16 for the ×0.1 step. Highway, which shares the Zoom, keeps its usual shortest so it stays readable; your Zoom isn't changed.
+- Your saved choices stay as they were (×1 is still ×1, ×0.5 is still ×0.5).
+
 ## 0.160.0 — 2026-12-16
 
 ### Added (Bar length in every mode that scrolls)
