@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.162.0 — 2026-12-16
+
+### Added (Busy parts stay readable in Rail and Lap)
+- When a rhythm part strums the same chord again and again and the bars are short, Rail and Lap now draw it more simply so you can still follow the rhythm. The first hit of the chord is shown in full; the hits after it become strum bars on a light block (long for down, shorter and lighter for up, thick for an accent, a dashed edge for palm muting).
+- A bar that's the same as the one before shows a **%** ("same as bar 3"). A new chord's first hit is outlined, and a small **→ G5** warns you a few hits before it. Strums far ahead blend into one band.
+- With very short bars it becomes a single rhythm line: one bar per hit and the chord's name where it changes.
+- Solos, single notes, changing notes, bends, slides, hammer-ons, pull-offs and other techniques, the first hit of a section and one-string palm-muted chugs are always shown in full. Live still judges every hit and marks its strum bar. Drum parts are unchanged.
+- A new **Busy: Auto · Full · Rhythm** button next to Bars (also in More → What you see, the Control deck and ⌘K). Auto is the start; **Full** shows every note exactly as before. Each mode remembers its choice on this device.
+- **Try the options:** the ⚙ next to it (or ⌘K "busy parts") opens a panel where you can switch each idea on or off, choose how upstrokes look, set the warning's distance, when Auto simplifies, and more. It changes the drawing as you play, and Reset to defaults puts it all back.
+
 ## 0.161.0 — 2026-12-16
 
 ### Changed (Even shorter bars)
