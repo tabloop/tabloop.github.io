@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.165.0 — 2026-12-18
+
+### Added (Hear your take right where you played it)
+- When you finish a take, **▶ Hear it · Again · Delete** appear right on the take, at the bottom of the tab (in a look, under the bar at the top), on a computer and on a phone, in the classic layout, Calm and every look. Nothing opens and you don't leave the song.
+- **▶ Hear it** plays the take back with the song (it turns into **Stop** while it plays). **Again** records the same part again: the loop, or from where the take started. **Delete** removes the take straight away, without asking, and offers **Undo** for a few seconds in case you didn't mean it. ✕ hides the buttons; the take stays.
+
+### Fixed
+- The ⚙ button's tooltip now says Settings (it said "About, credits and licences").
+- After a take, Rec no longer stays armed: it turns off once you stop, so pressing ▶ to listen plays your take instead of recording over it. Press Rec (or **Again**) for the next take. With *Keep going* and a loop, every pass is still a take until you stop.
+
 ## 0.164.0 — 2026-12-18
 
 ### Changed (More is the same in every look)
