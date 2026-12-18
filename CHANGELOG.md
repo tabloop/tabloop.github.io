@@ -2,6 +2,24 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.167.0 — 2026-12-18
+
+### Changed (More shows each thing once)
+- On a computer, the controls you use while playing (Speed, Loop, Count-in, Metronome, Hear, My part, Tone and Pitch) are now only in More's **While you play** part, and no longer a second time in Practice and Sound. Practice keeps **Save this loop**.
+- **Again** (back to the loop's start) is now a button on the Loop line instead of a row of its own.
+- **Show what I play: Ghost notes · Markers · Off** replaces the separate Ghost notes switch and Show choice. **Off** draws nothing on the tab while Live listens (it still listens and scores); a take you pick still shows.
+- **Size** replaces Text size and Zoom: the text size in Page view, the zoom in Scroll and Highway.
+- **Settings** is one entry in This song (and one tile in the Control deck), instead of Advanced settings, More display settings, Feedback settings and Everything else.
+- On a computer, the look and Page / Scroll / Highway are no longer in More, since they're in the header. On a phone they stay in More.
+- The Control deck follows: fewer tiles, none for something you already have (Loop's tile has This section, Start / End here and Again).
+- "Tab synth" is now called **Tab sound**. The "Sections and saved loops" link is now **Sections**, since that's where it goes; saved loops are under Practice → Loop details.
+- ⌘K still finds everything by its old names too (Ghost notes, Text size, Zoom, Advanced settings, Back to the loop's start…).
+
+### Added (Tone changes right where the Tone is)
+- The Tone control (in More's While you play, the Control deck's Tone pop-up, and the Tone card on a phone) has a **Tone changes** part: the song's tone changes with their time, rig and level, **＋ Tone change here** to add one where the song is, and a tone chip for each section. Click a change to open its window (rig, ◀ ▶ ⏮ ⏭, Level, 🗑) without leaving More.
+- Click the rig's name to **pick any rig** from a list, instead of stepping through them one at a time with ‹ ›.
+- With no saved rig yet, **Make my first rig** saves what you hear now as your first rig, right there.
+
 ## 0.166.0 — 2026-12-18
 
 ### Added (Tone changes on screen in every look, and the rig playing now)
