@@ -2,6 +2,20 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.166.0 — 2026-12-18
+
+### Added (Tone changes on screen in every look, and the rig playing now)
+- The tone-change marks are now in **every look**: Calm's Highway view (beside the lanes), Rig (on the display, under the strings), Poster (just inside the song clock's ring), Orbit (just inside the song's ring, for the whole song, not only the bars on the tab) and Lap **while playing** (pins on the top edge of the sections strip; paused they stay on the track map). Drag them, click them for their window with its **Level**, and use the keys, as everywhere else.
+- Press **T** in any look to add a tone change where you are: its window opens right by its new mark, without leaving the look.
+- **Every mark shows its rig's name** (a small coloured label, *Clean*), readable while the song plays. When marks are close together a label moves a row down, or shows just its dot (the name is in its tooltip). Click the label as you would the mark.
+- **The song's own tone changes are always marked**, also one whose tone you haven't chosen a rig for yet: it shows hollow (*Crunch · no rig*) and a click lets you choose its rig.
+- **The rig playing now** is always on screen while the song plays: a small chip with its colour at the top of Calm mode in every look (and on a phone), and the label under the seek bar in the classic layout. It changes at each tone change and shows the level when it isn't 0 dB. Click it to open the change playing now (or the tone choices when there's none).
+- Calm's **Tune & Input → Tone** has **This change's level** for the change playing now, in Split and Side drawer, with **Reset** (in Console, click the rig chip at the top).
+
+### Fixed
+- After a take in a look, the ▶ Hear it · Again · Delete bar no longer covers the look's own buttons (such as Lap's lap chip on a phone): it moves to a free spot.
+- Pressing Delete on the mark of a tone change you added now removes its mark at once.
+
 ## 0.165.0 — 2026-12-18
 
 ### Added (Hear your take right where you played it)
