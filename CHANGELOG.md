@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.163.0 — 2026-12-18
+
+### Added (Move a tone change exactly where you want it, and give it its own volume)
+- Every tone change now has a small coloured mark **on the tab**, just under its line (the loop's marks are above the line, so they never get in each other's way): in Page and Scroll, in Calm mode's Page and Scroll and in Still, beside the song's line in Rail, and on the inside edge of the track in Lap while paused. The seek bar has them too.
+- **Drag a mark** to move the change. It snaps to the nearest beat; hold **Shift** to snap to a bar line, or **Alt / Option** to place it freely. A small label shows where it lands (*bar 9 · beat 3 · 0:21.4*). With the keyboard: Tab to a mark, ← → move it a beat (Shift: a bar), Enter opens it, Delete removes one you added.
+- This works for every change: one on a section (the section's chip still shows its rig; **Back to the start of the section** puts it back), one you added with **＋ Tone here**, and the song's own tone changes. Moving one of the song's own changes doesn't touch the song file — **Reset to the song's** puts it back.
+- **A level for each change**, from −12 to +12 dB: the sound from that change on gets louder or quieter, on top of *Even out tone volumes*, so a part that gets louder in the song can be brought back in line (or a solo made to stand out). It comes in smoothly at the change, and while the song plays you hear it at once as you move the slider. A level other than 0 shows on the mark (*+3 dB*).
+- Click a mark for its small window: the rig, where it is with ◀ ▶ (a beat) and ⏮ ⏭ (a bar), its **Level** with **Reset**, and 🗑 for one you added. The changes in **Play → Tones** now open the same window, and **Tune & Input → 🎸 Amp / rig** has a level slider for the change playing now.
+- Dragging a mark never moves the song, the loop or the tab; the loop's handles and sliding the tab work as before. Your changes are saved with the song and go to your other devices with it.
+
 ## 0.162.0 — 2026-12-16
 
 ### Added (Busy parts stay readable in Rail and Lap)
