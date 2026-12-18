@@ -2,6 +2,20 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.168.0 — 2026-12-18
+
+### Added (Two rigs at once, in stereo, on the Pedalboard)
+- **🎧 Add a second chain (stereo)** on the Pedalboard (Jam → Pedalboard): one click and your rig has two chains side by side, **A** on the left and **B** on the right. B starts as a copy of A; change its amp, cabinet or effects, add pedals to it (＋ Add block **to A / to B**), or pick another of your rigs for it with **B from**.
+- Between the two chains, a small **Mix** strip: **A ↔ B** (the balance between them), **Pan A / Pan B** (hard left and right, anywhere in between, or both in the middle), **Level A / Level B**, and one-click **↔ Wide** and **● Blend**. You hear every change at once.
+- On a phone, A, the Mix strip and B are stacked.
+- A rig with two chains saves, syncs and comes back like any other rig, and switches as a whole at a tone change in a song; the change's own volume and *Even out tone volumes* apply to both sides together. Takes remember it too, and play back in stereo.
+- Chorus and Delay have a new **Width** knob: the chorus's second voice and the delay's echoes spread to the right. At 0 (the setting of every rig you already have) they sound exactly as before.
+- Two chains with an amp capture each need about twice the computer power of one. If your device can't keep up with both, chain B is switched off and chain A plays alone, and the Pedalboard tells you, so you never get crackles.
+- ✕ **One chain** takes chain B out again. A rig with one chain sounds exactly as it did. An older Tabloop on another device plays chain A of a two-chain rig.
+
+### Fixed
+- In Calm's More on a computer, the Tone in While you play says **♪ From this song** again when the song's own tone is playing.
+
 ## 0.167.0 — 2026-12-18
 
 ### Changed (More shows each thing once)
