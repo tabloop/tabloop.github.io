@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.164.0 — 2026-12-18
+
+### Changed (More is the same in every look)
+- On a computer, More now opens in the same place and at the same size in every look (Calm, Still, Rail, Orbit, Rig, Poster and Lap): under the bar at the top, and above the play buttons at the bottom of Calm, Still, Rail and Lap. The Side drawer is no longer full height, so the buttons at the bottom stay free there too.
+- More has its own **▶ / ❚❚** and the song's time at the top left, so you can always play or pause even when More covers a look's own Play button. Space still plays and pauses.
+- While a song plays, the part of More that empties out is really gone: you can click what's under it, such as Orbit's Restart, and there's no dashed frame left behind.
+- The Control deck no longer shows a Playhead tile in looks that don't use the playhead line.
+- One set of names everywhere: the panel is called **More** (on a phone too), and its groups are **Practice · Sound · Display · Play along · This song**, the same in the Split panel's tabs, the Side drawer, the Control deck, the buttons next to Calm's transport and ⌘K. "What you see" is now **Display** and "Practice tools" is now **Practice**.
+
 ## 0.163.0 — 2026-12-18
 
 ### Added (Move a tone change exactly where you want it, and give it its own volume)
