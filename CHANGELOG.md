@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.176.0 — 2026-12-18
+
+### New (two-chain rigs: choose where they split, lighter on the CPU)
+- On a rig with two chains (Pedalboard → 🎧 Add a second chain), you can now **choose where the sound splits**. The pedals before the split are **shared**: they run once and both sides hear them; the pedals after it are each side's own.
+- A **⑂ Split** marker sits on the board. The shared pedals are shown once, across the whole board above it, with chain A and chain B below. Move the split with **‹ Earlier** / **Later ›** on the marker, by dragging the marker onto a pedal, with a pedal's **⋯ → Share up to here** / **Split before this**, or from the keyboard (← / → on the marker, Home for none shared).
+- **A shared amp runs once**, so it costs about half the CPU of two: on the test computer about 16 % instead of 31 %. The board says so ("Sharing the amp: about 16 % instead of 31 %"), and a device that couldn't play both chains before may play them now.
+- When both chains have the same amp with the same settings (as when you've just added the second chain), the board offers **⑂ Share the amp (uses half the CPU)**: one click, and it sounds the same.
+- Moving the split keeps the sound: pedals you share are taken out of chain B when B had the same ones; pedals you stop sharing are copied back into chain B.
+- The split is saved with the rig and comes back everywhere the rig does: after a reload, on your other devices (sync, Google Drive), in a song's tone changes and in takes. Rigs without a split play exactly as before. An older Tabloop plays such a rig's chain A as before; its chain B there lacks the shared pedals.
+
 ## 0.175.0 — 2026-12-18
 
 ### Changed (More: the rare things in their place, and a search box)
