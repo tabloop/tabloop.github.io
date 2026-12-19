@@ -2,6 +2,15 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.173.0 — 2026-12-18
+
+### Added (More for a section, right where it is)
+- Every section now has a small **▾** next to it: in Play → Sections, on Calm's section strip, on the section chips in More → This song, and on the sections of the Lap, Poster and Rig looks. Click it (or long-press the section on a touch screen, right-click it, or press Shift+F10) for: **Save as a loop**, **Tone for this section**, **Speed trainer on this section** and **Practise from here** (goes to the section's start and plays on, without looping).
+- A plain click on a section still loops it, as before.
+
+### Fixed
+- On a phone in Calm, More → This song → Sections shows the sections straight away, full width, instead of an empty sheet with a small card cut off at the edge. A tap on a section there loops it.
+
 ## 0.172.0 — 2026-12-18
 
 ### Changed (one name for each thing)
