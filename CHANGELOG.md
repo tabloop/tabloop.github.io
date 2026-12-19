@@ -2,6 +2,18 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.178.0 — 2026-12-19
+
+### New (More as a console: every control of a page at once)
+- **More now opens as a console**: a rail down the side with six pages — Practise, Listen, My guitar, The tab, Play along and The song — and every control of a page shown at once, with nothing folded away. Paused, it fills nearly the whole window while the header and the play bar stay usable; on a phone it fills the screen.
+- **While you play**, More opens beside the tab with a **● Now** page first: the controls you reach for while playing. The other pages are one click away.
+- **Practise** starts with Speed, Count-in and the Metronome side by side. Speed is one big number with − and +: 1 % a click, hold to keep going, or click the number and type it; the arrow keys change it 1 % (with Shift, 5 %).
+- **Listen** starts with Pitch, Hear and My part side by side, then the mixer.
+- **My guitar** gathers the amp, the input, the tuner, your tones and rigs and the timing in one place, with a **Pedalboard** button that opens the board on the rig you're using (its ‹ brings you back to the song).
+- Press **1–6** to jump to a page, the arrow keys to move down the rail, **Esc** to close. **M**, the command bar and the play bar's group buttons open the right page, and More's search finds any control and takes you to it.
+- **Tiles**: switch the console to tiles to pin your **8 favourite** groups on top (★, or drag one up). While you play, the tiles show only your 8.
+- Prefer the old layouts? Split, Drawer and Deck are still in More's style switcher, and the console's **List** button goes back to the list.
+
 ## 0.177.0 — 2026-12-19
 
 ### Fixed (an open song takes much less memory)
