@@ -2,6 +2,26 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.172.0 — 2026-12-18
+
+### Changed (one name for each thing)
+- The button that switches between Standard, Calm, Still, Rail, Orbit, Rig, Poster and Lap is now called **Look** everywhere (it said "Mode"). Page, Scroll and Highway are the **views** ("Scrolling" is now **Scroll**, as in Calm).
+- Standard's two layouts have new names, so they no longer clash with the Rail look: **Side panel** (was Rail) and **Bottom tabs** (was Modes). The 📐 button and ⚙ Settings → Display use the new names.
+- What you hear is now **Recording · Tab · Both** (it said "Song" for the recording), on the view toolbar, in the 🎚 Mixer and on the looks' transports.
+- "Tab synth" is called **Tab sound** in the Mixer, Settings and messages too.
+- The control that makes bars longer or shorter is called **Bar length** (it was "Zoom" in Standard and "Bars" on the looks' stepper).
+- ⌘K still finds the old words (rail layout, modes, layout…).
+
+### Added (fewer steps in Standard)
+- Standard on a computer has a **⏮ Restart** button next to ▶: back to the start, or to the loop's start when a loop is on (R does the same).
+- Standard on a computer shows the song's **sections as a thin strip under the seek bar**: click one to loop it, Shift+click another to loop everything between.
+- The sections strip stops at the end of the recording (a song whose sections run past it no longer makes a phone's page scroll sideways).
+- On a phone in Standard, Play's **Sections**, **Loop** and **Takes** buttons open their card straight away (one tap less): looping a part is now two taps.
+
+### Added (first-song hints)
+- The first time you open a song, a small card shows four quick tips, one at a time: how to play, loop a part, slow down, and where everything else is (More and ⌘K in Calm). It sits under the top bar and never covers the play controls.
+- **Not now** (or ✕) hides the tips for now; they come back the next time you open Tabloop. **Got it** at the end, or **Don't show again**, and they never show again on this device.
+
 ## 0.171.0 — 2026-12-18
 
 ### Added (Busy rhythm parts, in more looks)
