@@ -2,6 +2,17 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.169.0 — 2026-12-18
+
+### Added (Split a song into stems)
+- **✂ Split into stems**: a song that has only its full mix can now be split into **guitar, bass, drums, vocals, piano and other**, right in Tabloop, on your device — no server, nothing to install. Then each part can be muted, soloed or turned down on its own: mute the guitar and play along with the band, or solo it to hear what to learn.
+- Find it in the 🎚 **Mixer**, under *This song's parts* (and Play → Tracks, and in Calm: **More → Sound**). A window says what you get, how long it takes on your device (about a quarter of the song's length on a computer that can use its graphics chip, more without), and, the first time, that it needs a one-time download of about **63 MB** (the AI model), kept in your browser for next time.
+- Lead and rhythm guitar come out together in one guitar stem; drums, bass and vocals come out best, piano is rough.
+- The song keeps playing while it splits, with how far it is and the time left, and **Cancel**. When it's done the stems play straight away, where you were.
+- The stems are kept in your browser, so the song opens split next time. **💾 Save into the song file** downloads a copy of the song with its stems in it (the full mix kept too), for other devices and players. **Remove split stems** goes back to the full mix.
+- ⚙ Settings → Audio → ✂ Split into stems shows the space it takes, with **Remove the model** and **Remove all split stems**.
+- Free for everyone. Your song is never uploaded: only the model is downloaded, from tabloop.github.io, and only when you ask. The model is Demucs (htdemucs_6s) by Meta AI Research; see Privacy & about.
+
 ## 0.168.0 — 2026-12-18
 
 ### Added (Two rigs at once, in stereo, on the Pedalboard)
