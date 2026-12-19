@@ -2,6 +2,16 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.170.0 — 2026-12-18
+
+### Added
+- The little window that opens from the rig playing now (the 🎛 chip at the top right in Calm, or the rig's name on the seek bar) has a **🎛 Open the Pedalboard** button: one click and the Pedalboard opens on that rig. A tone change's window on the tab has the same button.
+
+### Fixed
+- After splitting a song into stems, the "✂ Split …" message no longer stays stuck in the middle of the tab: it goes away by itself after a few seconds (so do the messages after cancelling, removing or saving the stems).
+- The Pedalboard's **‹ Back to the song** now takes you back to the song you came from, just as you left it: the same look and view, the same place, still playing if it was. Opened from Jam, its ‹ Jam still goes back to Jam.
+- A very light amp capture's CPU on the Pedalboard could read as nothing at all and stay that way. It is now measured properly.
+
 ## 0.169.0 — 2026-12-18
 
 ### Added (Split a song into stems)
