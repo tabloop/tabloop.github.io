@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.174.0 — 2026-12-18
+
+### Changed (⚙ Settings over the song, with a search box)
+- **⚙ Settings opens as a panel over the song** instead of a page that replaces it: on a computer a panel along the right edge, on a phone a full-height sheet. The song stays in view and keeps playing while you change things.
+- A **search box** at the top of Settings finds a setting by plain words, also everyday ones: *colour-blind*, *backup*, *sync*, *metronome sound*, *dark mode*, *lag*… Pick a result (or press Enter for the first) and Settings jumps to it and highlights it.
+- Each part of Settings (String colours, Theme, Calibration…) **folds** with a click on its heading, to keep the list short.
+- **Esc**, **✕** or a click outside the panel closes it, and you're back where you were. Links that open Settings at one setting still land on it.
+
 ## 0.173.0 — 2026-12-18
 
 ### Added (More for a section, right where it is)
