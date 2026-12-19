@@ -2,6 +2,30 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## Unreleased
+
+## 0.179.0 — 2026-12-19
+
+### New (More's console: tighter, and laid out your way)
+- **The console's pages are packed tighter.** Each group now takes the room its controls need — small, medium, large or the page's width — and the groups fit together with no big gaps or half-empty columns. A small switch like Count-in no longer takes a whole column; a long one like the Mixer still gets the width.
+- **Edit layout**: press **Edit layout** at the top of the console (on a touch screen, press and hold a group) and the groups jiggle. Drag one to a new place and the others make room as you go; drop it on a page in the rail to move it there (or pick the page under **Move to…**). Each group has a size chip — **S · M · L · Wide**, only the sizes that make sense for it — and its controls adapt: Speed small is just the big %, large adds − and + around a bigger number. **Done** keeps it; **Cancel** (or Esc) puts it back; **Reset this page** and **Reset all** go back to how it comes.
+- With the keyboard: Tab to a group, the arrow keys move it, **+** and **−** change its size, Esc cancels.
+- On a phone the console stays one column: you change the order and choose small or large.
+- Pressing play while editing keeps your changes and ends editing; the Edit button comes back when you pause.
+- **Share your layout**: **Copy layout** (while editing, or in ⚙ Settings → Display, next to **Reset the console layout**) copies it as text — a short summary like "Practise: Speed (M), Count-in (S), Metronome (S) …" and the same as JSON — with "Copied — paste it to share". Paste it to us and we can make it the default.
+- Your layout is kept on this device only: it isn't synced or put in backups. A future version that adds a group puts it in its usual place without losing yours.
+
+### Fixed (memory no longer grows as you open songs)
+- **Going back Home now frees the song's sound.** A few seconds after you go Home, the song's audio is let go (for a long song with several parts that's hundreds of MB). The song stays open: Continue, ‹ Back to the song or ▶ load it again in a second or two and it plays on from where you were.
+- **Opening one song after another no longer piles up memory.** Tabloop kept a full copy of each of the last eight songs you opened (tens of MB each) so it could open them again quickly; it now keeps only the one that's open (a song you picked from a file: the last two), and opens Library songs from your Library again when needed. On the test computer, after eight songs and back Home, the tab went from about 1.2 GB to about 0.4 GB.
+- **Opening another song from Home works every time.** Picking the demo (or a Library song) from Home while the song before was resting no longer loads that song's sound back for nothing while the new one downloads, and the new song now always opens where it should; going Home and back gives it back exactly as you left it (its place, its sections, its loop, the look).
+- A song's key map no longer keeps the song before in memory, and the looks (Still, Rail, Orbit…) let go of their drawings when you switch away from them.
+
+### Fixed (moving the mouse no longer makes Tabloop work hard)
+- **Moving the mouse over Tabloop no longer redraws the tab again and again.** Until now, just moving the pointer over the window (without clicking) made the whole tab be drawn again at the screen's full rate — 120 times a second on a Mac with a ProMotion screen — even though nothing on it changed. Now the same picture isn't drawn again: it's drawn as soon as something does change (the song plays, you click, drag, scroll, press a key or change a setting). On the test computer (a Retina Mac) a paused song with the mouse moving went from about 50 % of a core to about 11 %, and Home from about 45 % to 7 %.
+- With a Calm look that draws its own picture (Rail, Orbit, Rig, Poster, Lap), the tab hidden underneath is no longer painted again each frame while the song plays, and Calm's bar no longer measures itself each frame while it's hidden.
+- Everything looks and works as before.
+
 ## 0.178.0 — 2026-12-19
 
 ### New (More as a console: every control of a page at once)
