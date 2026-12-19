@@ -2,6 +2,22 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.175.0 — 2026-12-18
+
+### Changed (More: the rare things in their place, and a search box)
+- **This song is now called Song & setup**, everywhere (More's tabs, the buttons beside the transport, ⌘K). It holds the song's tags, key and your notes, **Edit the tab**, **Create**, **Settings**, **Practise without a song** (Jam, Train, Progress) and **How to read tab**.
+- The song's **sections** (a chip each, a click loops it) are in **Practice** now, next to the loop.
+- Things you rarely change sit behind one **More options** line at the bottom of their group: in Sound the advanced mixer and Tune & Input, in Display Notation, Rhythm, Fingers, Playhead line, Spacing and By rhythm, in Play along its page. The line says what's inside; one click opens it, and More remembers it on this device.
+- **A search box at the top of More**, in every style (Split, Drawer, Deck) and on a phone. Type a word: More's own controls come first (pick one and More takes you straight to it, opening its tab or More options), then everything ⌘K knows. Esc clears it. It replaces "Everything here is also in ⌘K".
+- **Search in plain words**, in More and in ⌘K: "capo" or "transpose" find Pitch, "mute guitar" or "backing track" find My part, "bar length" finds Size, "louder" the mixer, "slower" Speed, "click" the Metronome, "count off" the Count-in, "karaoke" the Lyrics, and many more.
+
+### Changed (More uses the room when the song is paused)
+- Paused, **More is bigger**: on a 1440 × 900 screen the Split panel and the Deck take most of the width (1325 × 660), and the Drawer is 760 wide with **Now beside the groups**. On a big screen the Split panel stops at 1600 wide so lines stay easy to read.
+- In the Split panel the groups are laid out in **3 columns** (4 on a big screen), so a whole group shows at once, without scrolling.
+- **The details are right there** instead of behind links: in Practice, the loop's ends (a bar earlier or later), your **saved loops** (click one to loop it), the **speed trainer's numbers** (from, to, step, every) and your **takes** (play, pick, delete); in Sound, the song's **tone changes**. The links "Loop details", "All takes" and "Sections and saved loops", which took you to another page, are gone (also from the Deck's pop-ups).
+- In Orbit, pointing at the bottom-right corner to show the buttons' names no longer nudges ▶ sideways.
+- Playing, More stays where it is and only its top and **Now** stay; the rest disappears and clicks go straight through to the tab and the look's own buttons. The Drawer now does the same (it used to dim).
+
 ## 0.174.0 — 2026-12-18
 
 ### Changed (⚙ Settings over the song, with a search box)
