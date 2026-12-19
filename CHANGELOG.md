@@ -2,6 +2,14 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.171.0 — 2026-12-18
+
+### Added (Busy rhythm parts, in more looks)
+- **Rig**, **Poster** and Calm mode's **Scroll** and **Highway** views now simplify busy rhythm parts the way Lap and Rail do: a chord strummed again and again is drawn once in full, then as one stroke per strum on a light block (upstrokes shorter), a bar the same as the one before shows a **%**, and "→ G5" warns you a few strums before the chord changes. Solos, single notes, fills, bends, slides and hammer-ons always stay in full.
+- Each of these has its own **Busy: Auto · Full · Rhythm** button next to its Bars control (the Highway: at the same corner), and in ⌘K and More. **Full** draws every note as before; **Rhythm** puts the repeated strums on one rhythm line. The ⚙ opens the same "Busy parts — try the options" panel, and the options are shared by every look. Each look remembers its choice on this device.
+- **Auto** only steps in on busy, repeated strumming: a song that isn't busy looks exactly as before. Live still listens to and judges every note.
+- Calm's Page view is unchanged (it shows the whole song at rest, where every note is worth reading).
+
 ## 0.170.0 — 2026-12-18
 
 ### Added
