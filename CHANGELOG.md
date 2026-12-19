@@ -2,6 +2,19 @@
 
 All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first. Each version is published to https://tabloop.github.io/ (also downloadable as a single `index.html`).
 
+## 0.177.0 — 2026-12-19
+
+### Fixed (an open song takes much less memory)
+- **Opening a song no longer doubles its memory.** Each part of the song (guitar, bass, drums…) is now unpacked one after another and handed straight to the player, instead of all of them at once with a second copy of each. On the test computer a 5-minute song with six parts went from about 1.6 GB at its peak to about 1 GB, and settles at about 0.87 GB instead of 0.92 GB.
+- **The song before is let go when you open the next one.** Before, its sound could stay in memory long after: the demo opened after a 5-minute song took 0.97 GB; now 0.21 GB. Opening songs one after another no longer adds up.
+- Songs whose parts are recorded the same on both sides (like the demo) take half the room. The sound, the mixer, mute, solo and levels are exactly as before. A big song may take a moment longer to open (on the test computer 2 s instead of 1.5 s).
+
+### Fixed (much lighter on the computer, and Input: Off really turns the input off)
+- **Tabloop uses far less CPU.** With a song paused (or on Home), the screen is no longer drawn again 60 times a second when nothing on it moves: it rests, and wakes at once when you move the mouse, press a key or the song plays. Controls are no longer written again and again with the same text, which made the browser work out the whole page's look many times a second. On the test computer a paused song went from about 30 % of a core to about 9 %, Home from 12 % to 3 %, a paused song with the input on from 33 % to 14 %, and with 👂 Live listening from 33 % to 23 % (Live doesn't work out notes while the input is silent). Playing costs about the same as before. A hidden tab now draws nothing at all.
+- **Input: Off closes the microphone.** Turning the input off now also lets go of the Tuner and the Pedalboard, so the microphone really closes (your browser's microphone sign goes off).
+- If something you turned on yourself still uses the input (Live, Rec, Sing…), Tune & Input says so plainly — "Still on for 👂 Live — turn it off to close it" — with a **Turn everything off** button, and Calm's chip shows **On for Live** instead of "Input on".
+- After you turn the input off, nothing turns it back on by itself: opening a song no longer starts Live on its own, and the Pedalboard opens without the microphone (its button **🎤 Input: Off — turn on** turns it on when you want to hear yourself). Pressing Live, Rec or the Tuner still turns it on, as before.
+
 ## 0.176.0 — 2026-12-18
 
 ### New (two-chain rigs: choose where they split, lighter on the CPU)
