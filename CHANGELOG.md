@@ -4,6 +4,17 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.184.0 — 2026-12-20
+
+### Changed (Hear says Song)
+- **Hear is now "Song · Tab · Both"**: "Recording" read like something you record yourself. Song is the song's own sound; Tab is the tab played by Tabloop; Both, the two.
+
+### New (when each take was recorded)
+- **More's list of takes says when each one was recorded**, under its name: "Today 14:32", "Yesterday 09:10", "3 Dec 14:32". Hover it for the full date and time.
+
+### Fixed (My part listed My take)
+- **My part, and the Part picker on the transport, no longer list "🎙 My take"** (it shows the take under the tab, it isn't one of the song's parts): only the song's parts, so Mute, Solo and the level always act on the part you play.
+
 ## 0.183.0 — 2026-12-20
 
 ### Fixed (memory no longer creeps up from song to song)
