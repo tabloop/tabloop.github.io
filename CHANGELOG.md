@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.186.0 — 2026-12-20
+
+### New (More's console: a mixer with faders, an easier way to pick your rig)
+- **The Mixer on the Listen page can now show channel strips, like a mixing desk.** Two small buttons in its title switch between the list (a row per channel, as before) and the strips: each channel with a vertical fader, its name and level, On (or M and S for the song's parts), and My input with its level meter. They are the same controls as the 🎚 Mixer, so everything stays in step. Your pick is kept on this device; press it again to let the Mixer choose by its size — the strips when you make it tall enough in Edit layout, the list otherwise.
+- **Your rigs is now a tidy list.** Every rig takes one row of the same size, long names are shortened with … (point at one to see it whole), and the rig you're playing is ticked, lit and scrolled into view. With more than 8 rigs a filter box appears: type part of a name (several words work too). The arrow keys move in the list and Enter picks; typing in the list goes to the filter, and Esc clears it. This song's own tones are listed first, then yours. Tune & Input → Tone uses the same list.
+- **The amp's on / off is now right next to the rig**, in Your rigs, in Tone (beside ‹ the rig ›) and in Tone on the Now page while you play. The Amp group stays for the Pedalboard, Even out tone volumes and amp captures.
+
 ## 0.185.0 — 2026-12-20
 
 ### Changed (the Pedalboard reads left to right, and stays short)
