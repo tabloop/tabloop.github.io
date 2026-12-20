@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.182.0 — 2026-12-19
+
+### New (More's console: resize the groups freely)
+- **In Edit layout, drag a group's right edge, bottom edge or corner to make it any size**, not just S · M · L · Wide. It snaps to the console's grid as you drag and the others make room; a small badge shows its size (like "3 × 4"). Esc while dragging puts it back. With the keyboard: Shift and the arrow keys. On a phone, drag the bottom edge to make a group taller or shorter.
+- **A group made smaller switches to a smaller version of itself that still works**: Speed shows just the big % (tap it to type, scroll or drag it), then − and + around it as it grows; the Metronome shows on/off and its BPM; the Tuner the note, then the note and its needle; the Mixer a list of levels you can drag; the Amp its preset and on/off; Hear one button that goes Recording → Tab → Both; and so on for every group. Nothing is ever cut off or squeezed: each group stops at the smallest size that still shows it properly, and a big one uses the room (a huge % or note).
+- The S · M · L · Wide chips are still there as quick sizes. Your sizes are kept with your layout on this device and are part of **Copy layout**; layouts copied from the last version still work.
+
 ## 0.181.0 — 2026-12-19
 
 ### Changed (an open song takes about half the memory for its sound)
