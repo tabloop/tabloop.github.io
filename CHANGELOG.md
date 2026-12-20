@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.185.0 — 2026-12-20
+
+### Changed (the Pedalboard reads left to right, and stays short)
+- **The chain now reads left to right, like real pedals on the floor:** your guitar comes in on the left, goes through each pedal along a cable, and goes out on the right. A long chain scrolls sideways, and the pedal you pick is kept in view.
+- **Each pedal is small now:** its name, what it is (or its capture), the 🎯 main-amp and "not on this device yet" marks, its CPU, and its on/off footswitch. Click a pedal (or press Enter on it) and its knobs and choices open once, under the chain — no more tall column of every pedal's knobs. With 8 pedals the board's chain and settings take about a third of the height they did on a computer, and about a quarter on a phone.
+- **Two chains (stereo) are drawn as they're wired:** the shared pedals in one row, then the chain forks into A on top and B below, and both join in 🎧 Mix before the output. The split's handle sits on the fork (drag it onto a pedal, or use ← → on it); click Mix for the balance, pan and levels.
+- **Moving pedals:** drag a pedal sideways (or onto the other chain), Alt + ← / → on it, or ‹ › in its settings; with two chains, Alt + ↑ / ↓ or "To chain A / B" moves it to the other chain. ← / → on a pedal goes to the next one. Rename, Duplicate, Remove, Make it the main amp and the split's choices are buttons in the pedal's settings, one click away.
+- Nothing sounds different: the same blocks, in the same order, as before.
+
 ## 0.184.0 — 2026-12-20
 
 ### Changed (Hear says Song)
