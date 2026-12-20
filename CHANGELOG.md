@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.181.0 — 2026-12-19
+
+### Changed (an open song takes about half the memory for its sound)
+- **A song's sound now takes about half the memory.** Its parts (each instrument, or the full mix) are kept at CD quality (16-bit) instead of the extra-precise format used until now; mixing, the levels and pans, speed and pitch changes, the effects and the amp still work at full precision, so it sounds the same (the difference is below what 16-bit audio can carry, and the songs' own files are less exact than that). Loud peaks are kept as they are, nothing is clipped. On the test computer a 5-minute song with 6 parts went from about 840 MB to about 500 MB once open, and its peak while opening from about 970 MB to about 680 MB; a song with only its full mix from about 260 MB to about 205 MB. It opens about as fast as before.
+
 ## 0.180.0 — 2026-12-19
 
 ### Changed (less work for the computer while a song plays)
