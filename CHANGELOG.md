@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.183.0 — 2026-12-20
+
+### Fixed (memory no longer creeps up from song to song)
+- **Using your guitar's input no longer leaves pieces of it running.** Each time the input was opened (the Pedalboard, the amp, the tuner, recording, Live…) a small part of it kept running in the background for good after it closed, one more every time — a little memory and a little of the computer's sound work each. It now stops when the input closes.
+- **Switching looks and views no longer keeps old songs in memory.** A look you left (Still, Rail, Orbit, Rig, Poster, Lap), and the Page, Scroll and Highway views when another one showed, each kept the last song they had shown; they now let it go. A look you come back to is set up fresh in a moment.
+
 ## 0.182.0 — 2026-12-19
 
 ### New (More's console: resize the groups freely)
