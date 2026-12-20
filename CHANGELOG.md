@@ -4,6 +4,19 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.187.0 — 2026-12-20
+
+### Changed (More's console: moving groups in Edit layout is precise)
+- **A group you drag now lands exactly where it shows while you drag.** As you drag, its outline sits at the spot where it will land, and the other groups move aside so you can see how the page will look. Let go and it stays there. It no longer jumps somewhere else after you drop it.
+- **Up, down, sideways, and into the empty space at the end.** The group goes to the spot nearest where you carry it, even across rows of different heights. Dropping it below everything puts it last. Near the top or bottom of a page that scrolls, the page scrolls for you.
+- **Grab a group anywhere on it**, not just by its small name tag. On a touch screen, hold it for a moment and then drag.
+- **Click (or tap) a group to pick it.** A small bar appears next to it with its sizes and Move up, Move down and earlier / later buttons. These work every time, even when dragging is awkward. With the keyboard: the arrow keys move it (↑ ↓ go up or down a row), Shift + the arrow keys resize it.
+- **Undo** in the Edit layout bar, or Ctrl + Z (⌘ + Z on a Mac), takes back your changes one at a time. Dropping a group on a page in the rail still moves it to that page, and Undo brings it back.
+- A page you have arranged keeps your order, so what you see while editing is what you get after Done.
+
+### New (an XS size for the small groups)
+- **XS: one slim line with the group's name and its one control.** For Speed (just the %, which you can type, scroll or drag), Count-in, Metronome on/off, Pitch (− 0 +), Hear (one button: Recording → Tab → Both), Input on/off, Tuner on/off with the note, Live on/off, Live drums on/off, Takes ‹ ›, Play along page, How to read tab, Key, Tags, My notes and Settings. It's the first of the quick sizes in Edit layout, on a phone too. Text stays readable and the buttons stay easy to hit. The Mixer, Your rigs, the Amp and Tone have no XS. Your layout with XS groups is kept as before and is part of Copy layout.
+
 ## 0.186.0 — 2026-12-20
 
 ### New (More's console: a mixer with faders, an easier way to pick your rig)
