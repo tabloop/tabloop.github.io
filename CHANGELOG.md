@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.180.0 — 2026-12-19
+
+### Changed (less work for the computer while a song plays)
+- **On a 120 Hz screen (like a recent MacBook Pro's) the tab is now drawn at most 60 times a second while a song plays**, as on most screens, instead of 120. It looks almost the same and takes about a third less of the computer while you play: on the test computer the Page view went from about 66 % of a core to 44 %, Highway from 43 % to 28 %, Calm from 42 % to 27 %. The song, what you play, the judging and the cursor keep exactly the same timing. Prefer the smoothest motion? Tick **⚙ Settings → Display → Smoother motion on 120 Hz screens** (kept on this device only).
+- **The Page view is much lighter while a song plays.** The page is now drawn once and kept; each frame only the cursor moves over it, and the page is drawn again only when something on it changes (a note lights up, the page turns, the loop, an edit, a setting, what you play with Live on…). It looks exactly the same. On the test computer the Page view playing went from about 40 % of a core to about 26 % (about 66 % before both changes).
+- **Moving the mouse over a Calm look no longer redraws it.** Rail, Orbit, Rig, Poster, Lap and Still are now drawn again only when something they show changes (the song plays, you click, drag, press a key or change a setting, a little animation is still running, Lap's hint under the mouse), not every time the pointer moves. On the test computer, a paused song with the mouse moving: Rail from about 28 % of a core to 15 %, Orbit 26 % to 15 %, Lap 31 % to 16 %. Calm's controls also measure themselves less often while a song plays, and the Pedalboard's input meter is updated at most 30 times a second.
+- **Opening a song is gentler on the computer.** Its parts are now decoded one after another instead of two at a time: on the test computer the short burst when a big song opens went from about 210 % of a core to about 150 %, and a big 6-part song takes about a second longer to open ("Decoding audio…" shows meanwhile).
+
 ## 0.179.0 — 2026-12-19
 
 ### New (More's console: tighter, and laid out your way)
