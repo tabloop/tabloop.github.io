@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.196.0 — 2026-12-21
+
+### Better (the halo's Tone)
+- **Tap Tone in the halo while the song is stopped and the Pedalboard opens straight away**, with the page dimmed behind it. You no longer go through a card first, and "⋯ All" no longer has a Pedalboard button: Tone is the way in.
+  - The middle of the Pedalboard shows the rig in use, with ‹ › on each side to step through your rigs and the song's own. A small Song's | Mine switch sits just above it (on a phone, under Add and Tone).
+  - The Rig button is now called **Tone**. Its card holds everything for your sound in one place: your rigs (or Make my first rig if you have none yet), this song's own rigs, your recent tones, the song's tone changes (with Tone change here), then Rig on, Bypass and Save, plus ‹ Halo and Classic Pedalboard.
+  - On a computer with room, the Tone card opens beside the pedals, so the whole chain stays in view. In a narrow window it opens over them as before, and on a phone it's the usual sheet at the bottom.
+- **Tap Tone while the song plays and you get a small tone picker instead**, in the spot where the halo's cards open: Song's | Mine, ‹ rig ›, a short list of rigs (the song's first, then yours) and your recent tones (above the list on a phone). A quiet line at the bottom says "Pause, then tap Tone for the pedals". If you pause while it's open, it stays open; the next tap on Tone opens the Pedalboard.
+
 ## 0.195.0 — 2026-12-21
 
 ### Better
