@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.195.0 — 2026-12-21
+
+### Better
+- **My part's Mute / Solo button now takes one button's room and shows only what it is:** a dim M when your part plays with the others, a red M when it's muted, a lit S when it's soloed.
+
 ## 0.194.0 — 2026-12-21
 
 ### Better
