@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.193.0 — 2026-12-21
+
+### Better
+- **An open card of the halo now stays where it opened while the song plays.** It used to slide along as the notes coming up moved on. It still opens clear of the notes coming up, and moves only when you move the halo, resize the window, or play / pause. The halo's mixer stays put the same way.
+
 ## 0.192.0 — 2026-12-21
 
 ### New (the halo: a mixer, and closing it to a ball)
