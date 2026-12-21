@@ -4,6 +4,25 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.192.0 — 2026-12-21
+
+### New (the halo: a mixer, and closing it to a ball)
+- **The halo now has a small mixer beside it.** It has short faders for the Song, My part, your input (with its level meter), the Tab sound, the Metronome (while it's on) and Master. Each has M to mute it, and My part also has S to solo it. They are the same controls as in the Mixer, so moving one here moves it everywhere. The mixer sits on the side of the halo away from the notes coming up, so it never covers them. It shows while you play and, when there's room, while paused too. It fades with the halo while you play, and pointing at it brings it back. On a phone it's a slim row just above the transport, and it steps aside while a card is open.
+- **The halo can close to a ball.** Press the ✕ by its centre and the halo becomes one small glowing ball, right where the centre was. Click or tap the ball to open the halo again, or drag it somewhere else. The ball stays there, even after you reload. While you play it fades like the halo and shows a thin ring. If your input is blocked, it turns red.
+- **Keys:** M opens the halo, and M again hides it completely, ball and all. Esc closes an open card first; Esc again closes the halo to its ball.
+- **My part on a song with only the full mix:** the My part card now says that your part is mixed into the song, and it has a ✂ Split into stems button. It runs the same split as the Mixer, and you can follow its progress (or cancel it) right in the card. Once the song is split, the card's level, Mute and Solo work on the real guitar. Until then, the halo's mixer labels the fader "My part · tab sound" and dims it while you hear only the Song. It also has a ✂ shortcut. Splitting is free.
+
+### Better
+- **The halo's Pedalboard now dims the tab and the transport behind it**, so the pedals stand out. The dim is lighter while you play, so you still see the playhead and hear the song. Click the dimmed area to close an open card, and click again to go back to the halo (just like Esc).
+- **Every card of the halo and of its Pedalboard was checked on large, small and phone screens, and nothing is cut off any more.**
+  - "⋯ All" and the swap list used to run off the top of a short window. Now every card fits under the header and above the transport, and scrolls inside when it's taller than that.
+  - The Mixer card used to hide most of its channels sideways. It's now wider and shows one channel per row.
+  - Cards no longer open under the "Song's tones" note, and on a phone the halo and its ball keep clear of it too.
+  - While you play, a tall card that can't fit beside the notes coming up gets shorter and scrolls, so it never covers them.
+  - On a phone, every button in a card is now a comfortable size to tap.
+  - The short descriptions in the Pedalboard's "＋ Add" list are no longer cut off.
+  - Small text in the cards is a little bigger.
+
 ## 0.191.0 — 2026-12-21
 
 ### New (a quick mixer beside the sections)
