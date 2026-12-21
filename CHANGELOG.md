@@ -4,6 +4,17 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.190.0 — 2026-12-21
+
+### New (the Pedalboard as a halo)
+- **The Pedalboard can now open as a halo over the tab, in the same style as the halo of controls.** In the halo, open Tone and press Pedalboard, or use "⋯ All" → Pedalboard. Your pedals are round controls along a cable, in the order your sound goes through them. With one chain, the cable starts at In on the lower left, goes over the top and ends at Out on the lower right. With two chains, the cable splits at a fork: chain A goes over the top, chain B underneath, and both join at the Mix before Out. On a phone, the two chains run down the screen side by side, A on the left and B on the right.
+- **Everything works the same as on the Pedalboard, on the same rig.** Each pedal has a footswitch to turn it on or off. Point at a pedal (or click it) to open its card with the same knobs and settings as on the Pedalboard: captures and IRs, rename, duplicate, remove (with Undo), and move to the other chain. Drag a pedal along the cable to move it, or use Alt + the arrow keys. "＋ Add" adds a pedal, a TONE3000 capture or a second chain. "⋯ Rig" lets you pick, save, switch on or bypass the rig, move the split, and has a link to the Classic Pedalboard.
+- **It behaves like the halo.** Drag the centre to move it (it stays there next time on this device), and click the centre to play or pause. Esc closes the card, then takes you back to the halo. While you play it shrinks and fades after a few seconds, and cards open away from the notes coming up. On a phone, a card opens as a sheet at the bottom.
+- The Pedalboard itself hasn't changed. Jam, the classic More and the Classic Pedalboard link still open it.
+
+### Better
+- **With two chains, the Mix is always on screen while the Pedalboard is open.** That's the A ↔ B balance, Pan A and B, Level A and B, Wide and Blend, on both the Pedalboard and the halo. You no longer have to click the Mix to see them. On the Pedalboard they sit under the chains and stay in view while you scroll. With one chain nothing changes.
+
 ## 0.189.0 — 2026-12-21
 
 ### New (More as a halo of controls)
