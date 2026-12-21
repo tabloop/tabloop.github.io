@@ -4,6 +4,20 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.189.0 — 2026-12-21
+
+### New (More as a halo of controls)
+- **M (or the More button) now brings up a halo over the tab:** eight round controls around a small centre. They are Speed, Loop, Hear, My part, Tone, Input, Count-in and the Metronome, each always in the same place so your hand learns where they are. Each one shows its value at a glance (85 %, the loop, Song / Tab / Both, your rig, Input on or off…).
+- **Point at one and it opens into its card, with the same controls as in the console.** Click to keep the card open. Esc closes the card, and Esc again puts the halo away. Keys 1–8 open a control's card, I opens Input, and the arrow keys nudge the halo.
+- **Drag the centre to put the halo anywhere.** It stays there next time on this device. A click on the centre plays or pauses, and the centre shows the bar you're on. Cards always stay inside the window, even near its edges.
+- **While you play it gets out of the way.** It shrinks and hides the names. Count-in and Input get smaller still. After a few seconds without touching it, it fades (point at it to bring it back). A card you open while playing opens away from the notes coming up. If your input is blocked (the browser said no to the microphone), Input shows a red ring and never fades.
+- **"⋯ All", under the centre, has everything else:** every other control (Pitch, the Mixer, the Tuner, Lyrics…) opens as a card right there. It also has Follow playhead (off by default; when on, the halo rides along with the playhead) and the classic More.
+- **Make the eight your own.** Right-click a control (or press and hold it on a touch screen) to swap it for any other. "Back to the usual eight" undoes it. Kept on this device.
+- **On a phone** the halo sits over the tab and a card opens as a sheet at the bottom, with the halo moved up above it. Every button is big enough to tap.
+- **The Pedalboard is in Tone's card** (and the console's Tone): M → Tone → Pedalboard.
+- **Speed shows a quiet ring when it isn't 100 %**, so you can see at a glance that you're slowed down or sped up.
+- **The classic More is still there, unchanged:** Shift + M opens it (the console, or the list, drawer or deck style you picked). Classic More is also in "⋯ All", and in ⌘K as "More as before".
+
 ## 0.188.0 — 2026-12-20
 
 ### New (your usage stats, kept on this device)
