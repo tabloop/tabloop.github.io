@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.188.0 — 2026-12-20
+
+### New (your usage stats, kept on this device)
+- **Tabloop can now count which buttons and options you use, and when** — whether the song was playing or paused, where on screen (a Console page, More, the transport, the keyboard, ⌘K), how long into the song and the time of day — to help decide which controls deserve the best places.
+- **It stays on this device. Nothing is ever sent anywhere.** It never records what you type, or the names of your songs, files or rigs. It isn't synced, backed up or part of the settings export.
+- **⚙ Settings → 🔒 Privacy & about → 📊 Your usage stats**: a switch (on by default), **See my stats** (what you use most, while playing and paused, by place, by time into the song, and the controls you've never used), **Export** (a JSON or CSV file you can send us if you like) and **Clear**.
+
 ## 0.187.0 — 2026-12-20
 
 ### Changed (More's console: moving groups in Edit layout is precise)
