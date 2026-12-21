@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.191.0 — 2026-12-21
+
+### New (a quick mixer beside the sections)
+- **In Calm, a little mixer now sits to the right of the song's sections, just above the transport,** for quick sound changes while you play. It has Song, My part, My input, Tab sound and Master, each with a short fader. Song, My input and Tab sound have M (mute). My part has M and S (solo). The Metronome joins them while it's on.
+- **They are the Mixer's own controls.** Moving a fader moves the same level in the 🎚 Mixer, and M and S are the same mutes and solo, so both always agree. Double-click a fader to put it back to 100 %. Click a fader and use the arrow keys to nudge it. Point at a strip to see its name.
+- **A red M means you muted it.** When a channel is only off for another reason, for example the tab sound while you hear just the song, its M looks quietly dimmed instead.
+- **My part is the part you're looking at.** If the song has no stems, the only sound your part makes is the tab sound, so it says "My part · tab sound". It looks dimmed while you hear only the song, because it's silent then.
+- **When there isn't room beside the sections** (a smaller window, a phone), a 🎚 button takes its place. It opens the same mixer just above the transport. Esc or a click outside closes it. "Full mixer…" in it opens the whole 🎚 Mixer.
+- **Don't want it?** Untick "A quick mixer beside the sections" in ⚙ Settings → Display. This is kept for this device only.
+
 ## 0.190.0 — 2026-12-21
 
 ### New (the Pedalboard as a halo)
