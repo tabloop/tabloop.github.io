@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.194.0 — 2026-12-21
+
+### Better
+- **My part's Mute and Solo are now one button in the quick mixers** (beside the sections and beside the halo). Click it to go from on, to muted (a red M), to soloed (a lit S), and back to on. Shift-click or right-click goes the other way, and Cmd/Ctrl-click adds your part to the parts soloed. It is the same mute and solo as in the Mixer, so whatever you set there shows here too. The full Mixer keeps its separate M and S buttons.
+
 ## 0.193.0 — 2026-12-21
 
 ### Better
