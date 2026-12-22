@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.199.0 — 2026-12-21
+
+### Better (Split into stems, easier to find)
+- **Hear now says what the song has.** Under Song · Tab · Both (in the halo's Hear card, and in More's Listen page) a line lists the song's stems by name, such as "Stems: Guitar · Drums · Vocals", or says "Only the full mix".
+  - A song with only the full mix has **✂ Split into stems** right there. It opens the same split as the Mixer. While it works, you see how far along it is on that line, with Cancel. When it's done, the line lists the new stems. Splitting stays free and runs on your device.
+  - When Hear's line and the Mixer's split line are on the same page, the split is only offered once.
+- **The quick mixers' Song says what it plays.** Hover Song in the halo's mixer or the one by the transport to see "Song · 3 stems" or "Song · full mix".
+
 ## 0.198.0 — 2026-12-21
 
 ### Fixed
