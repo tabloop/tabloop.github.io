@@ -4,6 +4,18 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.207.0 — 2026-12-21
+
+### New (is the crackle the level or the computer?)
+- **Clip meters at three points of your sound.** Each one shows the level, a red light that stays on for 2 seconds when the sound clips, and the highest peak of the last 2 seconds in dB:
+  - **In** is your input as it arrives, before the rig. It's on the Pedalboard halo's In blob, and in the Input card (also in Tune & Input and the Console's Input). When it clips it says "Input clipping — turn down your interface's gain".
+  - **Out** is the rig's sound after its Out level. It's on the Out blob and under the board next to Master. When it clips it says by how much and offers **Lower Out by N dB**. One press turns the rig's real Out down by that much, and it's saved like any Out change.
+  - **Master** is the whole mix (song, rig, tab sound and click). It's on the Mixer's Master row, the quick mixers' Master and under the board. When it clips it says "The mix is clipping — lower Master or the Song".
+- **A load gauge on the board's centre** shows how hard the rig's amp captures work, as a %. Over 80 % it turns amber: crackle there is likely from load, so try a lighter capture.
+- **One line in the Tone card tells you what's going on**, for example "Clipping at Out (+2 dB) → Lower Out by 2 dB", "No clipping · load 85% → it's the computer, not the level", or "All clear". Where the browser counts audio dropouts (Chrome), they count too.
+- **The closed halo's ring flashes red** when anything clips while the song plays. With reduced motion it shows a still red rim instead.
+- The meters only run while you can see them, so they cost nothing when hidden.
+
 ## 0.206.0 — 2026-12-21
 
 ### Better (the Mixer in groups)
