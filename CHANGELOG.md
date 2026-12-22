@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.205.0 — 2026-12-21
+
+### Better (the Pedalboard)
+- **The pedals have their own icons.** Every kind of pedal now has a drawn icon in the app's style instead of an emoji: the noise gate, compressor, drive, boost, amp, cabinet, EQ, chorus, tremolo, delay and reverb. The same icons are on the Pedalboard round the song, in its ＋ Add list, on the classic Pedalboard and in its Add block menu. In, Out, the split, the Mix and the Tone button have new icons too.
+- **The first blob says "Input".** Under your input's name there's now a small "Input" label, so it's clear what the blob is.
+- **The Out blob sets your output level.** It shows the level on its face, for example "+2 dB". Hover over it or click it to open a slider for the level. This is the same Out as the one under the chains, and it's saved for this tone and this song.
+- **The rig's on/off switch is on the board.** A round power switch sits on the edge of the board's centre, lit when the rig is on. Click it to turn the rig on or off. When the rig is off or bypassed, the pedals and the cable turn grey, the centre says "Rig off", and a line over the board says you're hearing your dry input, with a button to turn it back on. If you change a pedal while the rig is off, a short note tells you that you won't hear it until you turn the rig on. Rig on and Bypass are still in the Tone card too.
+- **Save as… on the board.** When the board asks whether to save your changes, you can now save them as a new rig. Type a name (it starts as the rig's name with a 2 after it) and press Enter, or press Esc to go back to the question. The rig you started from stays as it was saved, and the new one becomes the rig you're using. For one of the song's own tones, Save as… is the first choice. The Tone card has Save as… next to Save too.
+- **P opens the Pedalboard.** With a song open, press P to open the Pedalboard round the song, whether the song is playing or paused. Press P again or Esc to close it. The playhead line has moved to Shift+P.
+
 ## 0.204.0 — 2026-12-21
 
 ### Fixed
