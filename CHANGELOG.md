@@ -4,6 +4,18 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.208.0 — 2026-12-21
+
+### Better (the halo)
+- **You can drag the Halo anywhere on the screen now** — over the header, the transport, the sections strip, into a corner — not only over the tab. The same goes for the closed ring. It always stays fully on screen: the whole Halo with all its controls, or the whole ring with its little notes beside it. If you resize the window, it moves back inside and remembers that spot. The arrow keys can't push it off the screen either, and on a phone it keeps clear of the notch and the home bar.
+- **A click or tap away from an open card closes it**, even one you pinned open by clicking. That first click only closes the card: it doesn't also jump the song to where you clicked or press what's underneath. Clicking another control in the Halo opens that control's card instead. The Halo Pedalboard works the same way: clicking the board outside a pedal's card closes the card and leaves the board open.
+- **The Halo Pedalboard now opens beside the Halo instead of replacing it**, the way any other control's card does. The Halo stays where it is, with Tone lit up to show that the Pedalboard is its card, and the board opens in the free space next to it. Clicking another control in the Halo closes the board and opens that control. Clicking Tone again, pressing Esc or clicking away also closes the board. If you changed the rig, you're still asked whether to save first. Drag the Halo and the board moves along with it. When there isn't room for both, the Halo gets smaller. On a phone the board opens as a panel at the bottom, with the smaller Halo moved up to the top of the screen above it. It goes back to its spot when the board closes. While a pedal's settings are open on a phone, the Halo steps out of the way until you close them. When the rig is off, the line that says so gets its own space above the board, so it never covers a pedal. If the board can't fit under the Halo on a phone, the Halo steps out of the way.
+- **The small mixer next to the Halo now hides while the full Mixer card is open**, so you never see both at once. It comes back when you close the card. The small mixer also has a new ⤢ button in its corner that opens the full Mixer card, even if the Mixer isn't one of your nine Halo controls.
+- **The Halo Pedalboard darkens the page behind it much more** while it's open, both paused and playing, so the pedals stand out clearly from the tab, the header and the transport.
+
+### Fixed
+- **On a phone, the Add and Tone buttons under the Pedalboard's centre no longer cover the In and Out blobs.** With one chain they used to sit over them, so a level like "+3 dB" read "3 dB". They now sit just below In and Out. (B-78)
+
 ## 0.207.0 — 2026-12-21
 
 ### New (is the crackle the level or the computer?)
@@ -35,7 +47,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 ## 0.205.0 — 2026-12-21
 
 ### Better (the Pedalboard)
-- **The pedals have their own icons.** Every kind of pedal now has a drawn icon in the app's style instead of an emoji: the noise gate, compressor, drive, boost, amp, cabinet, EQ, chorus, tremolo, delay and reverb. The same icons are on the Pedalboard round the song, in its ＋ Add list, on the classic Pedalboard and in its Add block menu. In, Out, the split, the Mix and the Tone button have new icons too.
+- **The pedals have their own icons.** Every kind of pedal now has a drawn icon in the app's style instead of an emoji: the noise gate, compressor, drive, boost, amp, cabinet, EQ, chorus, tremolo, delay and reverb. The same icons are on the Pedalboard round the song, in its ＋ Add list, on the classic Pedalboard and in its Add block menu. In, Out, the split, the Mix and the Tone button have new icons too, and so does Tone in the Halo.
 - **The first blob says "Input".** Under your input's name there's now a small "Input" label, so it's clear what the blob is.
 - **The Out blob sets your output level.** It shows the level on its face, for example "+2 dB". Hover over it or click it to open a slider for the level. This is the same Out as the one under the chains, and it's saved for this tone and this song.
 - **The rig's on/off switch is on the board.** A round power switch sits on the edge of the board's centre, lit when the rig is on. Click it to turn the rig on or off. When the rig is off or bypassed, the pedals and the cable turn grey, the centre says "Rig off", and a line over the board says you're hearing your dry input, with a button to turn it back on. If you change a pedal while the rig is off, a short note tells you that you won't hear it until you turn the rig on. Rig on and Bypass are still in the Tone card too.
