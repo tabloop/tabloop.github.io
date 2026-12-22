@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.202.0 — 2026-12-21
+
+### Better (the halo)
+- **The Key blob now lets you change the pitch.** Its card shows the key you hear in big letters, and the song's own key under it once you've moved the pitch. − and + move the pitch a half-step at a time, the same as the Pitch control, and this works while the song plays too. ↺ Back to 0 returns to the song's own pitch, and the Key map button opens the key map as before. The Key tile in the classic More opens the same card.
+- **The speed trainer is now one step from Speed.** At the bottom of Speed's card there's a Speed trainer line. Its switch turns the trainer on and off, and the line shows where it goes, for example "60→100 %". Click the line for all of the trainer's settings.
+
+### Better (the Mixer in groups)
+- **The Mixer now sorts its faders into groups**, so the stems of the recording don't get mixed up with the other volumes. Each group has its own heading and colour:
+  - **🎧 The song's recording · 4 stems**: Song (the whole recording), then each part that has its own stem, then the stems that belong to no part. When a part's fader also moves its tab sound, it says "stem + tab" under its name.
+  - **🎼 The tab's sounds**: the tab sound, MIDI drums and instruments, and the parts with no stem of their own.
+  - **🎸 You**: your input and your take.
+  - **Click & Master**: the metronome and the master volume.
+- A song with only the full mix shows one "Song (full mix)" fader in its recording group, with ✂ Split into stems right under it.
+- The same groups show in the Console's Mixer (the list and the channel strips, where each group has a labelled bracket over its strips) and in the halo's Mixer card. On a phone the headings are smaller.
+
 ## 0.201.0 — 2026-12-21
 
 ### Better (the halo's Pedalboard)
@@ -13,6 +28,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Out saves by itself, for the rig and for this song.** Set a rig a bit louder in one song and it plays that way every time you open that song. Your other songs keep the rig's own Out.
 - **Pedal changes are no longer just left unsaved.** If you change a rig on the Pedalboard and then leave the board or switch to another rig, a small question appears in the board: "Save changes to …?" Choose Save, Keep for now (kept while Tabloop is open) or Undo changes. You're asked once each time you leave. 💾 Save is still in the Tone card.
 - **A pedal's card no longer flickers when the pointer rests on the pedal.** On a phone or a small window, the board makes room for the card, and that used to slide the pedal out from under the pointer, so the card closed and opened over and over. Now it stays open until you move the pointer away.
+- **While the song plays, the halo's Tone card now has a 🎛 Pedalboard button.** Tapping Tone during the song still opens the quick tone picker first. The button under it opens the Pedalboard without pausing the song, so you can tweak the pedals while you play along. It used to say "Pause, then tap Tone for the pedals".
 
 ## 0.200.0 — 2026-12-21
 
@@ -23,6 +39,10 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
   - **Tuner** is the ninth. Open it and the tuner starts listening; its card is the full tuner (the needle, the note, the cents, the nearest string). Close it and the tuner turns off again, unless it was already on. Just hovering over it never turns the microphone on. While the tuner listens, the blob itself shows the note and the cents, and its ring turns green when you're in tune.
   - Keys 1 to 9 open the blobs. Count-in is still in "⋯ All", and you can swap it back in. The Tuner is the first suggestion when you swap a blob.
   - If you never changed your blobs, you get the new nine. If you did, yours stay as they are, and the ninth place gets the first of the usual nine you don't have yet.
+- **The halo's ball now shows where you are in the song.** When you close the halo with ✕, the small ball becomes a ring that fills as the song plays, with the time inside and "playing" or "paused" under it. With a loop on, the ring fills once per pass of the loop.
+  - Small labels next to it show only what isn't at its usual setting: the speed (for example 80%), the loop, the pitch, and My part muted or soloed. When everything is at its usual setting, there are none.
+  - While you record a take, the ring turns red and shows "● REC" with how long you've been recording, plus a small glow that follows your input's level. It pulses slowly (with reduced motion turned on, it doesn't). While recording, it never fades.
+  - Click or tap it to open the halo, and drag it to move it, as before. Screen readers hear its state, for example "Paused at 1:12 of 3:40 · speed 80%" or "Recording 0:12".
 
 ## 0.199.0 — 2026-12-21
 
