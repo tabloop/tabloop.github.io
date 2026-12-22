@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.208.1 — 2026-12-21
+
+### Fixed
+- **The rig's power switch no longer covers the Pedalboard's centre** (B-79). It's now a round button in the row under the centre, next to Tone: ＋ Add · Tone ⋯ · ⏻. On two chains it stays with Tone. A test checks it never overlaps the centre, a pedal or the other buttons.
+
 ## 0.208.0 — 2026-12-21
 
 ### Better (the halo)
