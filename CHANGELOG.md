@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.204.0 — 2026-12-21
+
+### Fixed
+- **A long input name no longer pushes the Input card sideways.** With an interface whose name is long (for example "Focusrite Scarlett 2i2 USB Audio Interface (2nd Gen) — Channel 1 and 2"), the Input card from the halo, the Pedalboard's In card and More's Input widget grew wider than the card and showed a small sideways scroll bar. The device picker now fits the card and cuts the name with "…"; point at it to see the full name, and the list still shows every name in full. The name at the top of the Pedalboard's In card is cut the same way instead of running under the ✕. (B-77)
+- **The input's level meter shows again in the Input card and More's Input widget.** The Level row had no room for its bar; it now shows beside the word Level.
+
 ## 0.203.0 — 2026-12-21
 
 ### New (the Library)
