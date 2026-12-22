@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.198.0 — 2026-12-21
+
+### Fixed
+- **Muting My part now really silences it in the song.** When two parts share one stem of the recording (Lead and Rhythm both in the guitar stem, for example), muting the part you play used to leave that stem playing because the other part was still on. Now muting either part mutes the stem, from the quick mixers, the halo and the full Mixer alike. The other part says so in the Mixer ("Guitar stem muted with Lead"). Solo works as before.
+  - A shared stem now plays at the level of the part you're viewing, so My part's fader moves it.
+
 ## 0.197.0 — 2026-12-21
 
 ### Better (your takes in the quick mixers)
