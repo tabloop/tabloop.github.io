@@ -4,6 +4,22 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.206.0 — 2026-12-21
+
+### Better (the Mixer in groups)
+- **Stems and tab sounds now have separate faders**, so there's no more "stem + tab". The groups now come in this order:
+  - **Song (recording)**: the whole recording. If the song has only the full mix, ✂ Split into stems is here too.
+  - **You**: your input and your take.
+  - **Stems · 6**: one fader for each stem, named after it (Guitar, Bass, Drums, Vocals, Piano, Other). Each has its own M, S and pan. Songs without stems don't show this group.
+  - **Tab sound**: the tab sound, MIDI drums and instruments, and one fader for each part (Lead, Rhythm, Bass…). A part's fader now changes only its tab sound.
+  - **Click & Master**: the metronome and the master volume.
+  - Each heading has its own icon.
+  - The advanced settings (pans, Reset) stay last.
+- **You can solo several faders at once.** Click S on as many stems and parts as you like: all of them play and everything else goes quiet, stems and tab sounds alike. Click a lit S to take just that one out. Alt/Option-click S to solo only that one. While something is soloed, the top of the Mixer says what, for example "Solo: Guitar · Lead (tab)", with a Clear button. The same works in the Console, the halo's Mixer card and More → Sound, and My part's M/S button adds your part to whatever is soloed. Solos still aren't kept when you reopen the song.
+- **My part still works as one control.** In the transport's quick mixer, the halo's mixer and the Pedalboard, My part changes the volume of your part's tab sound and its stem together, and mutes or solos both. If two parts share a stem (Lead and Rhythm on the guitar stem), its tooltip tells you the stem moves for both.
+- The Mixer no longer scrolls a few pixels sideways because of its group headings.
+- Your saved mixes carry over. A part keeps its old level for its tab sound. Its stem gets the same level, or the louder one if two parts share it. A shared stem starts muted only if you had muted every part in it.
+
 ## 0.205.0 — 2026-12-21
 
 ### Better (the Pedalboard)
