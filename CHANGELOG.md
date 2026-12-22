@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.200.0 — 2026-12-21
+
+### Better (the halo)
+- **The page dims behind the open halo, so the halo stands out.** While the song is stopped the dim is strong: the tab, the notes, the sections strip, the song's header and the transport all fade back. While it plays the dim is lighter, and lighter still over the playhead and the next bars, so you can keep playing along. Clicking the dimmed page does what it did before. There's no dim when the halo is closed to its ball or hidden.
+- **The halo now has nine blobs, and two of them are new: Key and Tuner.**
+  - **Key** sits where Count-in was and shows the song's key (for example "E minor"; with the pitch shifted, the key you hear and the shift under it). Its card has the Key map button.
+  - **Tuner** is the ninth. Open it and the tuner starts listening; its card is the full tuner (the needle, the note, the cents, the nearest string). Close it and the tuner turns off again, unless it was already on. Just hovering over it never turns the microphone on. While the tuner listens, the blob itself shows the note and the cents, and its ring turns green when you're in tune.
+  - Keys 1 to 9 open the blobs. Count-in is still in "⋯ All", and you can swap it back in. The Tuner is the first suggestion when you swap a blob.
+  - If you never changed your blobs, you get the new nine. If you did, yours stay as they are, and the ninth place gets the first of the usual nine you don't have yet.
+
 ## 0.199.0 — 2026-12-21
 
 ### Better (Split into stems, easier to find)
