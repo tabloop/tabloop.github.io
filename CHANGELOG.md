@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.197.0 — 2026-12-21
+
+### Better (your takes in the quick mixers)
+- **Your take now has its own fader in both quick mixers**, beside the sections and beside the halo. Once the song has a take, a "My take" strip shows up after My input, with its level and an M to mute it. It says which take you're hearing and when you recorded it, for example "My take · Take 2 · Today 14:02". It's the same control as My take in the full Mixer, so moving one moves the other.
+  - Your selected take plays along with the song whenever the song passes the part you recorded. When a take can't play (say you recorded it at another speed), its strip is dimmed and hovering over it tells you why.
+- **You can now see that you're really recording.** While you record, the red Rec button shows a small moving wave of what's going in, along with "Recording" and the time so far. If you already have a take, the My take strip in the quick mixer also shows that a new one is being recorded.
+
 ## 0.196.0 — 2026-12-21
 
 ### Better (the halo's Tone)
