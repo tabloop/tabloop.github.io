@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.201.0 — 2026-12-21
+
+### Better (the halo's Pedalboard)
+- **The strip under the pedals now has your part's volume and the rig's Out volume.** My part is the same slider as in the Mixer, so moving either one moves both. With one chain there's nothing to blend, so the strip shows only these two, under the name "Levels". With two chains, they sit beside the A / B mix sliders.
+- **The 🎸 In circle now shows your input.** Its face shows the input's name (shortened) and a small live level while the input is on, or "Off" when it isn't. Hover or tap it to get the same Input card as the halo's Input.
+- **Tapping the middle of the Pedalboard now opens the Tone card** (your rigs, the song's rigs, recent tones). It used to play or pause the song. Space still plays and pauses, and you can still drag the middle to move the board.
+- **Out saves by itself, for the rig and for this song.** Set a rig a bit louder in one song and it plays that way every time you open that song. Your other songs keep the rig's own Out.
+- **Pedal changes are no longer just left unsaved.** If you change a rig on the Pedalboard and then leave the board or switch to another rig, a small question appears in the board: "Save changes to …?" Choose Save, Keep for now (kept while Tabloop is open) or Undo changes. You're asked once each time you leave. 💾 Save is still in the Tone card.
+- **A pedal's card no longer flickers when the pointer rests on the pedal.** On a phone or a small window, the board makes room for the card, and that used to slide the pedal out from under the pointer, so the card closed and opened over and over. Now it stays open until you move the pointer away.
+
 ## 0.200.0 — 2026-12-21
 
 ### Better (the halo)
