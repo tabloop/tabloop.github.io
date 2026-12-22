@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.203.0 — 2026-12-21
+
+### New (the Library)
+- **The Library now shows which songs have stems.** A song whose recording comes in separate parts (guitar, bass, drums…) has a small stems mark on its cover. Point at it to see the parts, for example "Has stems: Guitar · Drums · Vocals". A song you split into stems on this device gets the mark too, with "Stems split on this device". Songs with only the full mix have no mark. The same mark shows in Recently played, in playlists, in the song picker and on the Calm Home page.
+- **Filter the Library by stems.** Next to the other filters, **Stems** shows only the songs with stems and **No stems** shows only the others. Press it again to see every song. Your choice is remembered on this device. Songs listed by an older version are checked in the background the first time you use the filter. Only each song's small description file is read, never its audio.
+
 ## 0.202.0 — 2026-12-21
 
 ### Better (the halo)
