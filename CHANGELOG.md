@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.212.0 — 2026-12-21
+
+### Fixed (the Halo)
+- **A Halo card never covers the Halo any more** (B-80). Every card that opens from an orb (Speed, Loop, Hear, the Tone picker while playing, Input, the Mixer, the Tuner, ⋯ All and what you open from it, the swap list) now opens next to the ring, on the side of the orb you opened it from, instead of on top of the other orbs and the core. Before, at 1440 × 900 and 1024 × 768 about half of the cards landed over the ring. When there's no room beside the ring (a smaller window, the wide Mixer card), the Halo shrinks to its smaller size, and moves to the nearer edge if it must, while the card is open; it comes back to its size once you close the card and move away. While a song plays a card still keeps off the next bars where it can, but never by covering the Halo. On a phone the card stays a sheet at the bottom with the Halo above it, and the Halo now moves up again if the sheet grows. The small mixer beside the Halo moves out of a card's way (or steps away while it shows) instead of pushing the card off its orb.
+- **The Pedalboard's Mix panel reads as a small mixer** (B-81). With two chains: a table with Level and Pan for Chain A and Chain B, A ↔ B under them with Wide | Blend as one switch, and Levels (My part, Out, Master) with their clip light and peak in one Peak column. Every name in one column, every slider the same width, every value right-aligned in one column. On a wide screen Levels sits beside the Mix, on a narrower one under it with the same columns. One chain: just Levels, laid out the same way. On a phone the rows stack (My part and Out share the last row), every control at least 44 px.
+- Dev: haloModel.ts sideCardPlace (a card beside the ring's rect, its blob's side first; fits false: the ring compact, then slid); mixPlace takes hard rects (an open card). e2e-more-halo: B-80 cards at 7 places × 3 sizes, paused and playing, none over the ring; e2e-halo-board: B-80 the board beside the ring at 5 places, one chain and two; B-81 the table's columns.
+
 ## 0.211.1 — 2026-12-21
 
 ### Better
