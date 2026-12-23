@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.213.1 — 2026-12-21
+
+### Better (the halo)
+- **Any control's card open hides the small mixer beside the Halo** (F-306), not only the Mixer's own card; it's back when the card closes.
+- **The closed ring's Icons / Info toggle sits close to the ball** (F-307): in the gap between the bottom icons, or just under the ball between the info columns.
+
 ## 0.213.0 — 2026-12-21
 
 ### New
