@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.211.0 — 2026-12-21
+
+### Changed (the looks)
+- **Our own icons everywhere, no emoji left** (F-297). The last places that still showed an emoji now show the app's own drawn icons, in every theme: Split into stems (scissors), Connect a MIDI kit and Reconnect a folder (a plug), Cabinets, the cloud library's Up, a preset's file kept inside it (a box), the Slow down tip (a turtle), Settings' headings (Motion, Calm, Messages, Lowest latency, Match my interface's rate, Your license), Home in the tour, the Voice trainer's Hear the answer (a bulb) and Stop / Sing the whole song, and the beat nudges in a tone change's menu (arrows).
+- **The Voice trainer's Playful pictures are drawn too**: the style card's smile, the warm-ups (Sirens, 5-note scales, Arpeggios, Hum), the voice types (bear, lion, tiger, owl, bird, chick), the range steps, and the stickers (a big star, a sparkle, a thumbs-up, a smile, the by-ear medal), in the theme's accent colour.
+- The Calibration check strip draws its marks (the target on time, a triangle pointing early or late) instead of an emoji. Questions the browser asks (reset all settings, delete a plan, load a looper session) say it in plain words. A few tooltips that pointed at ◀ ▶ say it in words.
+- Dev: 30 new symbols in branding/ui-icons (built into uiIconSprite.ts), their tokens in icons.ts (◀ early stays the marker it names, as ▶ late does; ↗ Improving stays an arrow). New guard tools/test-no-emoji-ui.mjs: no emoji in UI code (comments left out) except the icon tokens and a short allowlist.
+
 ## 0.210.0 — 2026-12-21
 
 ### Changed (the Halo)
