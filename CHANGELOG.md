@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.211.1 — 2026-12-21
+
+### Better
+- **Speed: click − / + quickly to step further** (F-301). In the Halo's Speed card a click is 1 %; quick clicks grow to 5 % from the third and 10 % from the sixth, and holding the button speeds up the same way. A short pause starts again at 1 %. The transport's − / + do the same from their 5 % (then 10 %, then 20 %), for mouse and tap clicks; keys and Shift (1 %) are unchanged. **Double-click the speed number to go back to 100 %.**
+
 ## 0.211.0 — 2026-12-21
 
 ### Changed (the looks)
