@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.210.0 — 2026-12-21
+
+### Changed (the Halo)
+- **Playing with the Halo open, the tab isn't dimmed any more** (F-299). No dark page and no lighter box over the next bars (in Scroll it was a big box that jumped each bar): the tab reads as it does with the Halo closed. Only the header and the transport dim a little. Paused, the Halo still dims the whole page as before. The Halo's cards still keep off the bars you're about to play. The Pedalboard opened from the Halo keeps its own dim.
+- **The Mixer is one of the Halo's nine, in the Metronome's place** (F-300, key 8): Speed, Loop, Hear, My part, Tone, Input, Key, Mixer, Tuner. The Metronome is still in ⋯ All and in a blob's swap list. If you never changed your Halo's blobs on this device you get the new nine; if you did, yours stay as they are.
+- Dev: e2e-more-halo checks the new dim (no window; the header and transport strips) and the new nine, with its migration (the old nine and the old eight, never changed: the new nine; a changed set: kept).
+
 ## 0.209.0 — 2026-12-21
 
 ### New (the mix)
