@@ -4,6 +4,11 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.212.1 — 2026-12-21
+
+### Better (Tone)
+- **The Tone picker shows your rigs and the song's apart** (F-304). While playing, the Halo's Tone picker has two tabs, "This song · N" and "My rigs · N", one list at a time. It opens on the list with the rig in use. Before, both were in one short scrolling list with yours at the bottom. A song with no tones of its own says so, and so does My rigs when you have none yet.
+
 ## 0.212.0 — 2026-12-21
 
 ### Fixed (the Halo)
