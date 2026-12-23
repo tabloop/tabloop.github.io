@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.209.0 — 2026-12-21
+
+### New (the mix)
+- **Each song remembers its mix on this device** (F-298). The Mixer's levels and On / Off for Song, Tab sound, Metronome, MIDI drums, MIDI instruments and My take, every part's and stem's level, mute and pan, the channels' pans, the rig you chose for the song (and On / Off), each rig's Out in it, and your changes to the song's own rigs (from its file, which used to last only until a reload) all come back the next time you open the song here. A song you never mixed on this device opens with the Mixer's default levels. Master stays one level for the device (your speakers). Changing a level with a song open changes that song only; the default levels change only with no song open. What the app switches by itself when a song opens (the tab sound on for a file with no recording, off for a backing track) isn't kept for the song.
+- **Your other devices never overwrite it.** This device's mixes are kept on this device only (tabloop.songMix, tabloop.trackMix): not in the sync folder, Google Drive or the settings file. Instead, each device shares a read-only copy of its own mixes (feedpak.songMixShared, synced and in the settings file), so that when you open a song you haven't mixed here and another device has, a small note asks: "This song has a mix from <device> (<when>). Use it?" with Use it / Keep this one (either answer: not asked again for that song), and Always / Never ask. It waits while a song plays. Several devices: the latest, the others in a small list. Settings → Audio → "Mix from your other devices": Ask (default) / Always use it / Never (this device). The Mixer shows "Use the mix from <device>…" while there's one.
+- **Nothing you tuned before is lost**: once per device, this device's part levels (feedpak.trackMix) and the songs' rig choices and Outs (feedpak.songState `amp` / `outs`) are copied into the device's own mix. From then on those synced fields aren't written any more (what's in them stays as it was, for an older Tabloop) and what another device sends there is ignored. Library → Tones' "♪ N songs" counts this device's songs.
+- Dev: tools/e2e-song-mix.mjs; e2e-mixer / e2e-mixer-reset / e2e-pedalboard / e2e-amp / e2e-halo-board / e2e-tracks / e2e-mypart-mute / e2e-mixer-pan / e2e-finger-trainer read the new keys.
+
 ## 0.208.1 — 2026-12-21
 
 ### Fixed
