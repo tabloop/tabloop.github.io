@@ -4,6 +4,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.215.1 — 2026-12-21
+
+### Better (the Halo)
+- **The Halo starts in the bottom-left corner** (F-314). Until you move it, the Halo, open or closed to its ring, sits in the window's bottom-left corner, just above the transport and the lyrics, so it no longer covers the middle of the tab. On a phone it sits bottom-left too, above the bottom bar, and a control's card still opens as a sheet from the bottom. In looks that draw their own buttons (Rig, Poster) it keeps above the ones in that corner. Drag it anywhere and it stays there, after a reload too, as before. Resizing the window keeps it in the corner.
+- **The Tuner pill keeps one size** (B-82). Round the closed ring (Info), the Tuner's pill is now always the same width, with the note or tuning centred in it, so it no longer stretches and shrinks as you play different notes (A2, C♯4, E♭ Std…).
+- Dev: haloModel.ts `hasPos` / `HALO_HOME_M` (12 px); calmHalo.ts `homed` (no tabloop.haloPos): `homeBox` / `homeCore` work the corner out each time it's placed (the window's left edge; the bottom: haloRoom's, the #lyricsBar's top, and a look's own controls low in the corner, in #calmLook), the core where the full paused ring fits, the ball where it and its nine fit; nothing stored until a drag or the arrows (✕ and a resize store nothing while homed). haloModel.ts `mixPlace`: below / above the ring slid to the window's edge too (the small mixer off the read-ahead with the ring in the corner). calmHalo.css: `.hl-bo-info .hl-bpill[data-k="tuner"] .hl-bpt` 7ch, centred. Tests: e2e-more-halo's B-82 / F-314 block (1440 / 1024 / 390); the checks that drag the core or the ball left now store a place in the middle first (`MID`).
+
 ## 0.215.0 — 2026-12-21
 
 ### Better (the Halo)
