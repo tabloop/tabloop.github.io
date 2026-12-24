@@ -4,6 +4,19 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.214.0 — 2026-12-21
+
+### Better (the Halo)
+- **The Tuner always shows the song's tuning** (F-308). With the tuner off, its blob says the tuning, for example "E Std", "Drop D" or "E♭ Std". While it listens, it shows the note it hears, with the tuning in small letters underneath. The Tuner's pill round the closed ring (Info) shows the tuning too. Hovering it, or a screen reader, gives the full name ("E Standard"). With no song it just says Tuner.
+- **Pausing with the Tone picker open now shows the Pedalboard** (F-309): the same board with all the pedals that a tap on Tone opens while paused, wherever you last dragged it. If the picker had focus, focus moves to the board's core. When you press play again, the board stays open.
+- **The closed ring no longer outlines the control you opened last in orange.** It is still the one the Tab key lands on first, and a pill still turns green when its control isn't at its usual setting.
+
+### New
+- **The same tone in several parts of a song, even one right after another, each with its own level** (F-310). A song's sections and tone changes can now use the same rig back to back (the verse and the chorus both on your clean tone, say), and each part keeps its own level: the chorus a little louder in the mix, a quiet bridge softer. When a part with the same rig starts, nothing switches and there's no gap: only the level moves, smoothly, right at the start of the part, and back when the next part starts. A song file's own tone that comes back again (Clean, then Clean later) is now a part of its own too.
+- **See which part you're editing.** Open a tone change (its row in Tone changes, a section's tone chip, its mark) and that part is the one you're editing: "Editing: Chorus · Clean" over the Tone changes list (also on the Pedalboard and in Play → Sections), with − / + for its level; its row is marked, and the sections it covers are highlighted in the section strip, the By section chips and Play → Sections. While a part is selected, the Halo Pedalboard's Out sets that part's level ("Levels · Out for Chorus", the core says "Editing Chorus"); ✕ goes back to the rig's own Out. With nothing selected, the part playing now is the one shown.
+- Each part's level is kept on this device, per song (like the rest of the song's mix), and comes back next time you open the song. Every row in Tone changes now shows its level, 0 dB too.
+- Dev: per-part levels moved from the synced tone map (`feedpak.songState` tones, F-224 `g` / `so[].g`) to `tabloop.songMix[song].parts` (ActivePoint.key → dB, ±12, 0.5 steps; offered to other devices in `feedpak.songMixShared` with the rest of the song's mix, F-298). Read once from the old `g` on a device that had them (then `parts` stays, even empty, so they're never read again); `g` is never written any more and is left as it was for older versions. The tone map's sync format is unchanged: two points with the same rig in a row were always valid points, an older version just plays them (with its usual short switch dip, and the old `g` levels if any). What blocked it before: `songTones()` dropped a song file's repeats of the same tone in a row, and a point to the rig already playing still went through the full rig switch (output dipped ~30 ms), so a same-tone part was a gap, not a level change. Now `toneMapView.ts go()` takes the same-rig path: no `switchRig`, `RigChain.setTrim(dB, false, at)` holds the trim gain until the part's context time and ramps 30 ms. tonePartBar.ts (the "Editing:" bar), pedalboardView.ts `halo.setPartOut` / `rigOut` / `setRigOut` (the clip meters' Lower Out stays on the rig's Out). Tests: tools/e2e-tone-parts.mjs (new); e2e-tone-tune reads the levels from the device store.
+
 ## 0.213.1 — 2026-12-21
 
 ### Better (the halo)
