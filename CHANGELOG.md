@@ -4,7 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
-## 0.218.0 — 2026-12-21
+## 0.219.0 — 2026-12-25
+
+### Better
+- **Two parts at once in Calm, guitar and drums for example** (B-87). Every part in **Parts shown** now has a **+** next to its name: click or tap it to show that part beside the ones already shown, and **−** to hide it again. You no longer need Shift, so it works on a phone. Clicking a part's name still shows only that part. The same **+ / −** buttons are in the part list in the header, in the Halo's **Parts shown** and **Display** cards, and in ⌘K ("Show Drums beside the others").
+- **My part: show another part beside it**. The My part card has a new line, **Show another part beside it**, with the song's other parts. My part stays the one part you play: adding a part never changes which part Mute, Solo, the level and Live are for. That's true even when the added part comes earlier in the song's list.
+- **Looks that draw one part say so**. Still, Rail, Orbit, Rig, Poster and Lap each draw one part. With one of them on, Parts shown and My part say "This look shows one part; switch to Page or Scroll to see several", and **Use the Calm look** takes you there in one click. The parts you picked are kept, per song, as before.
+- Dev (B-87): new calm/calmPartsShown.ts (`partsShown`, `besideMyPart`, `besideState` / `toggleBeside`: each one presses the part tab's own `.add`, i.e. main.ts `toggleExtra` and the related functions; `mineTab`; the one-part note, shown when `ctx.look() !== "calm"`). calmMore.ts Parts shown uses it (the name chips stay `.cm-chipbtn`, and a `.cm-chipadd` sibling follows each one). calmQuick.ts adds My part's pop-up line at the end, so the forms' nth-child rules still hold. calmTransport.ts header list: `.cm-part-opt` rows with a + / − (a one-shot MutationObserver on #arrTabs rebuilds the list once the part has loaded; the list is a `group` now, not a `listbox`). calmPalette.ts: "Show X beside the others" and "Hide X". main.ts `toggleExtra` adds to the end of `selected` instead of sorting it, so the part you play stays first (tracks[0]: Live, My part), and `renderTabs` marks it `data-mine`. `myPartSrc` and My part's radios read that mark. Tests: tools/e2e-calm-parts.mjs (1440, 390).
+
+## 0.218.0 — 2026-12-25
 
 ### Better
 - **Soloing a part keeps the click** (B-85). Soloing a part or a stem used to silence the metronome and the count-in too, without saying so. Now they keep playing while you solo, so you can practise one part against the click.
@@ -23,7 +31,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Drag Speed and Pitch to change them** (F-321). Press on the Halo's Speed or Pitch and drag: right or up for more, left or down for less. Speed moves 1 % for every few pixels, Pitch one half-step for a slightly longer move. While you drag, the control shows its value, the ring lights up and a small label shows the number. Let go and it stays. It works the same on their pills round the closed ring (the Halo stays closed), and on a phone with your finger, without scrolling the page. A short click or tap still opens the card, a double-click puts Speed back to 100 % and Pitch back to 0, and right-click or long-press still swaps the control. YouTube songs still keep to the speeds the video allows, and their pitch can't be changed.
 - Dev (F-321): haloValueDrag.ts `initValueDrag` / `dragSteps` (the bigger axis from the press, right / up +; `DRAG_START` 7 px; `PX_PER` speed 5 px a %, pitch 20 px a half-step; past an end the start moves along, so turning back changes it at once). Pointer capture on press, and pointermove listened to only until release; one change per step, through `host.setSpeed` (applySpeed: clamps, `ytRates`) and the transport's pitchUp / pitchDown (their limits, none for a video); the click after a drag is eaten (on that control, 250 ms); a drag that starts after a long-press swap is ignored. calmHalo.ts attaches it to the blob heads and the orbit pills (`idOf`: whatever they show now), adds "drag to change" to their titles and labels, and says the value on release. calmHalo.css: `touch-action: none` on the Speed / Pitch heads and pills only, `.hl-vdrag`, `body.hl-vdragging .hl-ring`, `.hl-vread` (the readout, in body). Tests: tools/e2e-halo-drag.mjs (1440 mouse, 390 CDP touch).
 
-## 0.217.0 — 2026-12-21
+## 0.217.0 — 2026-12-24
 
 ### Better (the Halo)
 - **Tone always opens the Pedalboard** (F-315). Tapping Tone on the Halo now opens the Halo Pedalboard while the song plays as well as when it's paused: your chain, its pedals and your rigs. Its number key, Tone's pill on the closed ring and Tone in All controls open it too. The small tone picker is gone. To change rig, use ‹ › on the board's core, or tap Tone on the board for My rigs, From this song and Recent tones. While the song plays, the board opens on the side of the Halo with the least of the bars you're about to play, and stays put. Once you stop touching it, the page behind it is no longer dimmed, so you can read the tab. While playing, the board's Levels no longer cover its Add and Tone buttons.
@@ -31,15 +39,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - Dev (F-315): calmHalo.ts `toneBoard` no longer checks the play state; `openToneBoard(card, kb)` (no rig: the Console's Tone card lent instead) and `openBlob` (the swap list and its reset) are used for the blob, its digit, the orbit pill and ⋯ All's `halo.all.tone`. The Tone blob is always `halo.tone.board`. F-309 `pausedToBoard` was removed, and so were calmTonePick.ts `tonePicker` and its CSS (the board's Tone card keeps `rigRadios` / `recentPart` / `srcSwitch`). Placement: haloModel.ts `besideRoom(…, avoid)`: of the rooms that fit equally well, the one with the least read-ahead in it. calmHalo.ts `boardAhead` is taken when the board opens and when play starts or stops, not bar by bar, so the board doesn't follow the bars (as with F-265). Dim: calmHaloBoard.css `.hb.hl-playing.hl-dim .hb-scrim` is transparent (F-287's 70 % stays while you use the board). calmHaloBoard.ts `placeMix`: the Levels strip goes under the pills as well as the chain (playing, B-78 pushes the pills below In / Out, and the strip used to cover 🎛 Tone). Tests: e2e-more-halo F-315 block (1440 / 390); e2e-halo-board checks the board while playing; the B-72 / B-80 sweeps no longer expect a card for Tone.
 - Dev (F-316): calmMsToggle.ts `msWireCh` / `MsChannel`; `msNext` / `msWords` / `msShow` take `solo` (false: On ↔ Mute, "muted. Click to hear it", `aria-pressed` = muted; with solo no aria-pressed, the label says the state and what a click does); `MsSel` (default `.mix-mute` / `.mix-solo`, Tracks: `.tr-mute` / `.tr-solo`); Alt-click / Alt+Enter: solo only it. tracks.ts `msButton`: the classic Mixer's rows get `.mix-ms` and the Tracks rows `.tr-ms`, which drive the old `.mix-mute` / `.mix-solo` (`.tr-mute` / `.tr-solo`) buttons, now hidden (`hidden`, tabIndex -1, aria-hidden), so their state, classes and handlers stay as they were and there's one tab stop. style.css `.mix-ms` / `.tr-ms` (fixed-width letter so nothing moves; 40 px on coarse / narrow). calmMixer.ts: mixerRows (Console / More lists) and mixerStrips parts always get the `.cm-ms.cmx-ms` toggle (the `msToggle` option is gone); with `ms`, a channel gets it too (its `.mix-on`; `solo[key]` adds the Solo step). The toggle's look moved from calmHalo.css to calm.css (`.cmx-ms[data-ms]`). calmMiniMixer.ts: the transport's channel M is `.tmx-m.tmx-ms` via `msShow` (2-state). data-us `halo.mixer.<ch>.ms` (was `.m`). Tests: e2e-more-halo F-260 / F-271; e2e-mixer, -mixer-groups, -mixer-pan, -mixer-reset, -song-mix, -space, -tracks, -stems, -calm, -console-rigs-mixer, -mypart-mute click the one toggle.
 
-## 0.216.0 — 2026-12-21
+## 0.216.0 — 2026-12-24
 
 ### Better
 - **See where each earlier pass went wrong** (F-317). Paused, open your score and page back with ‹ › (or click a bar of the strip): the tab now shows that pass's ghost notes (or markers) exactly as they were when you played it, so you can see which notes were late, off pitch or missed, pass by pass. The score says which pass the tab shows ("On the tab: pass 3 · 12:41"). If that part of the song isn't in view, the tab goes there, and back again afterwards. Page back to the newest pass, fold the score away or press play, and the tab shows your notes now again. Works in every look and on a phone. The notes are kept for your last 10 passes of each song, on this device only (never exported or synced); passes played before this update say "No note detail for this pass".
 - Dev (F-317): passGhosts.ts (`encodeGhosts` / `decodeGhosts` / `passDetail`: a pass's ghosts in a short string — kind and flags, tab time as base-36 ms steps, string/fret digits, timing 0.1 ms, cents 0.1 ¢, octave, Hz 0.1, a chord's reading — with the track, the limits judged by, flats and the range; labels made again by feedback.ts `hitLabel` / `missedLabel` / `EXTRA_LABEL`, which makeGhosts now uses too). songStats.ts `RecentPass.g`, `trimDetail` (DETAIL_N 10 per song, DETAIL_BUDGET 400 k characters over every song, the newest first; DETAIL_MAX 40 k a pass), run by `addRecent`; songStatsView.ts keeps a guitar pass's ghosts with it (drum passes: none). passScoreView.ts `host.show` (called once when the pass paged to changes; ▶ goes back to the newest), the `.ps-shown` line. main.ts `showPastPass`: the decoded ghosts replace the live layer in `viewState().live` (and `markers`) and `lookFeedback()` (source "live", id `past:<at>`), so every view and look draws them with its own code; the playhead moved to the pass's first note when it's out of its range, back if untouched. Sizes, 30 passes × 80 songs: ~300 KB without notes; ~700 KB at most with them (loop passes of 40 notes: notes for 510 passes; whole-song runs of 400: for 53). `__feedpak.pastPass()` / `viewLive()` / `lookFeedback()` for tests; tools/e2e-pass-ghosts.mjs.
 
-## 0.215.2 — 2026-12-21
+## 0.215.2 — 2026-12-24
 
-## 0.215.1 — 2026-12-21
+## 0.215.1 — 2026-12-24
 
 ### Better (the Halo)
 - **The Halo starts in the bottom-left corner** (F-314). Until you move it, the Halo, open or closed to its ring, sits in the window's bottom-left corner, just above the transport and the lyrics, so it no longer covers the middle of the tab. On a phone it sits bottom-left too, above the bottom bar, and a control's card still opens as a sheet from the bottom. In looks that draw their own buttons (Rig, Poster) it keeps above the ones in that corner. Drag it anywhere and it stays there, after a reload too, as before. Resizing the window keeps it in the corner.
@@ -48,7 +56,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - Dev (B-83): calmStems.ts `stemsSays`; calmHalo.ts `hasSays` (read in refresh / sync / showBall, never per frame), added to the Hear blob's and pill's aria-label / title (titles written only when changed; the closed ring's signature includes it). calmConsole.ts: the mixer widget lends `#calmHearStems` first when lent to the Halo (not while laid out, where the Hear widget keeps it); calmMore.ts' `#calmStems` hides then (same card). Tests: e2e-stems-visible checks the Hear blob's label, the Mixer card's line and the split from there (the old Hear-card checks).
 - Dev: haloModel.ts `hasPos` / `HALO_HOME_M` (12 px); calmHalo.ts `homed` (no tabloop.haloPos): `homeBox` / `homeCore` work the corner out each time it's placed (the window's left edge; the bottom: haloRoom's, the #lyricsBar's top, and a look's own controls low in the corner, in #calmLook), the core where the full paused ring fits, the ball where it and its nine fit; nothing stored until a drag or the arrows (✕ and a resize store nothing while homed). haloModel.ts `mixPlace`: below / above the ring slid to the window's edge too (the small mixer off the read-ahead with the ring in the corner). calmHalo.css: `.hl-bo-info .hl-bpill[data-k="tuner"] .hl-bpt` 7ch, centred. Tests: e2e-more-halo's B-82 / F-314 block (1440 / 1024 / 390); the checks that drag the core or the ball left now store a place in the middle first (`MID`).
 
-## 0.215.0 — 2026-12-21
+## 0.215.0 — 2026-12-23
 
 ### Better (the Halo)
 - **All controls is a tidy list now** (F-313). The Halo's ⋯ All card shows every control that isn't one of your nine as a list grouped by page, each page in its own soft colour, every row the same size: the control's icon, its name, what it's set to now (Count-in Off, Pitch 0, How forgiving Normal…) and an arrow. Two columns on a computer, one on a phone. Click a row to open that control, as before.
@@ -65,7 +73,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Hear is a simple switch now** (F-312). A click or tap on the Hear blob (or Enter, or its number key 3) goes straight to the next choice, Song → Tab → Both, with no card opening, and nothing pops up when you hover it either. The blob shows the new choice right away, and hovering it, or a screen reader, says what the next click gives ("Hear: Tab, click for Both"). The Hear pill round the closed ring does the same and the Halo stays closed. With the Pedalboard open, a click on Hear switches what you hear and the board stays open. Right-click or long-press still swaps the blob for another control. The Song / Tab / Both buttons are still at the top of the Mixer.
 - Dev: `HaloChoice.toggle` (haloModel.ts `TOGGLES`, only `hear` for now): calmHalo.ts `toggleBlob` runs the quick control's `primary` for the blob, its digit and its closed-ring pill, no hover / focus preview, no `aria-expanded`, `aria-disabled` when `off()`; the quick spec's new `next()` (peek's `next`) names what a click gives. calmHear.ts `hearAfter`: the next of the song's own choices (two: the other one). A drag across the blob (over 10 px) is no tap. Space stays play / pause everywhere (main.ts). Tests: e2e-more-halo's F-312 block; its checks that opened Hear's card use Loop / My part instead.
 
-## 0.214.0 — 2026-12-21
+## 0.214.0 — 2026-12-23
 
 ### Better (the Halo)
 - **The Tuner always shows the song's tuning** (F-308). With the tuner off, its blob says the tuning, for example "E Std", "Drop D" or "E♭ Std". While it listens, it shows the note it hears, with the tuning in small letters underneath. The Tuner's pill round the closed ring (Info) shows the tuning too. Hovering it, or a screen reader, gives the full name ("E Standard"). With no song it just says Tuner.
@@ -78,13 +86,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - Each part's level is kept on this device, per song (like the rest of the song's mix), and comes back next time you open the song. Every row in Tone changes now shows its level, 0 dB too.
 - Dev: per-part levels moved from the synced tone map (`feedpak.songState` tones, F-224 `g` / `so[].g`) to `tabloop.songMix[song].parts` (ActivePoint.key → dB, ±12, 0.5 steps; offered to other devices in `feedpak.songMixShared` with the rest of the song's mix, F-298). Read once from the old `g` on a device that had them (then `parts` stays, even empty, so they're never read again); `g` is never written any more and is left as it was for older versions. The tone map's sync format is unchanged: two points with the same rig in a row were always valid points, an older version just plays them (with its usual short switch dip, and the old `g` levels if any). What blocked it before: `songTones()` dropped a song file's repeats of the same tone in a row, and a point to the rig already playing still went through the full rig switch (output dipped ~30 ms), so a same-tone part was a gap, not a level change. Now `toneMapView.ts go()` takes the same-rig path: no `switchRig`, `RigChain.setTrim(dB, false, at)` holds the trim gain until the part's context time and ramps 30 ms. tonePartBar.ts (the "Editing:" bar), pedalboardView.ts `halo.setPartOut` / `rigOut` / `setRigOut` (the clip meters' Lower Out stays on the rig's Out). Tests: tools/e2e-tone-parts.mjs (new); e2e-tone-tune reads the levels from the device store.
 
-## 0.213.1 — 2026-12-21
+## 0.213.1 — 2026-12-23
 
 ### Better (the halo)
 - **Any control's card open hides the small mixer beside the Halo** (F-306), not only the Mixer's own card; it's back when the card closes.
 - **The closed ring's Icons / Info toggle sits close to the ball** (F-307): in the gap between the bottom icons, or just under the ball between the info columns.
 
-## 0.213.0 — 2026-12-21
+## 0.213.0 — 2026-12-23
 
 ### New
 - **Your score when you pause, in every mode** (F-305). Once you've played a pass with Live on, pausing shows a small pill in the top bar next to the input chip, in Standard, in Calm and in every look (Still, Orbit, Rail, Rig, Poster, Lap): "Last pass 82 % · best 91 %" (on a phone just "82 %"). It never sits on the tab. Click it to open a small panel under it. The panel shows this pass (its %, the notes you got right, how many were early, late, off pitch or missed), with ‹ › (or ← →) to step back through your last passes ("Pass 6 of 9 · 2 min ago"), a small bar for each of the last 10 (click one to see it), and the song overall: your best, your average over the last 5 and whether you're getting better, holding steady or slipping. With a loop on that has passes of its own, it shows that loop instead. It's hidden while you play. Whether it's open or folded is remembered on this device. The last 30 passes of each song are kept on this device only, the same way your best Live passes are, and Progress → Reset practice clears them too.
@@ -95,24 +103,24 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **The closed Halo shows its nine controls** (F-303). When you close the Halo to its small ring, the nine controls now sit around it as small pills, and a tap on one opens the Halo with that control's card. The one you opened last has an accent ring, so going back and forth is one tap. Pick how they look: **Info** shows each control's value next to its icon (80%, the loop, Song, the rig, E minor · +2, the tuner's note) in two columns beside the ring; **Icons** shows just the icons on a small orbit. A control that isn't at its usual setting is highlighted (a lit dot on the icons). Switch with the small button under the ring (on hover), or in ⋯ All → Closed ring. Info is the default on a computer, Icons on a phone; your choice is kept on this device. They stay on screen wherever you drag the ring, are at least 44 px on a phone, and go quieter while a song plays. With Icons, the chips for speed, loop, pitch and My part still show beside the ring; with Info, the pills already say it.
 - Dev: tabloop.haloCardPos (per control: blob:<id>, extra:<id>, all, swap, board; fractions of the window), tabloop.haloLast, tabloop.haloBallStyle (icons | info); haloModel.ts parseCardSpots, clampCard, ballOrbit, infoLayout; a new grip sprite icon. Usage names: halo.card.drag, halo.card.home, hboard.home, halo.ball.<id> (icons), halo.ball.info.<id>, halo.ball.style, halo.ballstyle.icons / .info. e2e-more-halo: F-302 / F-303; e2e-halo-board: F-302 the board dragged (ONLY=drag).
 
-## 0.212.1 — 2026-12-21
+## 0.212.1 — 2026-12-23
 
 ### Better (Tone)
 - **The Tone picker shows your rigs and the song's apart** (F-304). While playing, the Halo's Tone picker has two tabs, "This song · N" and "My rigs · N", one list at a time. It opens on the list with the rig in use. Before, both were in one short scrolling list with yours at the bottom. A song with no tones of its own says so, and so does My rigs when you have none yet.
 
-## 0.212.0 — 2026-12-21
+## 0.212.0 — 2026-12-23
 
 ### Fixed (the Halo)
 - **A Halo card never covers the Halo any more** (B-80). Every card that opens from an orb (Speed, Loop, Hear, the Tone picker while playing, Input, the Mixer, the Tuner, ⋯ All and what you open from it, the swap list) now opens next to the ring, on the side of the orb you opened it from, instead of on top of the other orbs and the core. Before, at 1440 × 900 and 1024 × 768 about half of the cards landed over the ring. When there's no room beside the ring (a smaller window, the wide Mixer card), the Halo shrinks to its smaller size, and moves to the nearer edge if it must, while the card is open; it comes back to its size once you close the card and move away. While a song plays a card still keeps off the next bars where it can, but never by covering the Halo. On a phone the card stays a sheet at the bottom with the Halo above it, and the Halo now moves up again if the sheet grows. The small mixer beside the Halo moves out of a card's way (or steps away while it shows) instead of pushing the card off its orb.
 - **The Pedalboard's Mix panel reads as a small mixer** (B-81). With two chains: a table with Level and Pan for Chain A and Chain B, A ↔ B under them with Wide | Blend as one switch, and Levels (My part, Out, Master) with their clip light and peak in one Peak column. Every name in one column, every slider the same width, every value right-aligned in one column. On a wide screen Levels sits beside the Mix, on a narrower one under it with the same columns. One chain: just Levels, laid out the same way. On a phone the rows stack (My part and Out share the last row), every control at least 44 px.
 - Dev: haloModel.ts sideCardPlace (a card beside the ring's rect, its blob's side first; fits false: the ring compact, then slid); mixPlace takes hard rects (an open card). e2e-more-halo: B-80 cards at 7 places × 3 sizes, paused and playing, none over the ring; e2e-halo-board: B-80 the board beside the ring at 5 places, one chain and two; B-81 the table's columns.
 
-## 0.211.1 — 2026-12-21
+## 0.211.1 — 2026-12-22
 
 ### Better
 - **Speed: click − / + quickly to step further** (F-301). In the Halo's Speed card a click is 1 %; quick clicks grow to 5 % from the third and 10 % from the sixth, and holding the button speeds up the same way. A short pause starts again at 1 %. The transport's − / + do the same from their 5 % (then 10 %, then 20 %), for mouse and tap clicks; keys and Shift (1 %) are unchanged. **Double-click the speed number to go back to 100 %.**
 
-## 0.211.0 — 2026-12-21
+## 0.211.0 — 2026-12-22
 
 ### Changed (the looks)
 - **Our own icons everywhere, no emoji left** (F-297). The last places that still showed an emoji now show the app's own drawn icons, in every theme: Split into stems (scissors), Connect a MIDI kit and Reconnect a folder (a plug), Cabinets, the cloud library's Up, a preset's file kept inside it (a box), the Slow down tip (a turtle), Settings' headings (Motion, Calm, Messages, Lowest latency, Match my interface's rate, Your license), Home in the tour, the Voice trainer's Hear the answer (a bulb) and Stop / Sing the whole song, and the beat nudges in a tone change's menu (arrows).
@@ -120,14 +128,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - The Calibration check strip draws its marks (the target on time, a triangle pointing early or late) instead of an emoji. Questions the browser asks (reset all settings, delete a plan, load a looper session) say it in plain words. A few tooltips that pointed at ◀ ▶ say it in words.
 - Dev: 30 new symbols in branding/ui-icons (built into uiIconSprite.ts), their tokens in icons.ts (◀ early stays the marker it names, as ▶ late does; ↗ Improving stays an arrow). New guard tools/test-no-emoji-ui.mjs: no emoji in UI code (comments left out) except the icon tokens and a short allowlist.
 
-## 0.210.0 — 2026-12-21
+## 0.210.0 — 2026-12-22
 
 ### Changed (the Halo)
 - **Playing with the Halo open, the tab isn't dimmed any more** (F-299). No dark page and no lighter box over the next bars (in Scroll it was a big box that jumped each bar): the tab reads as it does with the Halo closed. Only the header and the transport dim a little. Paused, the Halo still dims the whole page as before. The Halo's cards still keep off the bars you're about to play. The Pedalboard opened from the Halo keeps its own dim.
 - **The Mixer is one of the Halo's nine, in the Metronome's place** (F-300, key 8): Speed, Loop, Hear, My part, Tone, Input, Key, Mixer, Tuner. The Metronome is still in ⋯ All and in a blob's swap list. If you never changed your Halo's blobs on this device you get the new nine; if you did, yours stay as they are.
 - Dev: e2e-more-halo checks the new dim (no window; the header and transport strips) and the new nine, with its migration (the old nine and the old eight, never changed: the new nine; a changed set: kept).
 
-## 0.209.0 — 2026-12-21
+## 0.209.0 — 2026-12-22
 
 ### New (the mix)
 - **Each song remembers its mix on this device** (F-298). The Mixer's levels and On / Off for Song, Tab sound, Metronome, MIDI drums, MIDI instruments and My take, every part's and stem's level, mute and pan, the channels' pans, the rig you chose for the song (and On / Off), each rig's Out in it, and your changes to the song's own rigs (from its file, which used to last only until a reload) all come back the next time you open the song here. A song you never mixed on this device opens with the Mixer's default levels. Master stays one level for the device (your speakers). Changing a level with a song open changes that song only; the default levels change only with no song open. What the app switches by itself when a song opens (the tab sound on for a file with no recording, off for a backing track) isn't kept for the song.
@@ -135,12 +143,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Nothing you tuned before is lost**: once per device, this device's part levels (feedpak.trackMix) and the songs' rig choices and Outs (feedpak.songState `amp` / `outs`) are copied into the device's own mix. From then on those synced fields aren't written any more (what's in them stays as it was, for an older Tabloop) and what another device sends there is ignored. Library → Tones' "♪ N songs" counts this device's songs.
 - Dev: tools/e2e-song-mix.mjs; e2e-mixer / e2e-mixer-reset / e2e-pedalboard / e2e-amp / e2e-halo-board / e2e-tracks / e2e-mypart-mute / e2e-mixer-pan / e2e-finger-trainer read the new keys.
 
-## 0.208.1 — 2026-12-21
+## 0.208.1 — 2026-12-22
 
 ### Fixed
 - **The rig's power switch no longer covers the Pedalboard's centre** (B-79). It's now a round button in the row under the centre, next to Tone: ＋ Add · Tone ⋯ · ⏻. On two chains it stays with Tone. A test checks it never overlaps the centre, a pedal or the other buttons.
 
-## 0.208.0 — 2026-12-21
+## 0.208.0 — 2026-12-22
 
 ### Better (the halo)
 - **You can drag the Halo anywhere on the screen now** — over the header, the transport, the sections strip, into a corner — not only over the tab. The same goes for the closed ring. It always stays fully on screen: the whole Halo with all its controls, or the whole ring with its little notes beside it. If you resize the window, it moves back inside and remembers that spot. The arrow keys can't push it off the screen either, and on a phone it keeps clear of the notch and the home bar.
@@ -152,7 +160,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 ### Fixed
 - **On a phone, the Add and Tone buttons under the Pedalboard's centre no longer cover the In and Out blobs.** With one chain they used to sit over them, so a level like "+3 dB" read "3 dB". They now sit just below In and Out. (B-78)
 
-## 0.207.0 — 2026-12-21
+## 0.207.0 — 2026-12-22
 
 ### New (is the crackle the level or the computer?)
 - **Clip meters at three points of your sound.** Each one shows the level, a red light that stays on for 2 seconds when the sound clips, and the highest peak of the last 2 seconds in dB:
@@ -164,7 +172,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **The closed halo's ring flashes red** when anything clips while the song plays. With reduced motion it shows a still red rim instead.
 - The meters only run while you can see them, so they cost nothing when hidden.
 
-## 0.206.0 — 2026-12-21
+## 0.206.0 — 2026-12-22
 
 ### Better (the Mixer in groups)
 - **Stems and tab sounds now have separate faders**, so there's no more "stem + tab". The groups now come in this order:
@@ -180,7 +188,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - The Mixer no longer scrolls a few pixels sideways because of its group headings.
 - Your saved mixes carry over. A part keeps its old level for its tab sound. Its stem gets the same level, or the louder one if two parts share it. A shared stem starts muted only if you had muted every part in it.
 
-## 0.205.0 — 2026-12-21
+## 0.205.0 — 2026-12-22
 
 ### Better (the Pedalboard)
 - **The pedals have their own icons.** Every kind of pedal now has a drawn icon in the app's style instead of an emoji: the noise gate, compressor, drive, boost, amp, cabinet, EQ, chorus, tremolo, delay and reverb. The same icons are on the Pedalboard round the song, in its ＋ Add list, on the classic Pedalboard and in its Add block menu. In, Out, the split, the Mix and the Tone button have new icons too, and so does Tone in the Halo.
@@ -190,13 +198,13 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Save as… on the board.** When the board asks whether to save your changes, you can now save them as a new rig. Type a name (it starts as the rig's name with a 2 after it) and press Enter, or press Esc to go back to the question. The rig you started from stays as it was saved, and the new one becomes the rig you're using. For one of the song's own tones, Save as… is the first choice. The Tone card has Save as… next to Save too.
 - **P opens the Pedalboard.** With a song open, press P to open the Pedalboard round the song, whether the song is playing or paused. Press P again or Esc to close it. The playhead line has moved to Shift+P.
 
-## 0.204.0 — 2026-12-21
+## 0.204.0 — 2026-12-22
 
 ### Fixed
 - **A long input name no longer pushes the Input card sideways.** With an interface whose name is long (for example "Focusrite Scarlett 2i2 USB Audio Interface (2nd Gen) — Channel 1 and 2"), the Input card from the halo, the Pedalboard's In card and More's Input widget grew wider than the card and showed a small sideways scroll bar. The device picker now fits the card and cuts the name with "…"; point at it to see the full name, and the list still shows every name in full. The name at the top of the Pedalboard's In card is cut the same way instead of running under the ✕. (B-77)
 - **The input's level meter shows again in the Input card and More's Input widget.** The Level row had no room for its bar; it now shows beside the word Level.
 
-## 0.203.0 — 2026-12-21
+## 0.203.0 — 2026-12-22
 
 ### New (the Library)
 - **The Library now shows which songs have stems.** A song whose recording comes in separate parts (guitar, bass, drums…) has a small stems mark on its cover. Point at it to see the parts, for example "Has stems: Guitar · Drums · Vocals". A song you split into stems on this device gets the mark too, with "Stems split on this device". Songs with only the full mix have no mark. The same mark shows in Recently played, in playlists, in the song picker and on the Calm Home page.
@@ -327,7 +335,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 ### Better
 - **With two chains, the Mix is always on screen while the Pedalboard is open.** That's the A ↔ B balance, Pan A and B, Level A and B, Wide and Blend, on both the Pedalboard and the halo. You no longer have to click the Mix to see them. On the Pedalboard they sit under the chains and stay in view while you scroll. With one chain nothing changes.
 
-## 0.189.0 — 2026-12-21
+## 0.189.0 — 2026-12-20
 
 ### New (More as a halo of controls)
 - **M (or the More button) now brings up a halo over the tab:** eight round controls around a small centre. They are Speed, Loop, Hear, My part, Tone, Input, Count-in and the Metronome, each always in the same place so your hand learns where they are. Each one shows its value at a glance (85 %, the loop, Song / Tab / Both, your rig, Input on or off…).
