@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.220.0 — 2026-12-25
+
+### Fixed
+- **Songs that bring their own tones sound like those tones now** (B-88). Many song packs carry their tones as game gear: an amp with knobs from 0 to 100, EQs in dB, delays in milliseconds. Tabloop read those knobs as if they went from 0 to 1, so almost every knob ended up at its maximum. Clean tones came out distorted, every tone had its bass, mids and treble boosted by 15 dB, choruses and reverbs were fully wet, and tones were up to 30 dB too loud. Other packs name their knobs after the gear ("Amp_GB100_Gain"); those weren't read at all, so a song's distorted and clean tones sounded the same. Now the knobs are read on their own scales. Clean tones stay clean and distorted tones are distorted, at about the same level. Reverbs that were left out are now played: studio reverbs, plates, chambers, and the digital reverb pedal. A cabinet now rolls off its highs like a speaker, so distorted tones aren't fizzy.
+- **What can't be played is listed in What plays differently here** (Play → Sections). An octave pedal or a bit crusher is left out, and the sound passes through. An auto-wah plays as a wah held at one place. A phaser or flanger plays as a chorus.
+- **A song's tone that points at a rig the pack doesn't have** now plays the pack's rig with that tone's name. For example, the lead part of Pearl Jam's Black started with your own rig for its first 35 seconds.
+- Dev (B-88): songRigs.ts `isRsRig` sets `PackRig.rs`. A rig counts as Rocksmith-style gear when `ext.source.format` is psarc / tone2014, a block is tagged "psarc", a block is named after the gear (`(Bass_)?(Pedal|Amp|Rack|Cab)_`), or a knob that is a plain number goes over 1. Such a rig's blocks with no realization go through `rsGear` (`rsKnobs`: the gear prefix is stripped; `rsKind`: family / name first, then the knobs for vague kinds like rack / effect / utility). Amps: Gain 0–100 → a drive (guitar 4 + 30·u^1.5 dB, bass 2 + 20·u^1.5 dB, at most 12 dB for a clean tone), plus their bass / mid / treble as a tone stack centred on its mean (±9 dB), presence, and a bass amp's graphic bands. Cabinets: `speakerBands` by mic and position. EQs: graphic (bands in dB) or studio (dB, frequencies in Hz or kHz). Comp / chorus / delay / reverb / wah / lo-fi are mapped on their own scales. `rsOrder` puts the cabinet before the racks. One rig note replaces the per-block "no realization" notes. `kindOfWord`: verb$ / chamber → reverb, buzz / shred → drive. `songRigFor(rigs, id, name)` (pedalboardView `songRigRef`; toneMap `activePoints` passes the tone's name to `packRig`). §7.9 packs (knobs from 0 to 1) are read as before. Tests: tools/test-song-rigs.mjs (B-88 section).
+
 ## 0.219.0 — 2026-12-25
 
 ### Better
