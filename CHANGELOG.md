@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.216.0 — 2026-12-21
+
+### Better
+- **See where each earlier pass went wrong** (F-317). Paused, open your score and page back with ‹ › (or click a bar of the strip): the tab now shows that pass's ghost notes (or markers) exactly as they were when you played it, so you can see which notes were late, off pitch or missed, pass by pass. The score says which pass the tab shows ("On the tab: pass 3 · 12:41"). If that part of the song isn't in view, the tab goes there, and back again afterwards. Page back to the newest pass, fold the score away or press play, and the tab shows your notes now again. Works in every look and on a phone. The notes are kept for your last 10 passes of each song, on this device only (never exported or synced); passes played before this update say "No note detail for this pass".
+- Dev (F-317): passGhosts.ts (`encodeGhosts` / `decodeGhosts` / `passDetail`: a pass's ghosts in a short string — kind and flags, tab time as base-36 ms steps, string/fret digits, timing 0.1 ms, cents 0.1 ¢, octave, Hz 0.1, a chord's reading — with the track, the limits judged by, flats and the range; labels made again by feedback.ts `hitLabel` / `missedLabel` / `EXTRA_LABEL`, which makeGhosts now uses too). songStats.ts `RecentPass.g`, `trimDetail` (DETAIL_N 10 per song, DETAIL_BUDGET 400 k characters over every song, the newest first; DETAIL_MAX 40 k a pass), run by `addRecent`; songStatsView.ts keeps a guitar pass's ghosts with it (drum passes: none). passScoreView.ts `host.show` (called once when the pass paged to changes; ▶ goes back to the newest), the `.ps-shown` line. main.ts `showPastPass`: the decoded ghosts replace the live layer in `viewState().live` (and `markers`) and `lookFeedback()` (source "live", id `past:<at>`), so every view and look draws them with its own code; the playhead moved to the pass's first note when it's out of its range, back if untouched. Sizes, 30 passes × 80 songs: ~300 KB without notes; ~700 KB at most with them (loop passes of 40 notes: notes for 510 passes; whole-song runs of 400: for 53). `__feedpak.pastPass()` / `viewLive()` / `lookFeedback()` for tests; tools/e2e-pass-ghosts.mjs.
+
 ## 0.215.2 — 2026-12-21
 
 ## 0.215.1 — 2026-12-21
