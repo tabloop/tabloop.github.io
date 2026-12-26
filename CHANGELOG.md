@@ -4,6 +4,18 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.224.0 — 2026-12-26
+
+### Halo polish: Pitch shows when it's changed, every arc has its mark
+- **Pitch says whether the pitch is the song's own**. In Hear's arc, Pitch reads **Original** in a quiet style, and **+2 st** or **−1 st** in the live colour with a small lit dot once you change it, as Speed shows 100 % or a changed speed. Its tooltip says "Pitch: original" or "Pitch: +2 semitones". A double-click still puts it back. With the arc closed, Hear's small mark gets a thin ring in the live colour while the pitch is changed.
+- **You and Look have the small mark too**. Every blob with an arc now has the same small dot on its rim, so "there's more here" reads the same everywhere; a click on it opens the arc, as a click on the blob does. Blobs without an arc (Record, Guitar) have none. You and Look lose their second, inner outline: the mark says it now.
+- Dev: calmHalo.ts (notch on every `hasArc` blob, hubs too; `pitchSay`; Hear's `hl-pitched`), haloBloom.ts (value `face` / `chg` → `.hb-chg`), haloBloom.css; e2e-halo-bloom-mix "polish" sections (1440, 390), e2e-halo-bloom hub check updated.
+
+### Fixed
+- **In Orbit on a phone, the mixer no longer covers the Live button.** Paused, the mixer now ends above all of Orbit's buttons, Live included.
+- **The Console's Mixer fits small boxes again.** Sized short or narrow, the Console's Mixer shows its level list again instead of growing to its full size: a hidden marker on the Master meter made it look cut off.
+- Dev (T-18 steady tests): clipMeter.css `.ccl-bar > b` (the peak-hold tick) never left of its bar (`max(0px, …)`: at no hold it sat at −2 px, so calmConsoleForms `clipped()` failed the Mixer's tiny / compact forms — e2e-console-resize "1440 Mixer" and e2e-console-rigs-mixer "sized short"); calmMixDock.ts `otherSize()` measures the dock's other size (big / small) once per set of rows, so home()'s `--cm-strip-w` is the same before and after the dock first shows small (it was 2 px narrower from the first ▶ or More on: e2e-calm-orbit "Orbit → Calm … (pixels)"); calmMixDock.ts home(): a look's transport measured with its controls that stand out of it (`lookRect`: Orbit's Live over More on a phone — the dock covered it paused, and e2e-calm-orbit stopped there on a timeout); orbitTransport.ts `ringText()` writes the strip's speed ("100%") when place() flips the strip too, not only in sync() (F-171 "100" for a frame). Tests: e2e-calm-orbit runs Orbit's own checks with the Mix dock off (as e2e-transport-mixer and e2e-more-halo do), the Calm pixels with it on, and a new block "F-323 the Mix dock and Orbit's controls" (1440 and 390, paused: the dock covers none of them — 1440 still fails: the big dock over Restart / Play, open), and pauses near pass 2's end with one press (setPlay's hover could land the pause in pass 3 under load); e2e-record steps the speed with pauses (⏩ F-301 quick clicks step 10 %); e2e-console-rigs-mixer — the Metronome / Count-in strips' M / S toggle (🎚 B-85) instead of On, the phone's Mixer scrolled into view; e2e-takes-feedback waits for the timing-only markers (T-15); e2e-takes-record waits for the stop; e2e-more-halo F-268 the ball's time read as written (≤ 250 ms ago, whole seconds: T-13); e2e-transport-mixer seeded once per context (T-11 / T-10); e2e-mixer-reset reads the output's level from a tap summing every sample inside a window of song time, on the player playing now (T-12: snapshots of an analyser every ~30 ms caught the metronome's clicks or missed them — the same mix read 0.9–1.6× — and NaN× was 0 / 0), and says the raw levels.
+
 ## 0.223.0 — 2026-12-26
 
 ### Fixed: the mixers agree, and a solo is always heard
