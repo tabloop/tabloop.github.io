@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.225.0 — 2026-12-26
+
+### The loop's handles on the tab move note by note
+- **Drag a loop handle on the tab and it lands on the notes.** The loop's start and end now snap to any note of the parts on screen, not just to bars. They also snap to the bar lines, which pull a little so a bar is still easy to hit, and to the beats where nothing is played. The handle stays on a note until you're clearly closer to the next one, so it doesn't flicker between two close notes. While you drag, a thin line shows where the edge will land, with a small label such as "bar 5 · beat 2.5 · 0:12.3".
+- **Hold Alt / Option to place it freely, or Shift for whole bars.** Alt / Option turns the snapping off. Shift snaps to bar lines only, as before. On a touch screen, hold the handle still for a moment before dragging to place it freely.
+- **The keys step note by note.** With a tab handle focused (Tab to it), ← → move it to the previous or next note, Shift + ← → by a bar, and Alt / Option + ← → by a beat.
+- This works in the Page and Scroll views. Highway has no handles on the tab, and the sections strip keeps its half-bar steps. A loop that starts in the middle of a bar is stored in seconds like every loop, so Save, Again, the Loop card's ends and your old saved loops all work as before. The count-in counts into the loop's own start, not its bar's.
+- Dev: new calm/loopNotes.ts (notePoints, snapAmong with HYST hysteresis and STICKY bar lines, clampAmong, dragTabEdge, nudgeTabEdge, tabTicks, tabEdgeLabel); calmLoopHandles.ts uses it for the tab's grips only (`.cm-tl-line` preview line in calm.css); host `loopNotes()` (main.ts: the shown tracks' event onsets, cached per `tracks`). Loop storage unchanged (seconds). New tools/e2e-loop-handles-notes.mjs; e2e-calm's tab-grip checks updated to note snapping.
+
 ## 0.224.0 — 2026-12-26
 
 ### Halo polish: Pitch shows when it's changed, every arc has its mark
