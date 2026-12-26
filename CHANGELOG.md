@@ -4,6 +4,12 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.221.1 — 2026-12-25
+
+### Fixed
+- **The bottom line of the tab is no longer cut off for a moment when you press Play** (B-90). In Calm, when the song started and the controls folded away, the tab was sometimes drawn a little taller than the room it had. For a moment the bottom of the lower line, and the playhead on it, ran a few pixels off the screen. The tab could also look slightly blurry or stretched while it zoomed in. The tab now always fits exactly, from the first moment.
+- Dev (B-90): the tab's loop (main.ts `frame`) and Calm's tick each run on their own animation frame callback, and their order depended on which one woke first. When the tab drew first, it read its height before calmFocus.ts set the dock's negative margin for that frame, so it drew for a height a few pixels off from the one shown. Calm's new `beforeTab()` runs the focus layout once a frame (frameGate.ts `frameStamp`) before the tab reads its size. main.ts `resize()` now sizes the canvas from `clientWidth` / `clientHeight` rather than `getBoundingClientRect()`, which included F-161's zoom-in scale. tools/e2e-calm-scroll-follow.mjs now samples the time the view drew each frame for (`pageView.cursor.t`) rather than the player's clock read later in the frame. Near a loop's end, that clock had sometimes already wrapped while the picture still showed the line before the wrap, so the loop-wrap check failed.
+
 ## 0.221.0 — 2026-12-25
 
 ### Better
