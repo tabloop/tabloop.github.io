@@ -4,6 +4,26 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.226.0 — 2026-12-26
+
+### New: drag a small mixer's M for its volume (F-332)
+- **In the small mixers, drag a channel's M up or down to change its volume, without opening the mixer.** This works in Stage's one-line strip, the Mix dock (big or small) and the transport's mini mixer. Drag up for louder. A small readout shows the level ("Song 72 %") and the button fills to match. The level meters keep moving while you drag.
+- **A click still mutes, and Shift-click still solos.** A drag only starts after a few pixels, so a click is never mistaken for one. The drag pauses for a moment at the channel's usual level. Hold Shift while dragging for finer steps.
+- **Double-click an M to put its level back to the usual one.** A stem's or My part's M is the exception: two quick clicks still take it to Solo. With an M focused, the up and down arrow keys change its volume by 5 % (1 % with Shift).
+- **It's the same level the full mixer shows**, so the full mixer, the dock's faders and the strip always agree. Dragging a muted channel changes its level but leaves it muted, and the readout says so.
+- On a phone you can drag with your finger without the page scrolling, and each M is a bigger target.
+
+### New: Stage, everything in one ribbon (F-330)
+- **Stage is a new Calm mode, and the new default.** The Halo stretches into one row of pills along the bottom: Restart, Play, Speed, Loop, Hear, My part, Live, Rec, You, Look, Guitar and All. The mixer's one-line strip sits at the right end. There's no separate transport row any more, so the tab gets the room. Today's Calm is still there, exactly as it was: pick **Calm** in the mode switcher, or **Back to Calm** in All.
+- **The first time, a quiet line says what changed**: "This is Stage: everything in one ribbon." with **Back to Calm** beside it. It shows once. Your choice is kept on this device only.
+- **Play shows where you are.** Its face shows the time, the section and a progress line (on a phone, just the time). A long press on Play turns the ribbon back into the round Halo; a long press on the round Halo's ball stretches it out again. **All › Halo shape** switches between them too.
+- **Hover a pill to see its arc.** Rest the mouse on a pill for a moment and its arc of extra controls opens above it. Moving onto the arc keeps it open, a neighbouring pill shows its own, and moving away closes it after a moment. Sweeping across the ribbon opens nothing. A click still does the pill's job, and a click on its small dot keeps the arc open. Touch screens work as before, and on a phone an arc opens as a sheet from the bottom.
+- **While you play, the ribbon gets quiet.** The names go, and pills at their usual setting shrink to their icons. Anything you changed (a slower speed, a loop, Live on) keeps showing its value. Paused, every pill shows its value.
+- **The sections are one thin strip above the ribbon**, each as long as the section. The section you're in and the loop's ends always show their names, and the ones under the pointer widen to show theirs. Click one to go there, or drag across several to loop them. Pointing at the section you're in shows which one comes next. On a phone, slide along it and lift to go there.
+- **The mixer's strip grows into the full mixer.** Its arrow opens the big mixer upward from the ribbon's end; − or Esc brings back the strip. On a phone, the mixer button at the right end opens it as a sheet.
+- **Speed is easier to drag to an exact value, in Stage and in the round Halo.** It changes 1 % for every 7.5 px of drag (it was every 5 px), and it holds at 100 % for a little longer, with a small pulse as you reach it. Pitch holds at the original the same way. Shift drags in finer steps, and a double-click still goes back to 100 %.
+- Dev: web/src/calm/stage/ (stageCore.ts pure: `tabloop.stage` / `tabloop.stageIntro` / `tabloop.stageShape`, `layPills`, `secWidths`, `detentValue`; stage.ts the band, sections strip, one-time line, All's rows; stage.css); calmHalo.ts ribbon mode (`setRibbon`, `placeRibbon`, hover intent, the stretch morph via WAAPI, phone scroller and sheet, `toggleAll`); calmMixDock.ts `setDockStage` (the one-line strip, `setStageBig`); haloBloom.ts `place({ up })`, `count()`; haloValueDrag.ts the detent; modeCore.ts / modeSwitch.ts the "stage" mode. Tests: e2e-stage (new), test-stage (new), test-look-switcher and e2e-halo-drag updated for Stage and the new drag feel; the Calm suites seed `tabloop.stage` off so they keep checking Calm.
+
 ## 0.225.0 — 2026-12-26
 
 ### The loop's handles on the tab move note by note
