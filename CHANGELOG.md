@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.227.0 — 2026-12-26
+
+### New: move the loop's start and end from Stage's sections strip (F-334)
+- **With a loop on, the thin sections strip above the ribbon shows a handle at each end of it. Drag one to move that end.** It lands note by note, the same way as the handles on the tab. Hold Shift for whole bars, or Alt / Option to place it freely. A small label shows where it is ("bar 5 · beat 2.5 · 0:12.3").
+- **For finer steps, drag up off the strip while you hold a handle.** The further up you go, the slower the end moves, up to ten times finer. The label says how much finer ("4× finer"). Come back down to the strip to move at full speed again.
+- **The tab's handles and the Loop card's Start and End move with it while you drag.** When you let go, the loop is set. Press Esc to cancel.
+- **Clicking a section still goes there, and dragging across sections still makes a new loop.** A press on a handle, or within a few pixels of one, moves that end. On a phone the handles are a full finger's size.
+- **The handles work from the keyboard too.** Tab to one, then use ← → to move it a note, Shift a bar, Alt a beat.
+
 ## 0.226.0 — 2026-12-26
 
 ### New: drag a small mixer's M for its volume (F-332)
