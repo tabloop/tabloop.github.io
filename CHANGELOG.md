@@ -4,6 +4,18 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.229.0 — 2026-12-26
+
+### Changed: your part's stem has My part's icon, not "(mine)" (F-337)
+- **The mixer marks the stem of the part you play with the small My part icon**, in place of "(mine)", which read like your own input. Its tip says it's the song's own recording of your part, and to mute it to play along.
+- Dev: calmMixDock.ts (`.mxd-mine-ic`, the row's `mine` flag in the test hook), calmMixDock.css; e2e-mix-dock checks the icon, the tip and that no "(mine)" text is left.
+### Changed: everyone gets to try Stage once (F-335)
+- **Existing devices now open in Stage once, too.** The first time you open Tabloop after this update, it switches to Stage, whatever mode you used before (Standard, Calm or a look). After that, your choice sticks. If you go back, Tabloop never switches you again.
+- **A small "New: Stage" card says what's new.** It reads "Everything in one ribbon at the bottom, so the tab gets more room. Give it a try." It has three buttons. **Show me** lights up the ribbon for a moment. **Back to …** (for example "Back to Standard" or "Back to Calm") brings back exactly the mode you had. **Got it** keeps Stage.
+- **The card goes away by itself after about 20 seconds.** If you reload without answering, it shows once more at most, then never again. Esc closes it like Got it, and picking another mode also counts as an answer.
+- **It replaces the old "This is Stage… Back to Calm" line.** New devices still start in Stage without the card, because they never had another mode.
+- Tests: every suite that seeds a mode also marks the offer as seen (`tabloop.stageOffer`), so each keeps testing what it tested. The new e2e-stage and test-stage checks cover Standard, Calm and a look, Back, Got it, reloads, auto-hide, new devices, the five themes and the phone layout.
+
 ## 0.228.0 — 2026-12-26
 
 ### Changed: new users start in Stage (F-333)
