@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.230.0 — 2026-12-26
+
+### New: switch Stage between the ribbon and the round Halo by dragging, or with one click (F-336)
+- **Drop the round Halo on the dock to make it a ribbon.** Drag the round Halo toward the bottom of the screen and a dock appears along the bottom edge. It glows when the Halo is over it. Let go there and the Halo stretches into the ribbon. If you let go anywhere else, the Halo just moves there, as before.
+- **Lift the ribbon to make it round.** The ribbon has a grip at its left end. Drag the grip up past the line and let go: the ribbon becomes the round Halo right where you let go. Let go before the line and the ribbon drops back. On a computer you can also grab the ribbon by an empty spot.
+- **A shape button.** A small button at the ribbon's right end makes it round. The round Halo has one beside its size button that makes it a ribbon again. The icon shows the shape you'll get.
+- **On a phone** the grip is a 44 px button at the ribbon's left end, showing a ring. Tap it to make the Halo round, or drag it up. The round Halo's shape button is 44 px too.
+- **Nothing else changes.** All › Halo shape is still there, and so are the long presses: on Play to make it round, and on the ball to make it a ribbon. Stage still remembers your shape on this device. With reduced motion turned on, the switch happens at once and the dock still works.
+
 ## 0.229.0 — 2026-12-26
 
 ### Changed: your part's stem has My part's icon, not "(mine)" (F-337)
