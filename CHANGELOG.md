@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.231.0 — 2026-12-26
+
+### Changed: new icons for Guitar and My part (B-93, F-337)
+- **Guitar has a pedal icon now, My part a player with a guitar**, so the two never look alike. The pedal fits what Guitar opens (your pedalboard); the player says "the part you play", and marks your part's stem in the mixer too.
+- Dev: branding/ui-icons/stompbox.svg and my-part.svg (round 2, G2 and P1, builds/icon-options-2/), the sprite regenerated; haloModel (Guitar, myPart), bloomModel (Which), moreModel (My guitar), calmMixDock (the stem's mark).
+### Fixed: in Orbit, the big mixer no longer covers Restart and Play (B-98)
+- **The mixer moves beside the Play column.** In the Orbit look, when you pause, the big mixer used to open above the column on the right and cover Restart and Play. If there isn't room above the column, it now opens to the left of the column, along the bottom of the screen, below the tab if it fits there. Restart, Play, Loop and the rest stay clear and clickable.
+- **If you moved the mixer yourself,** it stays where you put it, unless that spot covers the Play column. Then it opens beside the column too. Your chosen spot is kept for the other looks.
+- The small mixer you see while playing, Stage, and the other looks are unchanged.
+### Fixed: in Stage, your score card no longer hides behind the mixer (B-100)
+- **The score card moves up out of the way.** When you're paused in Stage with your score card open, opening the big mixer used to cover the bottom of the card. Now the card slides up so there's a small gap above the mixer. When you close the mixer, the card slides back to its usual place. With reduced motion turned on, it moves at once instead of sliding.
+- **On a short screen the card scrolls.** If there isn't enough room above the mixer for the whole card, it moves as high as it can and gets shorter, and you scroll it to see the rest. It never covers the sections strip or the ribbon.
+- **On a phone** the mixer opens across the bottom of the screen, so the card moves up over the top bar while the mixer is open, and scrolls if needed.
+- Banners and the ribbon's pop-up buttons that open over the ribbon follow the same rule.
+
 ## 0.230.0 — 2026-12-26
 
 ### New: switch Stage between the ribbon and the round Halo by dragging, or with one click (F-336)
