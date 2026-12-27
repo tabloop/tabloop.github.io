@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.228.0 — 2026-12-26
+
+### Changed: new users start in Stage (F-333)
+- **The first time you open Tabloop on a device, it opens in Stage.** Before, a new device started in Standard.
+- **New users don't see the "This is Stage… Back to Calm" line.** It's meant for people who used Calm before, so it would make little sense to someone who never saw Calm. People who already used Calm still see it once.
+- **The welcome works in Stage.** Play the demo and Open a song file come first on Home. The "New here? Take a 1-minute tour" line now shows under them, and the tour points at Home's own buttons.
+- **Nothing changes for anyone else.** A device that already has a mode keeps it. A device whose older synced settings had Calm turned off still opens in Standard. If you pick Standard, it stays Standard.
+
 ## 0.227.0 — 2026-12-26
 
 ### New: move the loop's start and end from Stage's sections strip (F-334)
