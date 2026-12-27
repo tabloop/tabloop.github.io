@@ -4,6 +4,37 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.234.0 — 2026-12-27
+
+### New: Stage's Highway uses the whole height, in two columns
+- **In Stage's Highway view on a computer, the top bar and the bottom ribbon are gone.** The Highway now runs from the top of the window to the bottom, about 200 px taller at 1440 × 900, so you see more notes coming.
+- **The controls sit in two columns, one on each side.** The left column is for playing and practising: Restart, Play, Speed, Loop, Hear, My part, Live and Rec, with the song's sections as a thin strip beside it. The right column is for setting up: Songs, the song's title and part, Page, Scroll and Highway, You, Look, Guitar and All, then the input, the score and the mixer.
+- **While you play, both columns fold to their icons**, so nothing distracts you. A control you've changed keeps a small value under its icon. Pause and the names come back. The lanes never move.
+- **Options open sideways, toward the Highway:** hover a control, click its small dot to keep them open, or use the arrow key. Esc closes them.
+- **The sections strip stands up beside the Highway.** Point at it and it widens to show the names. Click a section to go there, drag across sections to loop them, and drag the loop's ends to fine-tune it.
+- **The mixer sits at the foot of the right column.** Its arrow grows the bigger mixer inward, beside the column. The full mixer opens beside the column too, and still moves and docks.
+- **The lyrics are a card in a corner of the Highway**, at the top left to start with. Drag it by its grip: the four corners glow, and it snaps to the one you let go in. Its button moves it between the top and the bottom, and the grip's arrow keys work too. While you play, the card grows into the room the columns gave up, but never over the lanes. This device remembers the corner.
+- **Prefer the ribbon?** All › Highway: **Two columns** or **Ribbon**. This device remembers your choice. Page and Scroll, and phones, keep the ribbon as before.
+
+### The big mixer holds still (B-102)
+- **The mixer you open with the chevron no longer grows and shrinks by itself.** When there was a little less room than its rows needed, its top kept jumping up and down. Now it keeps its size and its rows scroll, and the Song, Both and Tab buttons at its top are never squashed, even in a short window.
+### Keys for your stem and your input
+- **Alt+↑ / Alt+↓ (Option on a Mac) make your part's stem louder or quieter**, 5 % a press: the song's own recording of the part you play, the stem marked with My part's icon in the mixer. A song not split into stems says so ("No stem for your part: split the song into stems first") and nothing changes; the Song's level is never touched.
+- **Shift+↑ / Shift+↓ make My input louder or quieter**, 5 % a press, also while the input is off (the note says "Input is off").
+- **A small note shows the level** while you press ("Guitar 85 %", "My input 70 %") and goes after about a second.
+- **The same level as every mixer:** the keys move the mixer's own sliders, so the full Mixer, the Mix dock and the small mixers all show it, and the song keeps it. They work in Stage, Calm and its looks, and Standard; not while typing in a text field or with a slider in focus.
+
+### The mixer stays out of the top bar (B-101)
+- **Paused, the big mixer no longer covers your score or the top bar's buttons.** In Poster it sat over the score and the input button (and Restart and Play); now it opens just under the top bar, left of Poster's buttons, and scrolls if its rows don't fit.
+- **In every look and window size**, the mixer stays under the top bar, under the lyrics when they are at the top, and in Orbit under its score too.
+- **If you dragged the mixer up over the top bar**, it shows just under it. The spot you chose stays saved as it was.
+- **On a phone in Orbit**, the mixer steps aside while the score's details are open, the same as for other cards.
+### Options that can't be used are greyed out, and say why (F-343)
+- **An option that can't do anything for this song is now much lighter**, with a dashed rim: for example Drums with no drum part, Sing with no vocals, Lyrics with no lyrics, Sections with none, Saved loops with none and no loop, Which part with only one part, Passes with none yet, the speed buttons while the speed trainer runs, and most options on a YouTube song.
+- **Point at it, focus it or tap it** and a small note just above it says why in plain words ("No drum part in this song", "This song has no lyrics", "No saved loops yet: set a loop first, then save it"). A click on it does nothing else.
+- **Where there's an obvious next step, a click takes it**: Stems with only the full mix opens the Split into stems dialog, and Sing with the Vocals part hidden shows it, then Sing's options.
+- The same in the round Halo, Stage's row of options and the phone's sheet, in every theme.
+
 ## 0.233.0 — 2026-12-27
 
 ### New: the lyrics at the top or the bottom of the tab
@@ -18,7 +49,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **One mixer at a time.** Opening the full mixer now puts the smaller mixers away: the Mix panel, the transport's quick mixer and the Halo's small mixer. Close the full mixer and they come back just as they were: big, small or folded. In Stage, only the Mix button stays at the end of the ribbon; press it to close the full mixer and open the bigger Mix.
 - **Move the full mixer anywhere.** Drag it by its top bar, with a mouse or a finger, or use the arrow keys on its grip (Shift moves it further). It always stays inside the window, below the top bar, and never covers Stage's Play and Restart.
 - **Dock** shows while it's moved and puts it back in its usual place. Home on the grip, or a double-click on its top bar, does the same. This device remembers where you put it, separately for Stage and for the other modes. On a phone it stays a sheet, as before.
-
 ## 0.232.0 — 2026-12-27
 
 ### Your takes under Rec (F-339)
