@@ -4,6 +4,34 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.236.0 — 2026-12-27
+
+### Stage's top bar fits a laptop screen again
+- **Below 1400 px wide, Stage's view buttons show just their icons** (their names are in the tooltips), so your score stays on screen next to them.
+
+### New: Drum Lanes, a fourth view in Stage (F-347)
+- **Play a song's drums on lanes.** In Stage, next to Page, Scroll and Highway, there is now Drum Lanes. The notes come down the lanes to a line, and you hit them with the keys shown under the pads, or with a MIDI drum kit connected in Tune & Input.
+- **It works with any song that has drums:** a song file's own drum chart, or drums you added from a MIDI file or a Rock Band or Clone Hero chart. A song without drums shows the option greyed out, and pointing at it says why.
+- **6 pads or Full kit.** 6 pads has a lane each for the hi-hat, snare, high tom, mid tom, floor tom and cymbals (crash and ride): S D F J K L, with the kick as a bar across them (Space). Every lane is always there, so the layout never shifts; a song with only two toms plays them on the high and floor tom lanes. Full kit gives each piece its own lane: crash, hi-hat, snare, high, mid and floor tom, ride, and percussion when the song has some (A S D F J K L ;, Space for the kick). You can also tilt the lanes or lay them flat. This device remembers both choices.
+- **Stage's Highway view shows drums on the same six pads now**, with the kick as a bar across. Elsewhere the Highway keeps its four lanes. You can choose for yourself in Settings, Drum colours, Drums highway: Automatic, Compact (4 lanes), Six pads or Full kit.
+- **Every hit is Clean, Close, or the note is Missed.** Hits in a row fill the Groove ring and raise the points, up to 4 times. The score and this pass's counts sit at the sides.
+- **It uses the whole height on a computer**, between the two columns of controls, as Stage's Highway does (unless you chose the ribbon for the Highway).
+- **It follows the song:** play, pause, seek, loop and speed all work as usual. Pause to see your accuracy, your best streak and the hardest bit (the section with the most misses). Loop the hard bit loops that section. Back to Stage takes you back to the view you had.
+- Nothing is sent anywhere: the scores stay on this device, for this session.
+
+### Show or hide a part's tab from the mixer (F-348)
+- **Each stem row in the mixer now has an eye.** Click it to show or hide that part's tab, right where you set its level. A filled eye means the tab is shown, a crossed-out eye means it's hidden. Hover over the eye, or move to it with the keyboard, to see what a click will do.
+- **One stem, several parts.** When a stem holds more than one part, say Lead 1, Lead 2 and Rhythm on the guitar stem, its eye shows how many. Click it to open a short list with a box for each part. The part you play is marked "you play this". Show all shows every part on the list and Only mine keeps just yours. Esc or a click outside closes the list. A half-filled eye means some of those parts are shown.
+- **Songs without stems.** When the song is one mixed track, a Parts row carries the eye and lists every part. Parts that match no stem are listed on an "Other parts" row.
+- **It's the same as the parts picker.** The eyes, the parts picker and the tab always agree, and each song remembers the parts it shows, as before. The last part shown can't be hidden: its eye is greyed and its hint says so.
+- **Where it is:** in the Mix dock, big and small (in the small strip the eye appears when you hover or move to the row, so the strip stays narrow), in Stage's mixer, and in the full Mixer. Song, My input and your takes have no eye.
+
+### Paused, no mixer covers your score (B-105)
+- **The full Mixer no longer opens over your score.** If you moved it to where your score card shows, it now shows beside the card. The spot you chose stays saved, and the Mixer goes back there when the card closes.
+- **On a phone**, the full Mixer opens under the score card instead of over it.
+- **The small Mix panel in every look** now stays under your open score card. On a phone it gets shorter and scrolls.
+- **In Stage**, the score card no longer slides up over the score button when the Mix panel grows. It gets shorter where it is and scrolls. It only slides up when there's really no room.
+
 ## 0.235.0 — 2026-12-27
 
 ### The page follows the music with several parts shown (B-106)
