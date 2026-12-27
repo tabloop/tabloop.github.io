@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.235.0 — 2026-12-27
+
+### The page follows the music with several parts shown (B-106)
+- **With two or three parts shown at once, the Page view keeps up with the playhead again.** In Stage and Calm, while playing, the page tried to keep two lines on screen; with parts stacked, two lines no longer fit, so the line being played sat below the screen. Now, when two lines don't fit, it shows the line being played at the top and moves on a line at a time.
+- **With one part, nothing changes**: the next line still comes in early and the one you just played stays above it.
+
+### Fixed: Text size makes the drum notes bigger too
+- **The Text size now grows the drum notes as well as the numbers.** The drum chart's crosses and dots get bigger and their lines move further apart. The drum notation grows too, and so do the notes on the drums highway. This works in Scroll, Page and Highway.
+- **Busy drum parts stay readable.** The notes grow only as far as there is room. Fast fills never run into each other, so some notes stop growing before the biggest size. At 100 % everything looks as it did before.
+
 ## 0.234.0 — 2026-12-27
 
 ### New: Stage's Highway uses the whole height, in two columns
@@ -23,7 +33,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Shift+↑ / Shift+↓ make My input louder or quieter**, 5 % a press, also while the input is off (the note says "Input is off").
 - **A small note shows the level** while you press ("Guitar 85 %", "My input 70 %") and goes after about a second.
 - **The same level as every mixer:** the keys move the mixer's own sliders, so the full Mixer, the Mix dock and the small mixers all show it, and the song keeps it. They work in Stage, Calm and its looks, and Standard; not while typing in a text field or with a slider in focus.
-
 ### The mixer stays out of the top bar (B-101)
 - **Paused, the big mixer no longer covers your score or the top bar's buttons.** In Poster it sat over the score and the input button (and Restart and Play); now it opens just under the top bar, left of Poster's buttons, and scrolls if its rows don't fit.
 - **In every look and window size**, the mixer stays under the top bar, under the lyrics when they are at the top, and in Orbit under its score too.
@@ -34,7 +43,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Point at it, focus it or tap it** and a small note just above it says why in plain words ("No drum part in this song", "This song has no lyrics", "No saved loops yet: set a loop first, then save it"). A click on it does nothing else.
 - **Where there's an obvious next step, a click takes it**: Stems with only the full mix opens the Split into stems dialog, and Sing with the Vocals part hidden shows it, then Sing's options.
 - The same in the round Halo, Stage's row of options and the phone's sheet, in every theme.
-
 ## 0.233.0 — 2026-12-27
 
 ### New: the lyrics at the top or the bottom of the tab
