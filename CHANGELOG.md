@@ -4,6 +4,20 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.232.0 — 2026-12-27
+
+### Your takes under Rec (F-339)
+- **Rec now has its own options**, with the small dot like the other controls: **Takes** (all your takes, to play back, rename or delete) and **Last take** (one click plays your newest take). With no takes yet, Last take is greyed out and says so.
+- **A click on Rec still arms, records and stops**, exactly as before. Hover, the small dot or the keyboard opens its options: a row over the pill in Stage's ribbon, an arc in the round Halo, the sheet on a phone.
+- **While you record**, a hover on Rec opens nothing, Last take waits until you stop, and opening Takes doesn't stop the take.
+- **You now holds Passes and Stats**; Takes moved to Rec. The help and the tour say so.
+
+### Try it: the ribbon's options in a row (F-338)
+- **In Stage's ribbon, a pill's options now open in a straight row just above it**, instead of an arc. The row sits over the sections strip, centred on its pill, in the pill's colour, with a short stem from the pill up to it so you can see which pill it belongs to.
+- **Near the edges of the screen the row slides sideways** so it stays on screen, and its stem stays on its pill. When the big mixer is open, the row slides left of the mixer if it can still reach its pill.
+- **Everything else works as before:** hover opens it after a moment, a click on the small dot keeps it open, the arrow keys move along it, and Esc or a click away closes it. The options unfold sideways from the pill. With less motion they appear at once.
+- **Prefer the arc?** All › Halo shape › Options: In a row or In an arc. This only changes the ribbon on a computer. The round Halo, Calm and the phone's sheet stay the same.
+
 ## 0.231.0 — 2026-12-26
 
 ### Changed: new icons for Guitar and My part (B-93, F-337)
@@ -18,7 +32,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **On a short screen the card scrolls.** If there isn't enough room above the mixer for the whole card, it moves as high as it can and gets shorter, and you scroll it to see the rest. It never covers the sections strip or the ribbon.
 - **On a phone** the mixer opens across the bottom of the screen, so the card moves up over the top bar while the mixer is open, and scrolls if needed.
 - Banners and the ribbon's pop-up buttons that open over the ribbon follow the same rule.
-
 ## 0.230.0 — 2026-12-26
 
 ### New: switch Stage between the ribbon and the round Halo by dragging, or with one click (F-336)
