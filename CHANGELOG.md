@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.233.0 — 2026-12-27
+
+### New: the lyrics at the top or the bottom of the tab
+- **The lyrics now start at the top of the tab**, and you can move them to the bottom. The tab takes the rest of the room, so it never loses a line and the playhead stays in view as it follows.
+- **Drag the lyrics by the small grip at their left end.** A dock shows at the other edge of the tab and glows when the lyrics are over it. Let go there to move them. Let go anywhere else, or press Esc, and they go back. The grip's up and down arrow keys work too.
+- **Or one click:** the small button at the right end of the lyrics moves them to the other edge. Its icon shows where they'll go.
+- **Or in the options:** Lyrics bar: Top or Bottom, in the Look's Lyrics card and in More, and in Standard's Settings under Lyrics.
+- **It works everywhere:** Stage, Calm and its looks, and Standard, in the Page, Scroll and Highway views. In Stage, the bottom is just above the sections strip and the ribbon, never over them.
+- **On a phone** the button is a 44 px target and is the one handle: tap it to flip the lyrics, or drag it.
+- With reduced motion turned on, the lyrics don't follow your finger while you drag, but the dock still works. This device remembers your choice.
+### The full mixer: one at a time, and moveable (F-340, F-341)
+- **One mixer at a time.** Opening the full mixer now puts the smaller mixers away: the Mix panel, the transport's quick mixer and the Halo's small mixer. Close the full mixer and they come back just as they were: big, small or folded. In Stage, only the Mix button stays at the end of the ribbon; press it to close the full mixer and open the bigger Mix.
+- **Move the full mixer anywhere.** Drag it by its top bar, with a mouse or a finger, or use the arrow keys on its grip (Shift moves it further). It always stays inside the window, below the top bar, and never covers Stage's Play and Restart.
+- **Dock** shows while it's moved and puts it back in its usual place. Home on the grip, or a double-click on its top bar, does the same. This device remembers where you put it, separately for Stage and for the other modes. On a phone it stays a sheet, as before.
+
 ## 0.232.0 — 2026-12-27
 
 ### Your takes under Rec (F-339)
