@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.244.0 — 2026-12-28
+
+### A Create pill in Stage's ribbon (F-358)
+- **Create, two clicks from the song.** Stage's ribbon has a new **Create** pill just before All. Click it and the Create tools open right over it; click one and it starts. On a phone the pill is at the end of the ribbon and the tools open as a sheet at the bottom.
+- **Here, on Stage: the quick ones.** **Edit this bar** pauses the song and turns on the tab editor where you are. **Add drums** asks for a drum file (MIDI, Guitar Pro, Clone Hero or Rock Band). **Split into stems** opens the split window. **Drum sync** opens the drums card with its Drum sync. **Record a take** arms Rec, so Play records.
+- **In Studio: the bigger jobs.** **Add instruments**, **Transcribe**, **Vocal melody** and **New song** open the same Create windows and bars as the full view, for now. **Every Create tool** under them opens the full view's Create panel (tab sync, tab from a picture, save pack and the rest).
+- **Greyed when it can't help.** A tool that can't be used on this song is lighter, and pointing at it (or tapping it) says why, for example "Already in stems" or "No drums to line up: Add drums first".
+- **Closing it.** Esc, a click away, the pill again or another pill's options close it. All's Edit & create is still there too.
+- **Room for it.** To fit the new pill, a 1440 px wide window shows the Guitar pill as just its icon while paused, and a 1280 px one a few more (Rec among them). Point at one to see its name; a wider window shows their words.
+
 ## 0.243.0 — 2026-12-28
 
 ### The metronome's M turns red when it's off (B-124)
