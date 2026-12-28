@@ -4,6 +4,48 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.240.0 — 2026-12-28
+
+### Drum Lanes: a hit lights its target, not the whole lane (F-356)
+- **A note you hit no longer lights up the whole lane.** The ring round the target and the target itself still light up, so you see each hit without the lanes flashing.
+- **The kick's light is smaller too.** A kick you hit makes the hit line glow briefly in orange, instead of a thick bar under it.
+- Missed notes look the same as before: they turn grey and fade as they pass the line.
+### The tab's tone tags no longer show over Drum Lanes (B-117)
+- **The little tone tags from the tab (such as "Dist · no rig") stay off Drum Lanes the whole time.** Before, a song with tone changes could leave them floating over the lanes, from any view, playing or paused, and they only went away after switching views a couple of times. A note's hint card and the bar of a take just recorded stay off it too.
+- **Back to Stage brings them back** on the tab, where they were.
+
+### The tab moves on earlier (F-354)
+- **While you play, the next line now comes into view from the start of the line's second-last bar**, so you see it well before you reach it. A two-bar line brings the next one in at its last bar, and a one-bar line works as before.
+
+### Drum Lanes: the kick is B, Space still pauses (B-118)
+- **The kick drum is now B in every Drum Lanes layout.** Space stays Play and Pause, as everywhere else in Tabloop. The keys on screen, the hints and the help say B.
+### Drums from a file line up with the recording itself (B-115)
+- **New: Fit to the recording, in Drum sync.** Tabloop listens to the song's drums track and lines every beat of your drum file up with the drums you hear: the kick, the snare and the cymbals, beat by beat, through the whole song. The drums keep the feel written in the file; only their timing follows the drummer.
+- **It says how close they are.** Drum sync shows the share of kick and snare hits within 30 ms of the recording, before and after. If a stretch of the song wasn't clear (a break, a quiet part), it's listed by section with a Play it button so you can check it by ear.
+- **It catches drums a whole beat off.** The song's beat grid can put the bar lines one beat away from where the drummer plays them. Fit to the song then lands every kick on a snare. Fit to the recording finds this and moves the drums by that beat. NOFX's Vincent went from 69% to 97% of its kick and snare hits within 30 ms.
+- **A song with only its full mix:** Fit to the recording first asks whether to split it into stems (on this device, with how long it takes and the one-time download if you haven't split a song before). Say No and the drums go on the song's beat grid instead, with a note on how exact that is. Splitting stays free.
+- **Undo puts the drums back as they were.** The fit is kept for the song on this device, comes back when you open the song again, and goes into the song file with Save into the song. The offset and the nudge buttons still work on top.
+- The work runs in the background with a progress line and a Cancel button, and nothing runs once it's done. The drums track's analysis is kept on this device, so a second fit is quick.
+
+### Hide the lyrics from anywhere, and they no longer cover the drum lanes (B-111)
+- **The lyrics bar has its own hide button** (the crossed-out eye) next to its other buttons, in every look and view, and on the lyrics card of Stage's two-column Highway too.
+- **Bringing them back is one or two clicks from wherever you are.** Use the Lyrics tick in Standard's view options, Look then Lyrics on Stage's ribbon (now a single click, like Notation), the new Lyrics button in Drum Lanes' top row (on a phone it's in Drum Lanes' options), or Lyrics on / Lyrics off in the ⌘K search. When the lyrics are hidden, each of these shows Lyrics as off.
+- **Hidden lyrics stay hidden for that song**, after a reload too, the same as the Lyrics tick always worked. Settings, Show lyrics for new songs still decides how songs you haven't opened yet start.
+- **In Drum Lanes the lyrics are now a slim single line above the lanes.** Before, they sat in a corner on top of the Score card and Back to Stage. Now they never cover the cards, the targets or the hit line, and the lanes use the rest of the room.
+- On the two-column Highway, the lyrics card keeps its buttons on one row when it's narrow, and the language list gets shorter instead.
+### Drums you add stay with the song (B-113)
+- **Drums you add from a file now come back.** Add drums to a song with ＋ Drums (a MIDI, Guitar Pro, Clone Hero or Rock Band file), and they're still there after a reload or after opening another song. Their timing, their kit mapping and Fit to the song come back with them. This works in Standard and in Stage, Add drums on Stage's Home too. The file is kept on this device only.
+- **Save into the song.** Next to the drums (beside their tab, in Drum sync, and in a small card in Stage) a Save into the song button saves a new song file with the drums inside. Open that file from then on: the drums come with it, on any device. The song you had stays as it was. Opening the new file shows its drums once, never twice.
+- **Remove drums**, next to Replace drums, takes them off the song for good.
+- **When the file isn't on this device** (storage cleared, or another computer), the song says so and asks for the file again: ＋ Drums shows a warning, Stage shows a card, and Home's tile says Add the drums again. Forget the drums stops the song asking.
+- **Add instruments on Stage's Home** now also works for a song that isn't open yet and already has instruments from a file. Before, the file you picked was lost.
+
+### Drum Lanes: going back starts a fresh score (B-112)
+- **Going back in the song now always starts a new pass in Drum Lanes.** The score, the streak, the groove and the Clean, Close and Missed counts all go back to zero. This works however you go back: the seek bar, a section, Restart, the arrow keys, the loop going round, the loop's handles, or the pause card's Restart, Practice and Loop the hard bit. It works while playing or paused, even for a jump of less than a second.
+- **The notes from the new point on can be hit again.** Before, some stayed Missed after you went back.
+- **Skipping ahead no longer counts the notes you skipped as Missed.** Changing the speed doesn't reset anything.
+- **The pause card shows the pass you just played** until the new one has a hit or a miss. Its Hardest bit is now that pass's hardest section, not one from earlier in the session.
+
 ## 0.239.0 — 2026-12-27
 
 ### Create on Stage's Home (F-352)
