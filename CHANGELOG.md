@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.242.0 — 2026-12-28
+
+### Drum Lanes: bigger notes on bigger screens (B-122)
+- **The gems, domes and targets grow on taller windows**, up to about half as big again on a large monitor, so they read well from your drum seat. Small windows and phones look as before.
+
+### Drum Lanes: notes as gems (F-357)
+- **Drums are cut gems now, cymbals are domes.** A drum note looks like a small cut gem: a light top, a darker bottom. A cymbal note looks like a raised dome with a bell on top. You can tell them apart at a glance, even in the lane that carries both a cymbal and a drum. The kick is still a bar across all the lanes, now with a light edge along its top. The colours, the lanes, the angle and the targets are the same as before, in Tilted and Flat.
+- **Accents and ghost notes show.** An accented note is brighter and has four small sparkle marks round it. A ghost note is smaller and hollow (only its outline). They show when the drum part has them: Guitar Pro accents and ghost notes, Clone Hero chart accents and ghosts, Rock Band charts with dynamics, ghost notes in a song's own drum part, and loud or very soft hits in a MIDI file. A part where every hit is equally loud shows plain notes. Kick notes are always plain.
+- **A hit sends six sparks out of its target**, green for Clean and yellow for Close, around the ring you already saw. A missed note still turns grey and fades.
+### Drum sync on Stage's drums card (B-121)
+- **Line up added drums without leaving Stage.** After you add drums from a file, the drums card (over the band's left) now has **Drum sync**: **Fit to the recording** first, **Fit to the song** beside it when the file drifts from the band, and **Undo** once they're fitted. While it works you see how far it is, with **Cancel**; when it's done, the score (how many of the kick and snare hits land within 30 ms of the recording) and any places it wasn't sure about, each with **Play it**. A song with only its full mix asks to split it first, as in the full view.
+- **More** in the card has the rest: the −100 / −10 / +10 / +100 ms nudges and the offset box, **Align first hit to cursor**, **Reset** and **Kit mapping**. Whether More is open is kept on this device.
+- **One tap back.** Not now folds the card into its pill, which stays while the drums are there (**Save the drums**, or **Drum sync** once they're saved): tap it for the card again.
+- The card and the full view's Drum sync always show the same thing: a fit or a nudge in one is in the other. The card stays on screen, scrolls inside when it's taller than the room, and moves clear of the big mixer; the This pass card keeps clear of it.
+
 ## 0.241.0 — 2026-12-28
 
 ### The This pass card stays clear of the mixer, and you can move it (B-116)
