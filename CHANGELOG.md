@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.238.0 — 2026-12-27
+
+### Drum Lanes: 4 lanes and Pro (F-349)
+- **Drum Lanes now starts on 4 lanes**, in the lane order drum rhythm games use. From left to right: snare, hi-hat and high tom, ride and mid tom, crash and floor tom, with the kick as a bar across them. Play them on D F J K, and Space for the kick. Cymbals come down as rings and drums as pads, so you can tell them apart even when they share a lane. Other percussion, like a cowbell, plays on the hi-hat lane.
+- **Pro is the same 4 lanes, but a cymbal and a drum are different notes.** Hit the drums on D F J K and the cymbals on the row above: R for the hi-hat, U for the ride, I for the crash. A drum hit on a cymbal note doesn't count, and the note is missed. In plain 4 lanes, any hit in the lane counts. With a MIDI drum kit, its cymbal pads play cymbals and its tom pads play toms.
+- **Pro · split puts each drum and cymbal on a pad of its own**: seven in a row, snare, high tom, hi-hat, mid tom, ride, floor tom and crash, on S D F G H J K, with Space for the kick. It's graded like Pro.
+- **Rock Band and Clone Hero charts play right in Pro**: their marked toms come down as drums, the rest of those lanes as cymbals.
+- **Each lane's target shows the pieces it plays**, with the same drum icons as the drum tab and the Highway. A shared lane shows both, like the hi-hat and the high tom, and the kick bar shows the kick.
+- **6 pads and Full kit are still there**, on the same switch as 4 lanes, Pro and Pro · split. If you already picked 6 pads or Full kit, Drum Lanes keeps your choice.
+- **Colours drum game players know.** The lanes now use red for the snare, then yellow, blue and green, with an orange kick. In Pro · split a cymbal is a lighter shade of its drum's colour. If you'd rather keep your own drum colours, pick My drum colours in the options.
+- **More options**, behind the new options button: the angle (tilted or flat), the colours, the note speed (0.5× to 2×, how far ahead the notes show), and Lefty, which mirrors the lanes so the snare is on the right. This device remembers them all.
+- **Play with a drum game controller.** Connect a USB or Bluetooth drum controller, choose Set up a drum controller in the options, and hit each pad when asked. You can skip pads your controller doesn't have. The controller is only read while the song plays.
+- **Paused, two new buttons:** Restart plays from the start (or the loop's start) as a new pass, and Practice loops the hardest bit at 75% speed. You can change that speed as usual. Use the Up and Down arrows to move between the buttons and Enter to press one.
+- **Stage's Highway shows drums on the same 4 lanes again**, now in exactly that order. The high tom moved from the ride's lane to the hi-hat's, on every Highway. Six pads and Full kit are still in Settings, Drum colours, Drums highway.
+
 ## 0.237.0 — 2026-12-27
 
 ### Add drums from a full-band MIDI or Guitar Pro file (F-350)
