@@ -4,12 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.241.0 — 2026-12-28
+
+### The This pass card stays clear of the mixer, and you can move it (B-116)
+- **The This pass card no longer covers the score button.** In Stage, if the big mixer got taller after it opened (for example when a song's stems came in), there wasn't room for the card under the score button any more, so it slid up over the button. Now the card moves to the left of the mixer and stays under the button. In Orbit, and in Stage's two-column Highway, the card sometimes stayed where it had been while the top bar was still sliding back after you paused, which also put it over the button. Now it moves into place once the bar has settled.
+- **Move the card anywhere.** Drag it by its top (the grip next to This pass), or click the grip and use the arrow keys (hold Shift to move it further). It stays fully on screen, below the top bar and above Stage's ribbon. It opens in the same place next time, on this device. Stage and Calm each remember their own place.
+- **Put it back** with the back arrow in its top, a double-click on its title, or Home on its grip.
+- **A mixer that opens over the card you moved makes it step aside.** The card moves next to the mixer, and the place you chose is kept: it goes back there when the mixer closes. A window too small for the place you chose shows the card inside it.
+
 ## 0.240.0 — 2026-12-28
 
 ### Drum Lanes: a hit lights its target, not the whole lane (F-356)
 - **A note you hit no longer lights up the whole lane.** The ring round the target and the target itself still light up, so you see each hit without the lanes flashing.
 - **The kick's light is smaller too.** A kick you hit makes the hit line glow briefly in orange, instead of a thick bar under it.
 - Missed notes look the same as before: they turn grey and fade as they pass the line.
+
 ### The tab's tone tags no longer show over Drum Lanes (B-117)
 - **The little tone tags from the tab (such as "Dist · no rig") stay off Drum Lanes the whole time.** Before, a song with tone changes could leave them floating over the lanes, from any view, playing or paused, and they only went away after switching views a couple of times. A note's hint card and the bar of a take just recorded stay off it too.
 - **Back to Stage brings them back** on the tab, where they were.
@@ -19,6 +28,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ### Drum Lanes: the kick is B, Space still pauses (B-118)
 - **The kick drum is now B in every Drum Lanes layout.** Space stays Play and Pause, as everywhere else in Tabloop. The keys on screen, the hints and the help say B.
+
 ### Drums from a file line up with the recording itself (B-115)
 - **New: Fit to the recording, in Drum sync.** Tabloop listens to the song's drums track and lines every beat of your drum file up with the drums you hear: the kick, the snare and the cymbals, beat by beat, through the whole song. The drums keep the feel written in the file; only their timing follows the drummer.
 - **It says how close they are.** Drum sync shows the share of kick and snare hits within 30 ms of the recording, before and after. If a stretch of the song wasn't clear (a break, a quiet part), it's listed by section with a Play it button so you can check it by ear.
@@ -33,6 +43,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Hidden lyrics stay hidden for that song**, after a reload too, the same as the Lyrics tick always worked. Settings, Show lyrics for new songs still decides how songs you haven't opened yet start.
 - **In Drum Lanes the lyrics are now a slim single line above the lanes.** Before, they sat in a corner on top of the Score card and Back to Stage. Now they never cover the cards, the targets or the hit line, and the lanes use the rest of the room.
 - On the two-column Highway, the lyrics card keeps its buttons on one row when it's narrow, and the language list gets shorter instead.
+
 ### Drums you add stay with the song (B-113)
 - **Drums you add from a file now come back.** Add drums to a song with ＋ Drums (a MIDI, Guitar Pro, Clone Hero or Rock Band file), and they're still there after a reload or after opening another song. Their timing, their kit mapping and Fit to the song come back with them. This works in Standard and in Stage, Add drums on Stage's Home too. The file is kept on this device only.
 - **Save into the song.** Next to the drums (beside their tab, in Drum sync, and in a small card in Stage) a Save into the song button saves a new song file with the drums inside. Open that file from then on: the drums come with it, on any device. The song you had stays as it was. Opening the new file shows its drums once, never twice.
