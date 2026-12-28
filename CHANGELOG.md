@@ -4,6 +4,31 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.239.0 — 2026-12-27
+
+### Create on Stage's Home (F-352)
+- **Stage's Home now has a Create row**, right after Play, with the same tools as the Create panel in Standard. Edit the tab, Add drums and Add instruments work on the song you're on. Add drums takes a MIDI, Guitar Pro, Clone Hero or Rock Band file.
+- **Create a song… and New empty song are there too**, and Every Create tool opens the full Create panel: transcribe, tab from a picture, the vocal melody, sync and save pack.
+- **If the song isn't open yet, Home opens it for you first.** For Add drums and Add instruments you pick the file, then the song opens with the drums or instruments already in it.
+- **A song with only its full mix also gets Split into stems.** Once a song has drums or instruments, the buttons change to Replace the drums and Edit instruments.
+- Create a song and New empty song moved from the small links at the bottom of Home up into this row.
+### Drums from a file now stay with the band: Fit to the song (B-110)
+- **When you add drums from a MIDI or Guitar Pro file, Tabloop now checks them against the song, bar by bar.** It compares the file's guitar and bass with the song's tab to work out which bar is which, even when one has a section or a repeat the other doesn't. A file with no guitar or bass is matched by counting bars. Drum sync always tells you how sure it is, for example "Matched 132 of 150 bars".
+- **If the drums would drift away from the band, Drum sync says so and why, and offers Fit to the song.** For example: "These drums drift up to 3.0 s from the band: the recording speeds up and slows down, the file keeps one tempo." One click puts every bar of the drums on the song's beat, so they follow the recording as it speeds up and slows down. Undo puts them back. The fit is kept with the song, so it's still there when you add the same file again, and Save pack saves the fitted drums. You can still nudge them on top.
+- **A short pickup bar at the start of the file no longer makes every hit late.** The file's first full bar now goes on the song's first bar, and the pickup plays just before it. When nothing drifts, this happens without asking.
+- **When the drums can't be fitted, Drum sync says why in plain words** (the song has no beat grid, or the file's parts don't match the song's tab well enough), and you line them up by hand as before.
+- **Align first hit to cursor now lines up the first downbeat**, not a pickup note before it.
+- **The tempo check now looks at the whole song**, not just its first few beats, so a recording that drifts later is no longer reported as the same tempo.
+
+### Cards from the Halo's options stay on screen, and move in Stage too (B-109)
+- **A card you open from an option (View & look, Takes, Speed, Loop, Hear, the Pedalboard's pedals, All and the rest) always fits on the screen.** If it's taller than the room, it gets shorter and scrolls inside, and its title bar with the grip stays in reach.
+- **A card that grows while it's open is placed again straight away.** Before, while the song played, it could run off the bottom of the screen for a moment.
+- **In Stage you can now drag a card by its grip.** It showed the grip before but wouldn't move. It never goes under the top bar or over the ribbon, and it opens where you left it next time. Stage remembers its own spots, apart from Calm's. Double-click its title, or click its reset button, to put it back next to its option.
+- **A spot you saved that's off screen now** (a smaller window, another screen) shows the card inside the window instead. Your spot is kept for when the window is big again.
+
+### Back to Stage from Drum Lanes in one click (F-351)
+- **A Back to Stage button now sits at the start of Drum Lanes' top row**, next to 4 lanes, Pro and the rest, and it's there while you play. It returns you to the view you had (Scroll, Page or Highway). On a phone it shows just the arrow.
+
 ## 0.238.0 — 2026-12-27
 
 ### Drum Lanes: 4 lanes and Pro (F-349)
@@ -28,7 +53,6 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Timing follows the file's tempo changes.** When the file's tempo matches the song, the drums are placed on the song's first bar for you. When it doesn't, the message tells you to line them up with Drum sync.
 - The drums appear in the drum tab, the Highway and Drum Lanes like any drum part, and Save pack keeps them in the song.
 - A file with no drums tells you so in plain words: "This file has no drum track".
-
 ## 0.236.0 — 2026-12-27
 
 ### Stage's top bar fits a laptop screen again
