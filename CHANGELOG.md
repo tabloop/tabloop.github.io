@@ -4,6 +4,16 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.237.0 — 2026-12-27
+
+### Add drums from a full-band MIDI or Guitar Pro file (F-350)
+- **＋ Drums now takes Guitar Pro files** (.gp, .gpx, .gp5, .gp4, .gp3) as well as MIDI files, including full-band files where the drums are one track among several. Tabloop finds the drum track for you.
+- **If a file has more than one drum track** (say, Drums and Percussion), a short list shows each one's name and number of notes, and you pick one, or all of them together. Tabloop remembers your choice for that song.
+- **Drums come in on the right pieces:** kick, snare, side stick, hi-hat (closed, pedal, open), crash, ride, ride bell, toms, china and splash. Soft ghost notes and accents keep their marks. MIDI files that some programs export with Guitar Pro's own drum numbers now come out right too, where before every hit became "other percussion".
+- **Timing follows the file's tempo changes.** When the file's tempo matches the song, the drums are placed on the song's first bar for you. When it doesn't, the message tells you to line them up with Drum sync.
+- The drums appear in the drum tab, the Highway and Drum Lanes like any drum part, and Save pack keeps them in the song.
+- A file with no drums tells you so in plain words: "This file has no drum track".
+
 ## 0.236.0 — 2026-12-27
 
 ### Stage's top bar fits a laptop screen again
