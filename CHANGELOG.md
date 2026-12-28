@@ -4,6 +4,31 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.243.0 — 2026-12-28
+
+### The metronome's M turns red when it's off (B-124)
+- **The Metronome row in the Mix panel now shows a red M whenever the metronome is off,** like every other muted row. This works however you turned it off: its M, its own switch, or the Halo. Turn it on and the M goes back to normal. The big and small Mix panel, Stage's mixer line and big mixer, and the full mixer all match.
+
+### Stage's pop-ups: move the big mixer, hide the Drum Lanes cards, close things the same way (F-355)
+- **Move the big mixer in Stage.** Drag it by its grip or its title, or click the grip and use the arrow keys. It stays fully on screen and opens in the same place next time, on this device (Calm keeps its own place). The back arrow in its top, a double-click on its title, or Home on its grip puts it back at the ribbon's end. The slim one-line mixer always stays at the ribbon's end. On a phone the big mixer is still a sheet across the bottom.
+- **The ribbon's shape button no longer sits on the big mixer.** With the big mixer open at the ribbon's end, the ribbon now ends just left of it.
+- **Esc folds the big mixer back to its line** wherever the focus is. If something is open over it (the busy parts panel, its list of parts), Esc closes that first.
+- **The This pass card steps aside for a mixer you moved,** so the mixer never covers it.
+- **Hide the Drum Lanes cards.** The Stats button in the lanes' top row (on a phone: in the lanes' options) hides or shows the Score, Groove, This pass and keys cards. Hidden, the lanes get a little wider. This device remembers your choice.
+- **Close the Drum Lanes start and pause cards** with their ✕ or Esc. The song stays paused; press Space to play. The card comes back the next time you pause.
+- **Esc works without clicking first.** Esc now closes the "New: Stage" note (Got it) and folds the drum note to its "Save the drums" button (Not now), wherever the focus is. One Esc closes one thing: the top one.
+- **A click outside closes more things.** The busy parts panel, and the This pass card in Stage (it folds, as with its ✕). Dragging something, or clicking the button that opened it, doesn't close it by mistake.
+- **The Pedalboard has a ✕** in its top-right corner to close it in one click.
+
+### Each part you show gets its own row in the mixer (F-359)
+- **Two or more parts on screen: a row each, under Tab sound.** If you show more than one part (say Lead and Bass, or a MIDI instrument or drums you added), the Mix panel's Tab sound row opens like Song does for its stems: "Tab sound ▾ 3", with a row for each part shown, indented under it. With one part shown, Tab sound is a single row, as before.
+- **Mute or solo one part.** Each part's M works like the other rows: click once to mute, again to solo, again to go back. Its slider sets that part's level. It only changes that part's tab sound, never the song's recording; the recording's stems stay under Song. Solo combines with the stems: solo Lead and only Lead plays, solo Lead and the Bass stem and you hear just those two.
+- **Tab sound still controls all of them.** Its M mutes every part under it, including MIDI drums and MIDI instruments, and its slider turns them all up or down together.
+- **The rows follow what's on screen.** Show a part and its row appears; hide it and the row goes. This works in Calm and Stage, in the Drum Lanes and two-column Highway views, and on a phone.
+- **While playing**, the small mixer folds the part rows under Tab sound. Click Tab sound to open them. They open by themselves if one of them is muted, soloed or not at its usual level.
+- **In the full mixer**, each part's row now sits indented under the channel it plays through (Tab sound, MIDI drums or MIDI instruments). Parts that aren't on screen are dimmed.
+- Mutes and levels are saved for each song on this device, like the rest of the mix. Solos are not saved, as before.
+
 ## 0.242.0 — 2026-12-28
 
 ### Drum Lanes: bigger notes on bigger screens (B-122)
@@ -13,6 +38,7 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 - **Drums are cut gems now, cymbals are domes.** A drum note looks like a small cut gem: a light top, a darker bottom. A cymbal note looks like a raised dome with a bell on top. You can tell them apart at a glance, even in the lane that carries both a cymbal and a drum. The kick is still a bar across all the lanes, now with a light edge along its top. The colours, the lanes, the angle and the targets are the same as before, in Tilted and Flat.
 - **Accents and ghost notes show.** An accented note is brighter and has four small sparkle marks round it. A ghost note is smaller and hollow (only its outline). They show when the drum part has them: Guitar Pro accents and ghost notes, Clone Hero chart accents and ghosts, Rock Band charts with dynamics, ghost notes in a song's own drum part, and loud or very soft hits in a MIDI file. A part where every hit is equally loud shows plain notes. Kick notes are always plain.
 - **A hit sends six sparks out of its target**, green for Clean and yellow for Close, around the ring you already saw. A missed note still turns grey and fades.
+
 ### Drum sync on Stage's drums card (B-121)
 - **Line up added drums without leaving Stage.** After you add drums from a file, the drums card (over the band's left) now has **Drum sync**: **Fit to the recording** first, **Fit to the song** beside it when the file drifts from the band, and **Undo** once they're fitted. While it works you see how far it is, with **Cancel**; when it's done, the score (how many of the kick and snare hits land within 30 ms of the recording) and any places it wasn't sure about, each with **Play it**. A song with only its full mix asks to split it first, as in the full view.
 - **More** in the card has the rest: the −100 / −10 / +10 / +100 ms nudges and the offset box, **Align first hit to cursor**, **Reset** and **Kit mapping**. Whether More is open is kept on this device.
