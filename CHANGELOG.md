@@ -4,6 +4,21 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.250.0 — 2026-12-29
+
+### Every icon is one of Tabloop's own, in the app and in the help (B-127)
+- **No more text symbols as icons.** The little arrows, crosses and stars that were still plain text symbols are now Tabloop's own icons, drawn like the rest: the fold arrows (More, Details, the mixer's Song and Tab sound, Practice, Plans and playlists), the close crosses (the kit hint, recent songs), the Back / Next and previous / next arrows (the tour, Explore, the tab guide, Ear training, Voice, the Finger trainer, takes, Still's pages, Orbit's loop handles, Rail's slower / faster), the Pedalboard's move, split and A/B swap buttons, and the section arrow.
+- **Stars you can tell apart.** The favourite and pin stars (Tones, the Pedalboard, Your 8, your quick row) are an outline when off and filled when on.
+- **The mixer's size button** is a clear up-and-down arrow.
+- **The help shows the same icons** as the app, instead of emoji, so what you read is what you see on screen.
+- Text stays text: speeds and sizes like "2×", the feedback markers ◀ early and ▶ late, and Explore's stars.
+### My playing on all your devices (F-370)
+- **One report from every device you play on.** If you use a sync folder or the Google Drive backup, My playing now counts the Live passes you play on your other devices too. A summary of each device's passes travels with your settings: the counts by technique, speed, song and section, and the days you played. The report says "from 2 devices" (or more), and "Passes from" at its top shows all devices, this one, or one of the others.
+- **Only through your own folder or Drive.** Nothing goes anywhere else, and nothing leaves the device without a sync folder or Drive. Every note's detail stays on the device that played it, so the exact bars to practise come from this device's passes; when a weak spot is known only from another device, the report says so. Sign-in details are never synced, as before.
+- **Your passes from before go across** with the first sync.
+- **You decide.** Settings → Privacy & about → My playing has a new switch, Sync with your other devices, on by default. Off takes this device's playing out of the synced copy and stops showing the others'. Clear my playing data asks: this device only, or everywhere. Export saves this device's passes with every note, all devices' summaries, or both.
+- Dev: feedpak.playing (playingSync.ts), one record per device id: the newest 12 passes' summaries, older passes rolled up by week and kind and by song and part, the days played; merged per device (the newer record wins), "cleared" for clear everywhere. A heavy user's record is about 90 KB, held under 100,000 characters; at most 8 devices. Published in idle time when a sync runs or after a pass (playingSyncRun.ts). Out of the settings file and Reset; merged quietly in the Drive backup. Tests: tools/test-playing-insights.mjs, tools/e2e-playing-sync.mjs.
+
 ## 0.249.0 — 2026-12-29
 
 ### My playing: what you do well, what to work on, and how you're improving (F-369)
