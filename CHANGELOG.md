@@ -4,6 +4,48 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.245.0 — 2026-12-28
+
+### The pass card after a Live pass moves out of the mixer's way, and can be moved (B-128)
+- **No more card over the mixer.** Paused after a Live pass, Calm's This pass card (the one with "Weakest: bar … · Loop it") could sit over the bottom of the big Mix dock in Stage, covering Metronome and Count-in. Now it steps beside the dock, the full Mixer, the drums card or the Busy control when one is in its way, also while the dock grows. This works in Calm and in every Stage layout.
+- **Drag it where you like.** Like the score card under the score pill, it now has a grip in its header: drag the header, or use the arrow keys on the grip, to move it. It stays where you put it in each mode on this device, and still steps aside if a mixer opens over it. The back button, Home, or a double-click on its title puts it back in its corner. On a phone it stays where it is, as before.
+
+### The This pass card leaves the Busy gear free (B-126)
+- **The gear can be clicked with the card open.** Paused, the This pass card used to open right over the Busy control's gear, so you couldn't reach it while the card was up. Now the card opens just under the Busy row (or beside it, whichever is closer), in Calm, in each of Stage's layouts and in the looks with a Busy control. A card you moved there steps aside the same way, and stays where you put it.
+- **On a phone** the card starts under the Busy row instead of right under the header. Tapping the gear opens the Busy parts panel under it, and the This pass card stays open meanwhile.
+
+### My part says which part is yours (B-129)
+- **The My part pill now shows the part you play by name** (such as *Lead*), instead of *On*. Muted or soloed, it says so after the name (*Lead · muted*, *Lead · solo*); with no part chosen it says *None*.
+### Stage's two columns: nothing hides under the Mix line (B-120)
+- **In Stage's two-column Highway on a short window** (1280 × 640, for example), the right column used to run past its foot: the rig chip, the score and the Input chip slid under the Mix line, and the line's open button and the score's arrow couldn't be clicked.
+- **Now the column fits above the Mix line.** When it's short of room it drops the song's subtitle, folds the looks into one button beside the part (click it to pick a look), puts the score on one line and sets the last chips a little closer.
+
+### The top bar fits the window: the score never runs off the edge (B-119)
+- **Everything in the top bar stays on screen** at every window size, from a big monitor down to 1024 px and a tablet. Before, at 1280 and 1440 px wide the score ("Last pass 82 % · your best") and the Input chip could run off the right edge.
+- **It makes room step by step, only as much as it needs.** First the view buttons show just their icons, then the score gets shorter ("82 % · your best", then "82 %"), then Songs and the rig chip show their icons, then the Input chip its dot. In a narrow window the looks fold into one button: click it to pick a look. Point at anything to see its full name; the score's full words are in its tooltip.
+- **The song's name now shows next to the part,** with its tuning and key, instead of being squeezed out of sight.
+- **With the big mixer open in Stage,** the ribbon's shape button no longer hides under it. When there's no room for it, it steps away while the mixer is open; Round and Ribbon are still in All, under Halo shape.
+
+### Create in the round Halo too (B-125)
+- **Create comes along when you make the ribbon round.** In Stage's round Halo, the **Create** pill is there as well. Closed to its ball, it sits at the top of the left column, with the other pills. Opened, it sits just before All, under the middle. While the song plays it shows just its icon, like the other pills.
+- **The same tools, next to it.** Click it and the same Create tools open beside the pill, above it or below it, always fully on screen. On a phone they open as the sheet at the bottom, as before. Greyed tools still say why, and Esc, a click away and the keyboard work the same as on the ribbon.
+- **Changing shape closes it.** If the Create tools are open when you switch between the ribbon and the round Halo, or open or close the round Halo, they close, and the pill works again in its new place.
+
+### The Busy parts panel opens under its button (B-123)
+- **The gear closes it again.** On a computer the Busy parts panel used to open on top of the gear button beside BUSY, so a second click on the gear couldn't close it. It now opens just under the gear, lined up with it, so the gear stays in sight: click it once to open the panel, again to close it. Esc, the close button and a click elsewhere still close it too.
+- **Always on screen, out of the way.** The panel stays inside the window at every size (on a phone it spans the screen just under the gear), and it gets shorter, with a scroll, rather than cover the Mix dock, the This pass card or the bar at the bottom. It moves along if you resize the window while it's open. Opened from ⌘K or More, it still opens under the gear.
+- **Our own icons.** The gear and the close button in the Busy control are now drawn with the app's own icons, and so are the buttons of the Create panel: Edit, Transcribe, Tab sync, Drum sync (Align first hit, Kit mapping, Fit to the song, Undo), Instrument sync, Vocal melody and Save pack.
+### Studio: a place to make and change songs (F-360)
+- **A new mode, Studio.** Pick it in the mode switcher next to Stage and Calm (it has its own icon), or from Stage's Create pill. Every part of the song gets its own lane: the recording, the guitars, the bass, the drums, keys and the vocal melody, each with its notes drawn small along the whole song, the bars and sections on top, and the playhead. Click a lane to go to that moment.
+- **Mute and solo each lane.** Each lane's M and S are the same as the mixer's for that part, so the mixer and the lanes always agree.
+- **The Create tools, in five tabs.** **Edit** shows the tab with the tab editor, Transcribe and Tab from an image. **Edit this bar** pauses the song and opens the editor at the bar you're on, with its first note picked. **Parts** has Add drums (replace, remove), Kit mapping, Add and edit instruments, and the vocal melody. **Audio** has Split into stems, Record a take and your takes. **Sync** has Tab sync, Drum sync and Instrument sync. **Song** has this song's details, Save pack, Create a song, New empty song and your songs in progress.
+- **The same tools as before.** These are the full view's own Create tools, not copies, so they work the same way everywhere. Drum sync in Studio and on Stage's drums card show the same thing: a nudge in one is there in the other.
+- **Transport and mixer at the bottom.** Play, the time and bar, Loop, speed, Click and Rec sit along the bottom, with the mixer's strip at the right end. Mixer opens the big mixer.
+- **Back to Stage, one tap.** It takes you back to the mode you came from, on the same song, at the same place.
+- **From Stage's Create pill.** Its In Studio tools now open Studio on that tool: Add instruments, Transcribe, Vocal melody and New song. **Open Studio** (it used to say Every Create tool) opens Studio as you left it. Edit this bar on the pill now also opens the editor at your bar.
+- **On a phone** the lanes stack under Studio's own top row, with the transport under them, the tab's tools in a sheet, and the five tabs along the bottom.
+- **Remembered on this device.** Studio, and the tab you used last, are kept on this device only, as Stage is.
+
 ## 0.244.0 — 2026-12-28
 
 ### A Create pill in Stage's ribbon (F-358)
