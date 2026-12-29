@@ -4,6 +4,15 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.246.0 — 2026-12-28
+
+### My take: muted until you listen to it, with a solo of its own (F-363)
+- **My take starts muted.** When you open a song that has takes (or reload the page), My take is muted, so you hear the song, not your old take over it. A new take starts muted too. If you turn it on or off yourself, it stays that way until you open the song again.
+- **Playing a take turns it on.** Press ▶ on a take (in the takes list, on the take lane, *Hear it*, ▶ Play take) and My take is heard. If you had it soloed, it stays soloed.
+- **Arming Rec mutes it again.** Arm ⏺ Rec and My take is muted, so the old take doesn't play while you record the new one. It stays muted when you stop.
+- **My take can be soloed.** Its **M** now works like a part's in every mixer (the Mix dock big or small, Stage's Mix line and big Mix, the Halo's mixer, the transport's mini mixer, More → Sound and the full Mixer): click for On → Mute → Solo, Shift-click to go back, Cmd/Ctrl-click and Alt/Option-click as for a part. Soloed, only your take plays: the song and the parts go quiet, and the metronome and count-in keep playing as they do for any part's solo. A muted My take shows the same red **M** everywhere.
+- **Mixer → Reset** now leaves My take muted, as it is when a song opens.
+
 ## 0.245.0 — 2026-12-28
 
 ### The pass card after a Live pass moves out of the mixer's way, and can be moved (B-128)
