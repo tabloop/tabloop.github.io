@@ -4,6 +4,20 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.249.0 — 2026-12-29
+
+### My playing: what you do well, what to work on, and how you're improving (F-369)
+- **Every Live pass now counts towards a report.** Each Live pass you play, on guitar, bass or drums with a MIDI kit, is kept note by note: the techniques the tab asks for (bends and how far, slides, hammer-ons, pull-offs, palm muting, harmonics, chords…), how fast the passage was, the string and fret, whether you were early or late, in tune or off.
+- **The report, in plain words.** Open My playing from Progress (its new card, or the jump list), from This song's "My playing ›" or from the paused score. The overview says what you do well, what to work on and how you're improving week by week (getting better, steady or slipping). Techniques, Speed ("clean up to about 6 notes a second; above 8 it drops"), Songs & parts (your strongest and weakest, the sections that keep failing), Timing (rushing or dragging) and Drums (each piece, the kick, snare and hi-hat balance) go into the detail, with simple bar charts and a weekly line, in light and dark themes. Every number says how many notes it's from, and results from only a few notes are marked.
+- **Practise next, one button away.** Three to five suggestions from your weakest areas: the section that keeps tripping you up, looped with the speed trainer from a speed you play cleanly up to 100 %; slow bend practice (or slides, hammer-ons, chords…) on the bars of your songs where that technique fails most; Scales at the position where you're weakest; Target practice when your timing leans; the drum piece to work on.
+- **Your Live passes from before are folded in**, so the report isn't empty on day one.
+- **Private.** It stays on this device and is never sent anywhere, synced or backed up. Settings → Privacy & about → My playing turns it off, exports it (JSON) or clears it.
+
+### Live drums' score counts your hits in Drum Lanes (B-138)
+- **The score at the top moves again.** With Live drums on and a MIDI drum kit, playing in Drum Lanes left the Live drums score stuck at 0 of the song's hits so far, in red, however well you played. Drum Lanes took each hit for its own score and Live drums never saw it, so it counted every note as missed. Now both count each hit. The Live drums score rises as you play, and its colour follows how you're doing: green when nearly all are right, orange for most, red only when you're missing a lot.
+- **Nothing else changes.** Drum Lanes' own Score, Groove and This pass count as before. A pad you've set as a MIDI control (the pause pad, the kit's menu) still only does that.
+- Dev: drumLiveView.ts `onHit`: a hit the lanes take (`lanes?.(kh)` true) no longer sets `taken`; only the Arcade's does, so the judge still sees the lanes' hits. Broken since Drum Lanes came (F-347, 40071b3d); the F-367 `tap` hook isn't involved. Test: tools/e2e-drum-lanes.mjs plays the part on the fake kit with Live drums on and checks the score rises and turns good.
+
 ## 0.248.0 — 2026-12-29
 
 ### The part tabs get their room back in Standard (B-134)
