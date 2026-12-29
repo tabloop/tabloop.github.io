@@ -4,6 +4,24 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.247.0 — 2026-12-29
+
+### Create is a real blob in the round Halo (B-132)
+- **Ten blobs round the ring.** In Stage's round Halo, **Create** is now a full blob on the ring, the same size and look as the others, instead of a small pill beside All under the middle. It comes after the last blob and before Speed, the same order as on the ribbon. The ten are spaced evenly, so none of them touch each other, the middle, ✕ or All, at every size, paused or playing, on a phone, and with the Halo dragged to the edges of the window.
+- **The same Create tools.** Click it and the Create tools open next to it, kept on screen and clear of the big mixer. On a phone they open as the sheet at the bottom. The arrow keys move round the ring to it and on to Speed.
+- **The ball doesn't change.** Closed to its ball, Create stays at the top of the left column, as before. Calm's own Halo keeps its nine blobs, spaced as before.
+
+### See the speed trainer in Stage while you play (F-362)
+- **The Speed pill shows the trainer.** With the speed trainer on, Stage's Speed pill reads the speed now and the speed it's heading for, for example "80% → 100%", with "Trainer · step 3 of 5" under it. Its icon turns into the trainer's, and a thin blue bar along its bottom fills one segment per step; the step you're on fills as its loops play. At the end speed it reads "100%" and "Holding", with a lock. On a phone it reads "80%" and "to 100% · 3/5". This works in the ribbon, the round Halo and the values beside its ball, and in Calm's Halo too.
+- **A short note at each speed-up.** When the loop starts again faster, "Faster: 90%" shows by the top of the playhead for about a second and a half, then fades. At the end it says "At 100%: holding". It shows once per speed-up, never in between, in Page, Scroll and Highway (also in two columns) and on a phone.
+- **A card when you pause.** Paused with the trainer on, a card shows which step you're on and what comes next ("Step 3 of 5 · 80% · next 90% after 1 more loop") with the steps from the start speed to the end one. Resume plays on, Hold this speed stops the steps and keeps the speed you're at, and Restart from 60% starts the trainer again from the loop's start. ✕ or Esc closes it until the next pause. On a phone it's a sheet above the ribbon with full-width buttons. It moves out of the way of the This pass card and the mixers.
+
+### The top bar keeps the song's name; buttons show just their icons first, their names on hover (B-133)
+- **The song's name stays.** When the top bar is short of room, it no longer gives up the song's name or its line with the artist, tuning and key while buttons still show their words.
+- **Words go first.** The buttons that have an icon (Page, Scroll, Highway, Songs, the rig chip, and the Input chip with its dot) now drop their words before anything else is shortened. Only then does the score get shorter, and the looks fold into one button.
+- **Point at a button to see its name.** Every button that shows just its icon now shows its name in a small label right under it when you point at it, the same label Stage's song parts show. Moving to it with the keyboard (Tab) shows it too. Screen readers still hear the full name.
+- **Stage's two columns** keep the song's details until every button there shows just its icon.
+
 ## 0.246.0 — 2026-12-28
 
 ### My take: muted until you listen to it, with a solo of its own (F-363)
