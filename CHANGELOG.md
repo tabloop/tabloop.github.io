@@ -4,6 +4,14 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.250.1 — 2026-12-29
+
+### Drum Lanes show one score (B-139)
+
+With Drum Lanes showing, the Live drums box is hidden: the lanes have their own score. Live drums still judges your hits (its passes still count in My playing and This song).
+
+- Dev: drumLiveView.ts setLanes / sync: `hud.hidden` also while lanes are set; e2e-drum-lanes checks it.
+
 ## 0.250.0 — 2026-12-29
 
 ### Every icon is one of Tabloop's own, in the app and in the help (B-127)
