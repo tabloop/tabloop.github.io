@@ -4,6 +4,50 @@ All notable changes to Tabloop (called Feedpak Player up to 0.9.1), newest first
 
 ## Unreleased
 
+## 0.251.1 — 2026-12-30
+
+### On a phone, a tap at the bottom of the tab seeks again (B-137)
+- **Taps near the bottom edge of the tab stay on the tab.** On a phone, a tap on the tab just above the transport went to the transport instead, so it didn't seek or close a note's card. The browser moves a tap to the nearest button-like thing, and the transport counted as one but the tab didn't. Now the tab counts too, so a tap lands where your finger is.
+- Dev: main.ts: an empty click listener on #tab (the taps are still handled on pointerup), so the browser's touch adjustment no longer moves a tap to footer.transport (phoneCompact.ts's click listener). e2e-ghost-hint "390 px: a tap elsewhere hides the card" passes.
+
+### The Console's Lyrics widget gets small again (B-137)
+- **Lyrics fits in one column, two rows high.** Since the "Lyrics bar" row arrived, its smallest form was as tall as the full one. Now its smallest form shows only Top | Bottom (the widget's title already says Lyrics).
+- Dev: calmConsole.css `[data-s="lyrics"][data-form="tiny"]` hides the row's label; e2e-console-resize "1440 Lyrics: more than one form" passes (1×2 tiny).
+
+### Console's guitar and Now pages fit without scrolling (one level control and one Pedalboard button per strip) (B-137)
+- **My guitar fits at 1440 × 900 again.** The Tone strip had two controls for the same level: the "Editing: … Out" bar and "This change's level". While the Editing bar shows, "This change's level" is hidden, and it comes back when there's nothing to edit. The Tone strip also had a second Pedalboard button. It's hidden on a page where the Amp strip shows its own.
+- **One click back to 0 dB.** The Editing bar's Out has a **Reset** button whenever it isn't at 0 dB. Double-clicking the value still works too.
+- **The Now page while playing fits.** When the live controls don't fit in their even columns in order, each goes to the column that lets the page fit, moving as few as possible.
+- Dev: calmConsole.css `:has()` rules (the Tone strip's `#calmToneLvlRow` with a shown `.tpart`, `#calmConsoleBoardTone` with the Amp strip's `#calmConsoleBoard` on the page); tonePartBar.ts `.tpart-0`; calmConsoleGrid.ts packGrid: a plan with an empty column scores worse (1920 guitar), and the even pages' column choice (n^m ≤ 60 000 tried, the fewest moves). Bisected to F-310 (c3f17a9e). e2e-console-more and e2e-console-widgets pass with the no-scroll checks as they were.
+
+### The "Out is clipping" note no longer covers the Tone button (B-137)
+- **The Halo board's Tone button stays clickable when Out clips.** The note "Out is clipping · Lower Out by N dB" sat over the Add, Tone and power buttons above the Levels box, so you couldn't open Tone, where the clipping is explained. It now shows under the Levels box.
+- Dev: calmHaloBoard.css `.hb-mix > .ccl-hints` below the box. e2e-clip-meters seeds a ring with Tone as its own blob, as e2e-halo-board does (F-322: the default ring has Tone in Guitar's arc).
+
+### Rig's footswitches stay clickable with the big mixer open (B-137)
+- **Play, Restart, Loop and Whole song can be pressed again.** On a computer, paused, the big mixer sat over Rig's footswitches in the bottom right. It now opens higher up, over the right of the display (the pass summary), and keeps clear of the footswitches, knobs and switches at every window size. Where there's no clear spot for it (a phone, or a phone on its side), the mixer starts folded to its Mix button in Rig. Press Mix to open it, and it stays open.
+- Dev: rig.ts placeControls hands every control's zone but the display's to the dock (setLookKeep, B-130's rule); cleared on unmount. mixDockPlace.ts setLookFold / lookFolds: Rig asks, and calmMixDock.ts folds the dock on a phone or when clearOfKeep finds no room (latched until a resize or the look shown anew); the Mix button (or the Halo's Levels) opens it for good. Checked at 1440×900, 1366×768, 1280×800, 1280×720, 1180×820, 1024×768 and 960×700: no footswitch, knob or switch under the dock; only the pass summary's per-bar buttons on the display.
+
+### On a phone, the mixer no longer covers Rail's Song, Live and speed buttons (B-137)
+- **Rail on a phone, paused.** The big mixer came up over the row above Play, where Song, Live and the slower and faster buttons are, so you couldn't tap them. It now stops above that row too, as it already did for the row with Play.
+- Dev: calmMixDock.ts home(): a phone takes every shown look transport part's controls in the window's bottom half (Rail's puck, its row and `.rail-tp-x`; not the bar-length and busy steppers at the top). mixDockPlace.ts homeAnchor: a phone ends above the app's dock or the look's transport, whichever is higher.
+
+### Lap's Framing and Lyrics menus open clear of the mixer (B-137)
+- **You can pick Wide or Classic again.** In Lap, on a computer, the Framing menu (and the Lyrics one) opened up behind the big mixer, so its choices couldn't be clicked. Now the mixer moves out of the way while the menu is open, while playing too (the small mixer), and goes back when it closes.
+- Dev: lapPicker.ts hands the open panel to the dock (setLookKeep, as Rail's and Poster's scores do: B-130); cleared on close and destroy. It asks `now` (mixDockPlace.ts lookKeepNow / onLookKeepNow): the dock is placed again at once, playing too. e2e-calm-lap "framed wide" no longer times out at 1440.
+
+### The unit tests pass on main again (B-137)
+
+- Dev: bloomAvail.ts: the `look.lanes` rule dropped — Look has no Lanes option (Drum Lanes' view button asks `lanesAvail` itself), so test-bloom-avail's "every rule names a real option" passes; test-mixer-order expects Count-in after the Metronome (B-85).
+### Small fixes found by a full test run (B-137)
+
+- **My take's A/B line sits under My take again** in the Mixer. Before, it was left above the You group's heading.
+- **On a phone, tapping a card in Play's strip opens the card you tapped.** When another sheet was open, closing it moved the strip under your finger, so the tap could land on the card next to it.
+- **The eye's count is readable in the Contrast theme.** It was white on white.
+- **Stage: the ribbon's grip works at the first press** while the Halo's arc is open. Before, that press only closed the arc, so dragging the ribbon up into the round Halo needed a second try.
+- **Console in Tune & Input fits again at 1440 × 900** with a song of many parts: the Mixer's group headings and buttons are a little slimmer, a group heading no longer sits alone at the bottom of a column, and the Tone column no longer runs under the Mixer or cuts off its last link.
+- Dev: calmHalo.ts (the click-away handler leaves .hl-rgrip alone: liftMove closes the arc), mixerGroups.ts (the rows after a row: My input's line, the note, the eye row and My take's A/B, all kept with it), portrait.ts (a tap in #gp-play closes the sheet on click, not on pointerdown), mixEye.css (.mxe-n on --btn-on), calmTuneDesk.css (deck: .cm-mghead slim with break-after: avoid, .cm-ms 34 px, the Tone column's rows 44 px and gap 4 px), main.ts (the hidden #audioSong / #audioTab / #audioBoth follow what the Hear button shows, also when only the parts changed; the usage-patterns test hook renamed `usagePatterns`, as `usage` was taken by the practice stats). The e2e suites brought up to date with F-301, F-323, F-359, F-363, B-85, B-97 and B-127.
+
 ## 0.251.0 — 2026-12-29
 
 ### The tone chip folds to its icon again when the top bar is tight (B-140)
